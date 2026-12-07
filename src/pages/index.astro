@@ -2,11 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import '../styles/global.css';
 ---
-<Layout>
-  <section class="relative overflow-hidden bg-gradient-to-b from-blue-50 to-white py-20 lg:py-32">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto">
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight">
+<Layout title="SHO | Business Automation & AI Solutions">
+  <section class="section bg-gradient-to-b from-blue-50 to-white">
+    <div class="container">
+      <div class="text-center max-w-4xl mx-auto">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight leading-tight">
           Business Automation
           <br />
           <span class="text-blue-600">Powered by AI</span>
@@ -15,10 +15,10 @@ import '../styles/global.css';
           We build autonomous AI agents, custom workflows, and digital systems that run your business while you sleep.
         </p>
         <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="/services" class="w-full sm:w-auto px-8 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors text-center">
+          <a href="/services" class="btn-primary w-full sm:w-auto">
             View Services
           </a>
-          <a href="/contact" class="w-full sm:w-auto px-8 py-3 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-colors text-center">
+          <a href="/contact" class="btn-secondary w-full sm:w-auto">
             Get Started
           </a>
         </div>
@@ -26,27 +26,28 @@ import '../styles/global.css';
     </div>
   </section>
 
-  <section class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-bold text-center text-gray-900">What We Do</h2>
-      <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-        <article class="p-6 border border-gray-200 rounded-xl hover:border-blue-200 transition-colors">
+  <section class="section bg-white">
+    <div class="container">
+      <h2 class="section-title">What We Do</h2>
+      <p class="section-subtitle">End-to-end automation and digital solutions for modern businesses.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <article class="card">
           <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></path></svg>
+            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
           </div>
-          <h3 class="text-xl font-semibold text-gray-900">AI Agents & Automation</h3>
+          <h3 class="text-xl font-semibold text-gray-900">AI Agents &amp; Automation</h3>
           <p class="mt-2 text-gray-600">Autonomous multi-agent systems that handle research, content, lead gen, and deployment end-to-end.</p>
         </article>
-        <article class="p-6 border border-gray-200 rounded-xl hover:border-blue-200 transition-colors">
+        <article class="card">
           <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
-            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></path></svg>
+            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
           </div>
           <h3 class="text-xl font-semibold text-gray-900">Custom Websites</h3>
-          <p class="mt-2 text-gray-600">Fast, SEO-ready sites on Cloudflare Pages. Template-driven for rapid client deployment.</p>
+          <p class="mt-2 text-gray-600">Fast, SEO-ready sites on Cloudflare. Template-driven for rapid client deployment.</p>
         </article>
-        <article class="p-6 border border-gray-200 rounded-xl hover:border-blue-200 transition-colors">
+        <article class="card">
           <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
-            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></path></svg>
+            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
           </div>
           <h3 class="text-xl font-semibold text-gray-900">Lead Generation</h3>
           <p class="mt-2 text-gray-600">Maps scraping → site generation → automated outreach. Full pipeline, zero manual work.</p>
@@ -55,18 +56,18 @@ import '../styles/global.css';
     </div>
   </section>
 
-  <section class="py-20 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-bold text-center text-gray-900">Daily News & Insights</h2>
-      <p class="mt-4 text-center text-gray-600 max-w-2xl mx-auto">Automated daily research, curated content, and AI-generated summaries published every morning.</p>
-      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <article class="bg-white p-6 rounded-xl border border-gray-200">
+  <section class="section bg-gray-50">
+    <div class="container">
+      <h2 class="section-title">Daily News &amp; Insights</h2>
+      <p class="section-subtitle">Automated daily research, curated content, and AI-generated summaries published every morning.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="card">
           <time class="text-sm text-gray-500">December 7, 2026</time>
           <h3 class="mt-2 text-lg font-semibold text-gray-900">SHO Daily Brief — AI Automation Trends</h3>
           <p class="mt-2 text-gray-600">New multi-agent frameworks, free tier updates, and deployment patterns...</p>
           <a href="/news" class="mt-4 inline-block text-blue-600 hover:text-blue-700 font-medium">Read more →</a>
         </article>
-        <article class="bg-white p-6 rounded-xl border border-gray-200">
+        <article class="card">
           <time class="text-sm text-gray-500">December 6, 2026</time>
           <h3 class="mt-2 text-lg font-semibold text-gray-900">Building Free AI API Layers</h3>
           <p class="mt-2 text-gray-600">How to leverage official free tiers for Flux, SDXL, and LLM inference...</p>
@@ -74,7 +75,7 @@ import '../styles/global.css';
         </article>
       </div>
       <div class="mt-8 text-center">
-        <a href="/news" class="px-8 py-3 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 transition-colors">View All News</a>
+        <a href="/news" class="btn-secondary">View All News</a>
       </div>
     </div>
   </section>
