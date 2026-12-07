@@ -4,14 +4,14 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm run build:css && astro build",
+    "build:css": "tailwindcss -i ./src/styles/global.css -o ./src/styles/tailwind.css --minify",
     "preview": "astro preview",
     "cf:deploy": "wrangler pages deploy ./dist --project-name=sho-business-website"
   },
   "dependencies": {
     "astro": "^4.15.0",
     "@astrojs/cloudflare": "^10.0.0",
-    "@astrojs/tailwind": "^5.1.0",
     "zod": "^3.23.0"
   },
   "devDependencies": {
