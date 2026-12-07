@@ -2,6 +2,17 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import '../styles/global.css';
+
+const news = await getCollection('news', ({ data }) => {
+  return import.meta.env.PROD ? true : true;
+});
+
+news.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+
+function formatDate(dateStr) {
+  const date = new Date(dateStr);
+  return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+}
 ---
 <Layout>
   <section class="py-20 bg-white">
@@ -34,11 +45,4 @@ import '../styles/global.css';
       </div>
     </div>
   </section>
-
-  <script>
-    function formatDate(dateStr) {
-      const date = new Date(dateStr);
-      return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-    }
-  </script>
 </Layout>
