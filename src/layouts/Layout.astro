@@ -9,6 +9,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          },
+        },
+      };
+    </script>
   </head>
   <body class="font-sans antialiased bg-white text-gray-900">
     <header class="border-b border-gray-200 sticky top-0 bg-white/95 backdrop-blur-sm z-50">
@@ -55,7 +65,7 @@
               <li><a href="https://github.com/SHO7852" target="_blank" class="hover:text-gray-900">GitHub</a></li>
               <li><a href="#" class="hover:text-gray-900">Twitter</a></li>
               <li><a href="#" class="hover:text-gray-900">LinkedIn</a></li>
-            </ul
+            </ul>
           </div>
         </div>
         <div class="mt-8 border-t border-gray-200 pt-8 text-center text-sm text-gray-500">
