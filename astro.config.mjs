@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
-import { glob } from 'astro/loaders';
-import { z } from 'astro/zod';
+import { defineCollection, glob } from 'astro:content';
+import { z } from 'zod';
 
 const news = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
