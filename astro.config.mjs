@@ -7,4 +7,5 @@ export default defineConfig({
   site: 'https://sho-business-website.pages.dev',
   compressHTML: true,
   build: { inlineStylesheets: 'auto' },
+  experimental: { contentLayer: true },
 });
