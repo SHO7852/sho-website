@@ -1,4 +1,5 @@
-import { defineCollection, glob } from 'astro/loaders';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
 import { z } from 'zod';
 
 const news = defineCollection({
