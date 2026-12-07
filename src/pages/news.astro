@@ -11,7 +11,7 @@ import '../styles/global.css';
         <p class="mt-4 text-xl text-gray-600">Daily automated research, AI summaries, and industry updates.</p>
       </header>
       <div class="space-y-8">
-        {#each news as article}
+        {news.map((article) => (
           <article class="border border-gray-200 rounded-xl p-6 hover:border-blue-200 transition-colors">
             <div class="flex items-center gap-4 flex-wrap">
               <time class="text-sm text-gray-500 whitespace-nowrap">{formatDate(article.data.date)}</time>
@@ -25,12 +25,12 @@ import '../styles/global.css';
               <span class="text-sm text-gray-500">via {article.data.source}</span>
             </div>
           </article>
-        {/each}
-        {#if news.length === 0}
+        ))}
+        {news.length === 0 && (
           <div class="text-center py-12 text-gray-500">
             <p>No news articles yet. Check back tomorrow!</p>
           </div>
-        {/if}
+        )}
       </div>
     </div>
   </section>
