@@ -2,315 +2,287 @@
 import Layout from '../layouts/Layout.astro';
 ---
 <Layout title="SHO | Business Websites, AI Automation & Lead Generation">
-  <!-- Hero Section -->
-  <section class="relative overflow-hidden bg-white pt-14 pb-18 lg:pt-20 lg:pb-26">
+  <!-- Hero Section - Asymmetric Editorial -->
+  <section class="relative overflow-hidden bg-ink-50 pt-14 pb-20 lg:pt-24 lg:pb-32">
     <div class="container relative z-10">
-      <div class="max-w-4xl mx-auto text-center">
-        <!-- Badge -->
-        <div class="animate-fade-up animation-delay-100 mb-6">
-          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-50 text-brand-700 text-sm font-medium border border-brand-100">
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
-            </span>
-            We build websites and AI automation for local businesses
-          </span>
-        </div>
-
-        <!-- Headline -->
-        <h1 class="animate-fade-up animation-delay-200 font-display font-bold text-surface-950 tracking-tight leading-[1.02] text-display-xs lg:text-display-sm">
-          We build <span class="gradient-text">websites</span> and <span class="gradient-text">AI automation</span> that bring in customers
-        </h1>
-
-        <!-- Subheadline -->
-        <p class="animate-fade-up animation-delay-300 mt-6 text-lg lg:text-xl text-surface-500 max-w-2xl mx-auto leading-relaxed font-normal">
-          A fast site that ranks. AI that handles repetitive work. A system that finds new leads. No technical knowledge needed.
-        </p>
-
-        <!-- Primary CTA - Above fold on mobile -->
-        <div class="animate-slide-up animation-delay-400 mt-10 lg:mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="/contact" class="btn-primary w-full sm:w-auto text-lg px-10 py-4">
-            Start Your Project
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-          </a>
-          <a href="/services" class="btn-secondary w-full sm:w-auto text-lg px-10 py-4">
-            View Services
-          </a>
-        </div>
-
-        <!-- Trust indicators -->
-        <div class="animate-fade-up animation-delay-500 mt-14 flex flex-wrap items-center justify-center gap-6 lg:gap-10 text-surface-400 text-sm">
-          <div class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-brand-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <span>Fast, secure hosting included</span>
+      <div class="max-w-7xl mx-auto">
+        <!-- Hero content: asymmetric two-column layout -->
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+          <!-- Left column: large type lockup -->
+          <div class="lg:col-span-7 lg:col-start-1 animate-fade-up">
+            <h1 class="font-display font-medium text-ink-950 tracking-tight leading-[1.02] text-display-xs lg:text-display-sm">
+              We build websites and AI automation that bring in customers
+            </h1>
+            <p class="mt-8 text-lg lg:text-xl text-ink-500 max-w-2xl leading-relaxed font-normal">
+              A fast site that ranks. AI that handles repetitive work. A system that finds new leads. No technical knowledge needed.
+            </p>
+            <!-- Primary CTA - inline with content -->
+            <div class="mt-10 lg:mt-12 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <a href="/contact" class="btn-primary w-full sm:w-auto text-lg px-10 py-4">
+                Start Your Project
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </a>
+              <a href="/services" class="btn-secondary w-full sm:w-auto text-lg px-10 py-4">
+                View Services
+              </a>
+            </div>
+            <!-- Trust indicators - minimal, inline -->
+            <div class="mt-12 flex flex-wrap items-center gap-6 lg:gap-10 text-ink-400 text-sm">
+              <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span>Fast, secure hosting included</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span>You own everything</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span>No long-term contracts</span>
+              </div>
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-brand-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <span>You own everything</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-brand-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <span>No long-term contracts</span>
+          <!-- Right column: visual element - simple ruled lines suggesting structure -->
+          <div class="lg:col-span-5 lg:col-start-8 hidden lg:block animate-fade-up animation-delay-200">
+            <div class="relative h-full min-h-[400px]">
+              <!-- Subtle structural lines - editorial feel -->
+              <div class="absolute inset-0" aria-hidden="true">
+                <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ink-200 to-transparent"></div>
+                <div class="absolute top-1/4 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ink-200/50 to-transparent"></div>
+                <div class="absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ink-200/30 to-transparent"></div>
+                <div class="absolute top-3/4 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ink-200/50 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ink-200 to-transparent"></div>
+                <div class="absolute top-0 bottom-0 left-0 w-px bg-gradient-to-b from-transparent via-ink-200 to-transparent"></div>
+                <div class="absolute top-0 bottom-0 right-0 w-px bg-gradient-to-b from-transparent via-ink-200 to-transparent"></div>
+                <div class="absolute top-0 bottom-0 left-1/4 w-px bg-gradient-to-b from-transparent via-ink-200/30 to-transparent"></div>
+                <div class="absolute top-0 bottom-0 right-1/4 w-px bg-gradient-to-b from-transparent via-ink-200/30 to-transparent"></div>
+              </div>
+              <!-- Accent mark -->
+              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 border-2 border-amber-600/30 rounded-full" aria-hidden="true"></div>
+              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 border-2 border-amber-600/50 rounded-full" aria-hidden="true"></div>
+              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-amber-600 rounded-full" aria-hidden="true"></div>
+            </div>
           </div>
         </div>
       </div>
-
-      <!-- Subtle background pattern -->
-      <div class="absolute inset-0 bg-grid-pattern opacity-50 pointer-events-none" aria-hidden="true"></div>
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-to-b from-brand-100/50 to-transparent rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
     </div>
   </section>
 
-  <!-- Services Section -->
-  <section class="section bg-white" aria-labelledby="services-heading">
+  <!-- Services Section - Varied content blocks, not identical cards -->
+  <section class="section bg-ink-50" aria-labelledby="services-heading">
     <div class="container">
-      <header class="text-center max-w-3xl mx-auto mb-16">
+      <header class="max-w-3xl mb-16 animate-fade-up">
         <h2 id="services-heading" class="section-title">What We Build</h2>
         <p class="section-subtitle">Three things. Done well.</p>
       </header>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-        <!-- Service 1: AI Agents & Automation -->
-        <article class="card group relative overflow-hidden animate-fade-up" style="animation-delay: 100ms;">
-          <div class="absolute inset-0 bg-gradient-to-br from-brand-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-350" aria-hidden="true"></div>
-          <div class="relative z-10">
-            <div class="w-14 h-14 rounded-xl bg-brand-100 flex items-center justify-center mb-6 group-hover:bg-brand-500 group-hover:text-white transition-all duration-350">
-              <svg class="w-7 h-7 text-brand-600 group-hover:text-white transition-colors duration-350" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
+      <div class="space-y-8 lg:space-y-12">
+        <!-- Service 1: AI Agents & Automation - Wide block with list -->
+        <article class="content-block animate-fade-up" style="animation-delay: 100ms;">
+          <div class="flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-12">
+            <div class="lg:w-2/5 flex-shrink-0">
+              <h3 class="text-display-xs lg:text-display-sm font-medium text-ink-950 tracking-tight">AI Agents &amp; Automation</h3>
+              <p class="mt-4 text-lg text-ink-500 leading-relaxed">We build AI that does your repetitive work: research, writing, data entry, scheduling. You describe the task; the agent handles it.</p>
             </div>
-            <h3 class="text-xl font-semibold text-surface-950 mb-3">AI Agents &amp; Automation</h3>
-            <p class="text-surface-500 leading-relaxed">We build AI that does your repetitive work: research, writing, data entry, scheduling. You describe the task; the agent handles it.</p>
-            <ul class="mt-6 space-y-3 border-t border-surface-100 pt-6">
-              <li class="flex items-start gap-3 text-sm text-surface-600">
-                <svg class="w-5 h-5 mt-0.5 text-brand-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                Research agents that read sources and write summaries
-              </li>
-              <li class="flex items-start gap-3 text-sm text-surface-600">
-                <svg class="w-5 h-5 mt-0.5 text-brand-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                Content pipelines: idea to draft to ready-to-post
-              </li>
-              <li class="flex items-start gap-3 text-sm text-surface-600">
-                <svg class="w-5 h-5 mt-0.5 text-brand-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                Data entry and formatting across your tools
-              </li>
-              <li class="flex items-start gap-3 text-sm text-surface-600">
-                <svg class="w-5 h-5 mt-0.5 text-brand-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                Scheduled tasks that run on their own
-              </li>
-            </ul>
+            <div class="lg:w-3/5">
+              <ul class="space-y-4 border-t border-ink-200 pt-6">
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-amber-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Research agents that read sources and write summaries
+                </li>
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-amber-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Content pipelines: idea to draft to ready-to-post
+                </li>
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-amber-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Data entry and formatting across your tools
+                </li>
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-amber-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Scheduled tasks that run on their own
+                </li>
+              </ul>
+            </div>
           </div>
         </article>
 
-        <!-- Service 2: Custom Websites -->
-        <article class="card group relative overflow-hidden animate-fade-up" style="animation-delay: 200ms;">
-          <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-350" aria-hidden="true"></div>
-          <div class="relative z-10">
-            <div class="w-14 h-14 rounded-xl bg-green-100 flex items-center justify-center mb-6 group-hover:bg-green-500 group-hover:text-white transition-all duration-350">
-              <svg class="w-7 h-7 text-green-600 group-hover:text-white transition-colors duration-350" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-              </svg>
+        <!-- Service 2: Custom Websites - Reversed layout -->
+        <article class="content-block animate-fade-up" style="animation-delay: 200ms;">
+          <div class="flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-12">
+            <div class="lg:w-3/5 order-2 lg:order-1">
+              <ul class="space-y-4 border-t border-ink-200 pt-6">
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-sage-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Built for search rankings from day one
+                </li>
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-sage-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Professional copy and AI-generated images included
+                </li>
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-sage-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Hosting and security handled by us
+                </li>
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-sage-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Easy updates without a developer
+                </li>
+              </ul>
             </div>
-            <h3 class="text-xl font-semibold text-surface-950 mb-3">Custom Websites</h3>
-            <p class="text-surface-500 leading-relaxed">A fast, modern site that shows up in search. We handle design, copy, images, and hosting. You approve the result.</p>
-            <ul class="mt-6 space-y-3 border-t border-surface-100 pt-6">
-              <li class="flex items-start gap-3 text-sm text-surface-600">
-                <svg class="w-5 h-5 mt-0.5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                Built for search rankings from day one
-              </li>
-              <li class="flex items-start gap-3 text-sm text-surface-600">
-                <svg class="w-5 h-5 mt-0.5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                Professional copy and AI-generated images included
-              </li>
-              <li class="flex items-start gap-3 text-sm text-surface-600">
-                <svg class="w-5 h-5 mt-0.5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                Hosting and security handled by us
-              </li>
-              <li class="flex items-start gap-3 text-sm text-surface-600">
-                <svg class="w-5 h-5 mt-0.5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                Easy updates without a developer
-              </li>
-            </ul>
+            <div class="lg:w-2/5 order-1 lg:order-2 flex-shrink-0">
+              <h3 class="text-display-xs lg:text-display-sm font-medium text-ink-950 tracking-tight">Custom Websites</h3>
+              <p class="mt-4 text-lg text-ink-500 leading-relaxed">A fast, modern site that shows up in search. We handle design, copy, images, and hosting. You approve the result.</p>
+            </div>
           </div>
         </article>
 
-        <!-- Service 3: Lead Generation -->
-        <article class="card group relative overflow-hidden animate-fade-up" style="animation-delay: 300ms;">
-          <div class="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-350" aria-hidden="true"></div>
-          <div class="relative z-10">
-            <div class="w-14 h-14 rounded-xl bg-purple-100 flex items-center justify-center mb-6 group-hover:bg-purple-500 group-hover:text-white transition-all duration-350">
-              <svg class="w-7 h-7 text-purple-600 group-hover:text-white transition-colors duration-350" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-              </svg>
+        <!-- Service 3: Lead Generation - Full width with icon row -->
+        <article class="content-block animate-fade-up" style="animation-delay: 300ms;">
+          <div class="flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-12">
+            <div class="lg:w-2/5 flex-shrink-0">
+              <h3 class="text-display-xs lg:text-display-sm font-medium text-ink-950 tracking-tight">Lead Generation</h3>
+              <p class="mt-4 text-lg text-ink-500 leading-relaxed">We find businesses that need a website, build them a tailored sample, and help you reach out. You decide who to talk to.</p>
             </div>
-            <h3 class="text-xl font-semibold text-surface-950 mb-3">Lead Generation</h3>
-            <p class="text-surface-500 leading-relaxed">We find businesses that need a website, build them a tailored sample, and help you reach out. You decide who to talk to.</p>
-            <ul class="mt-6 space-y-3 border-t border-surface-100 pt-6">
-              <li class="flex items-start gap-3 text-sm text-surface-600">
-                <svg class="w-5 h-5 mt-0.5 text-purple-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                Find local businesses without a website
-              </li>
-              <li class="flex items-start gap-3 text-sm text-surface-600">
-                <svg class="w-5 h-5 mt-0.5 text-purple-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                Generate a custom site preview for each one
-              </li>
-              <li class="flex items-start gap-3 text-sm text-surface-600">
-                <svg class="w-5 h-5 mt-0.5 text-purple-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                Personalized messages you review before sending
-              </li>
-              <li class="flex items-start gap-3 text-sm text-surface-600">
-                <svg class="w-5 h-5 mt-0.5 text-purple-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                Qualified leads delivered to you
-              </li>
-            </ul>
+            <div class="lg:w-3/5">
+              <ul class="space-y-4 border-t border-ink-200 pt-6">
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-ink-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Find local businesses without a website
+                </li>
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-ink-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Generate a custom site preview for each one
+                </li>
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-ink-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Personalized messages you review before sending
+                </li>
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-ink-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Qualified leads delivered to you
+                </li>
+              </ul>
+            </div>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- How We Work Section -->
-  <section class="section bg-surface-50" aria-labelledby="process-heading">
+  <!-- How We Work Section - Horizontal timeline -->
+  <section class="section bg-ink-100" aria-labelledby="process-heading">
     <div class="container">
-      <header class="text-center max-w-3xl mx-auto mb-16">
+      <header class="max-w-3xl mb-16 lg:mb-20 animate-fade-up">
         <h2 id="process-heading" class="section-title">How We Work</h2>
         <p class="section-subtitle">Four steps. Clear timeline. No surprises.</p>
       </header>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <article class="relative animate-fade-up flex flex-col items-center text-center" style="animation-delay: 100ms;">
-          <div class="w-16 h-16 rounded-2xl bg-brand-600 flex items-center justify-center text-white font-bold text-2xl mb-6 flex-shrink-0">01</div>
-          <div>
-            <h3 class="text-lg font-semibold text-surface-950 mb-2">Discover</h3>
-            <p class="text-surface-500 text-sm leading-relaxed">We learn your business, your customers, and what work you want off your plate.</p>
-          </div>
-        </article>
-        <article class="relative animate-fade-up flex flex-col items-center text-center" style="animation-delay: 200ms;">
-          <div class="w-16 h-16 rounded-2xl bg-brand-600 flex items-center justify-center text-white font-bold text-2xl mb-6 flex-shrink-0">02</div>
-          <div>
-            <h3 class="text-lg font-semibold text-surface-950 mb-2">Build</h3>
-            <p class="text-surface-500 text-sm leading-relaxed">We create a working version — site, agent, or lead list — on your real data.</p>
-          </div>
-        </article>
-        <article class="relative animate-fade-up flex flex-col items-center text-center" style="animation-delay: 300ms;">
-          <div class="w-16 h-16 rounded-2xl bg-brand-600 flex items-center justify-center text-white font-bold text-2xl mb-6 flex-shrink-0">03</div>
-          <div>
-            <h3 class="text-lg font-semibold text-surface-950 mb-2">Launch</h3>
-            <p class="text-surface-500 text-sm leading-relaxed">We put it live. You get access, we handle the technical side.</p>
-          </div>
-        </article>
-        <article class="relative animate-fade-up flex flex-col items-center text-center" style="animation-delay: 400ms;">
-          <div class="w-16 h-16 rounded-2xl bg-brand-600 flex items-center justify-center text-white font-bold text-2xl mb-6 flex-shrink-0">04</div>
-          <div>
-            <h3 class="text-lg font-semibold text-surface-950 mb-2">Improve</h3>
-            <p class="text-surface-500 text-sm leading-relaxed">We check in regularly, add capabilities, and fix issues. You stay focused on customers.</p>
-          </div>
-        </article>
+      <div class="relative">
+        <!-- Connecting line -->
+        <div class="hidden lg:block absolute top-10 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ink-200 to-transparent" aria-hidden="true"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-0">
+          <!-- Step 1 -->
+          <article class="relative lg:pl-4 lg:pr-4 animate-fade-up" style="animation-delay: 100ms;">
+            <div class="relative z-10">
+              <div class="flex items-center justify-center lg:justify-start mb-4">
+                <div class="w-20 h-20 rounded-full bg-ink-950 flex items-center justify-center text-ink-50 font-display font-medium text-2xl">01</div>
+              </div>
+              <h3 class="text-lg font-semibold text-ink-950 mb-2 text-center lg:text-left">Discover</h3>
+              <p class="text-ink-500 text-sm leading-relaxed text-center lg:text-left">We learn your business, your customers, and what work you want off your plate.</p>
+            </div>
+          </article>
+
+          <!-- Step 2 -->
+          <article class="relative lg:pl-4 lg:pr-4 animate-fade-up" style="animation-delay: 200ms;">
+            <div class="relative z-10">
+              <div class="flex items-center justify-center lg:justify-start mb-4">
+                <div class="w-20 h-20 rounded-full bg-ink-950 flex items-center justify-center text-ink-50 font-display font-medium text-2xl">02</div>
+              </div>
+              <h3 class="text-lg font-semibold text-ink-950 mb-2 text-center lg:text-left">Build</h3>
+              <p class="text-ink-500 text-sm leading-relaxed text-center lg:text-left">We create a working version — site, agent, or lead list — on your real data.</p>
+            </div>
+          </article>
+
+          <!-- Step 3 -->
+          <article class="relative lg:pl-4 lg:pr-4 animate-fade-up" style="animation-delay: 300ms;">
+            <div class="relative z-10">
+              <div class="flex items-center justify-center lg:justify-start mb-4">
+                <div class="w-20 h-20 rounded-full bg-ink-950 flex items-center justify-center text-ink-50 font-display font-medium text-2xl">03</div>
+              </div>
+              <h3 class="text-lg font-semibold text-ink-950 mb-2 text-center lg:text-left">Launch</h3>
+              <p class="text-ink-500 text-sm leading-relaxed text-center lg:text-left">We put it live. You get access, we handle the technical side.</p>
+            </div>
+          </article>
+
+          <!-- Step 4 -->
+          <article class="relative lg:pl-4 lg:pr-4 animate-fade-up" style="animation-delay: 400ms;">
+            <div class="relative z-10">
+              <div class="flex items-center justify-center lg:justify-start mb-4">
+                <div class="w-20 h-20 rounded-full bg-ink-950 flex items-center justify-center text-ink-50 font-display font-medium text-2xl">04</div>
+              </div>
+              <h3 class="text-lg font-semibold text-ink-950 mb-2 text-center lg:text-left">Improve</h3>
+              <p class="text-ink-500 text-sm leading-relaxed text-center lg:text-left">We check in regularly, add capabilities, and fix issues. You stay focused on customers.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ Section -->
-  <section class="section bg-white" aria-labelledby="faq-heading">
+  <!-- FAQ Section - Inline, not accordion cards -->
+  <section class="section bg-ink-50" aria-labelledby="faq-heading">
     <div class="container">
-      <header class="text-center max-w-3xl mx-auto mb-14">
+      <header class="max-w-3xl mb-14 animate-fade-up">
         <h2 id="faq-heading" class="section-title">Common Questions</h2>
         <p class="section-subtitle">Straight answers. No sales fluff.</p>
       </header>
 
-      <dl class="max-w-3xl mx-auto space-y-4" id="faq-list">
-        <div class="card border-surface-200 faq-item" id="faq-1">
-          <dt>
-            <button class="w-full flex items-center justify-between px-2 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-xl" aria-expanded="false" aria-controls="faq-1-answer">
-              <h3 class="text-lg font-semibold text-surface-950 pr-8">What does "AI agents" actually mean for my business?</h3>
-              <svg class="faq-chevron w-5 h-5 text-surface-400 transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-          </dt>
-          <dd id="faq-1-answer" class="faq-answer hidden px-2 pb-4 pt-0 text-surface-500 leading-relaxed">
-            An agent is software that takes a goal — like "summarize these 20 PDFs" or "draft a blog post from these notes" — and does the steps itself. You don't prompt it repeatedly. It uses tools (search, code, file access) to finish the job and hands you the result.
-          </dd>
+      <dl class="max-w-3xl mx-auto space-y-10">
+        <div class="animate-fade-up border-b border-ink-200 pb-8" style="animation-delay: 100ms;">
+          <dt class="text-lg font-semibold text-ink-950 mb-3">What does "AI agents" actually mean for my business?</dt>
+          <dd class="text-ink-500 leading-relaxed">An agent is software that takes a goal — like "summarize these 20 PDFs" or "draft a blog post from these notes" — and does the steps itself. You don't prompt it repeatedly. It uses tools (search, code, file access) to finish the job and hands you the result.</dd>
         </div>
 
-        <div class="card border-surface-200 faq-item" id="faq-2">
-          <dt>
-            <button class="w-full flex items-center justify-between px-2 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-xl" aria-expanded="false" aria-controls="faq-2-answer">
-              <h3 class="text-lg font-semibold text-surface-950 pr-8">Do I need technical knowledge to work with you?</h3>
-              <svg class="faq-chevron w-5 h-5 text-surface-400 transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-          </dt>
-          <dd id="faq-2-answer" class="faq-answer hidden px-2 pb-4 pt-0 text-surface-500 leading-relaxed">
-            No. We handle the technical side — setup, hosting, maintenance. You get a simple way to use the system (a link, a form, a shared folder). If you ever want to see the code, it's yours, but you never have to touch it.
-          </dd>
+        <div class="animate-fade-up border-b border-ink-200 pb-8" style="animation-delay: 200ms;">
+          <dt class="text-lg font-semibold text-ink-950 mb-3">Do I need technical knowledge to work with you?</dt>
+          <dd class="text-ink-500 leading-relaxed">No. We handle the technical side — setup, hosting, maintenance. You get a simple way to use the system (a link, a form, a shared folder). If you ever want to see the code, it's yours, but you never have to touch it.</dd>
         </div>
 
-        <div class="card border-surface-200 faq-item" id="faq-3">
-          <dt>
-            <button class="w-full flex items-center justify-between px-2 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-xl" aria-expanded="false" aria-controls="faq-3-answer">
-              <h3 class="text-lg font-semibold text-surface-950 pr-8">What if the AI makes a mistake?</h3>
-              <svg class="faq-chevron w-5 h-5 text-surface-400 transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-          </dt>
-          <dd id="faq-3-answer" class="faq-answer hidden px-2 pb-4 pt-0 text-surface-500 leading-relaxed">
-            Agents include checks: they verify sources, run tests, and flag uncertainty. You always review before anything goes live. For ongoing work, we add human checkpoints. Mistakes happen — we design for them.
-          </dd>
+        <div class="animate-fade-up border-b border-ink-200 pb-8" style="animation-delay: 300ms;">
+          <dt class="text-lg font-semibold text-ink-950 mb-3">What if the AI makes a mistake?</dt>
+          <dd class="text-ink-500 leading-relaxed">Agents include checks: they verify sources, run tests, and flag uncertainty. You always review before anything goes live. For ongoing work, we add human checkpoints. Mistakes happen — we design for them.</dd>
         </div>
 
-        <div class="card border-surface-200 faq-item" id="faq-4">
-          <dt>
-            <button class="w-full flex items-center justify-between px-2 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-xl" aria-expanded="false" aria-controls="faq-4-answer">
-              <h3 class="text-lg font-semibold text-surface-950 pr-8">How do you handle my business data?</h3>
-              <svg class="faq-chevron w-5 h-5 text-surface-400 transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-          </dt>
-          <dd id="faq-4-answer" class="faq-answer hidden px-2 pb-4 pt-0 text-surface-500 leading-relaxed">
-            Your data stays in your accounts. We deploy to your Cloudflare, Google, or Microsoft workspace. We don't train models on your data. For sensitive work, we use private models that never leave your infrastructure.
-          </dd>
+        <div class="animate-fade-up border-b border-ink-200 pb-8" style="animation-delay: 400ms;">
+          <dt class="text-lg font-semibold text-ink-950 mb-3">How do you handle my business data?</dt>
+          <dd class="text-ink-500 leading-relaxed">Your data stays in your accounts. We deploy to your Cloudflare, Google, or Microsoft workspace. We don't train models on your data. For sensitive work, we use private models that never leave your infrastructure.</dd>
         </div>
 
-        <div class="card border-surface-200 faq-item" id="faq-5">
-          <dt>
-            <button class="w-full flex items-center justify-between px-2 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-xl" aria-expanded="false" aria-controls="faq-5-answer">
-              <h3 class="text-lg font-semibold text-surface-950 pr-8">How do we start and what does it cost?</h3>
-              <svg class="faq-chevron w-5 h-5 text-surface-400 transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-          </dt>
-          <dd id="faq-5-answer" class="faq-answer hidden px-2 pb-4 pt-0 text-surface-500 leading-relaxed">
-            We start with a short conversation about your business. After that, you get a fixed-price proposal with a clear scope — no hourly billing. Websites, AI agents, and lead generation each have different starting points; we'll give you exact numbers after discovery.
-          </dd>
+        <div class="animate-fade-up" style="animation-delay: 500ms;">
+          <dt class="text-lg font-semibold text-ink-950 mb-3">How do we start and what does it cost?</dt>
+          <dd class="text-ink-500 leading-relaxed">We start with a short conversation about your business. After that, you get a fixed-price proposal with a clear scope — no hourly billing. Websites, AI agents, and lead generation each have different starting points; we'll give you exact numbers after discovery.</dd>
         </div>
       </dl>
     </div>
-
-    <script is:inline>
-      document.querySelectorAll('#faq-list .faq-item').forEach(item => {
-        const btn = item.querySelector('button');
-        const answer = item.querySelector('.faq-answer');
-        btn?.addEventListener('click', () => {
-          const open = item.classList.toggle('open');
-          btn.setAttribute('aria-expanded', String(open));
-        });
-      });
-    </script>
   </section>
 
-  <!-- Final CTA Section -->
-  <section class="section bg-surface-950 relative overflow-hidden" aria-labelledby="cta-heading">
-    <div class="absolute inset-0 bg-gradient-to-br from-brand-900/30 via-transparent to-transparent" aria-hidden="true"></div>
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-brand-600/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
-
+  <!-- Final CTA Section - Minimal, dark background -->
+  <section class="section bg-ink-950 relative overflow-hidden" aria-labelledby="cta-heading">
     <div class="container relative z-10 text-center max-w-3xl mx-auto">
-      <h2 id="cta-heading" class="text-display-xs lg:text-display-sm font-bold text-white tracking-tight mb-6 animate-fade-up">
+      <h2 id="cta-heading" class="font-display font-medium text-ink-50 tracking-tight text-display-xs lg:text-display-sm mb-6 animate-fade-up">
         Ready to see what we can build for you?
       </h2>
-      <p class="text-lg lg:text-xl text-surface-300 mb-10 animate-fade-up animation-delay-100">
+      <p class="text-lg lg:text-xl text-ink-300 mb-10 animate-fade-up animation-delay-100">
         Tell us about your business. We'll reply with a concrete plan — no obligation.
       </p>
       <div class="animate-slide-up animation-delay-200 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="/contact" class="btn-primary w-full sm:w-auto text-lg px-10 py-4 bg-brand-500 hover:bg-brand-400 shadow-cta hover:shadow-cta-hover">
+        <a href="/contact" class="btn-primary w-full sm:w-auto text-lg px-10 py-4 bg-amber-600 hover:bg-amber-500 shadow-cta hover:shadow-cta-hover">
           Start a Conversation
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
         </a>
-        <a href="/services" class="btn-secondary w-full sm:w-auto text-lg px-10 py-4 border-surface-700 text-surface-100 hover:bg-surface-800 hover:border-surface-600">
+        <a href="/services" class="btn-secondary w-full sm:w-auto text-lg px-10 py-4 border-ink-700 text-ink-100 hover:bg-ink-800 hover:border-ink-600">
           View Services
         </a>
       </div>
