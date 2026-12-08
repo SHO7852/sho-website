@@ -43,12 +43,12 @@
     font-family: 'Playfair Display', Georgia, serif;
   }
   a {
-    color: #A87D2E;
+    color: #1A1810;
     text-decoration: none;
     transition: color 0.15s ease;
   }
   a:hover {
-    color: #7D5C22;
+    color: #0F0F0F;
   }
   img,
   svg,
@@ -195,6 +195,10 @@
     @apply inline-flex items-center justify-center gap-2 px-8 py-4 bg-ink-950 text-ink-50 font-semibold rounded-lg shadow-cta transition-all duration-250 ease-expo-out hover:bg-ink-900 hover:shadow-cta-hover hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-50 active:scale-[0.98] active:translate-y-0;
   }
 
+  .btn-primary-inverted {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 bg-amber-600 text-ink-950 font-semibold rounded-lg shadow-cta transition-all duration-250 ease-expo-out hover:bg-amber-500 hover:shadow-cta-hover hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 active:scale-[0.98] active:translate-y-0;
+  }
+
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 px-8 py-4 border border-ink-200 text-ink-900 font-semibold rounded-lg bg-ink-50 transition-all duration-250 ease-expo-out hover:bg-ink-100 hover:border-ink-300 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-50 active:scale-[0.98];
   }
@@ -229,6 +233,14 @@
 
   .label {
     @apply block text-sm font-medium text-ink-700 mb-2;
+  }
+
+  .link-muted {
+    @apply text-ink-700 hover:text-ink-950 transition-colors;
+  }
+
+  .link-muted-dark {
+    @apply text-ink-300 hover:text-ink-100 transition-colors;
   }
 }
 
