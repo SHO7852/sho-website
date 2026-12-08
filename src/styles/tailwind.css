@@ -221,3 +221,10 @@ label { display: block; font-size: 0.875rem; font-weight: 500; color: #374151; m
 .h-5 { height: 1.25rem; }
 .w-6 { width: 1.5rem; }
 .h-6 { height: 1.5rem; }
+
+/* Header navigation: keep at the end of this file */
+.block { display: block; }
+.h-16 { height: 4rem; }
+.p-2 { padding: 0.5rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+@media (min-width: 768px) { .md\:flex { display: flex; } .md\:hidden { display: none; } }
