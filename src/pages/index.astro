@@ -13,7 +13,7 @@ import Layout from '../layouts/Layout.astro';
             <h1 class="font-display font-medium text-ink-950 tracking-tight leading-[1.02] text-display-xs lg:text-display-sm">
               We build websites and AI automation that bring in customers
             </h1>
-            <p class="mt-8 text-lg lg:text-xl text-ink-500 max-w-2xl leading-relaxed font-normal">
+            <p class="mt-8 text-lg lg:text-xl text-ink-600 max-w-2xl leading-relaxed font-normal">
               A fast site that ranks. AI that handles repetitive work. A system that finds new leads. No technical knowledge needed.
             </p>
             <!-- Primary CTA - inline with content -->
@@ -27,7 +27,7 @@ import Layout from '../layouts/Layout.astro';
               </a>
             </div>
             <!-- Trust indicators - minimal, inline -->
-            <div class="mt-12 flex flex-wrap items-center gap-6 lg:gap-10 text-ink-400 text-sm">
+            <div class="mt-12 flex flex-wrap items-center gap-6 lg:gap-10 text-ink-500 text-sm">
               <div class="flex items-center gap-2">
                 <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                 <span>Fast, secure hosting included</span>
@@ -42,25 +42,48 @@ import Layout from '../layouts/Layout.astro';
               </div>
             </div>
           </div>
-          <!-- Right column: visual element - simple ruled lines suggesting structure -->
+          <!-- Right column: What you get - concrete deliverables -->
           <div class="lg:col-span-5 lg:col-start-8 hidden lg:block animate-fade-up animation-delay-200">
-            <div class="relative h-full min-h-[400px]">
-              <!-- Subtle structural lines - editorial feel -->
-              <div class="absolute inset-0" aria-hidden="true">
-                <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ink-200 to-transparent"></div>
-                <div class="absolute top-1/4 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ink-200/50 to-transparent"></div>
-                <div class="absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ink-200/30 to-transparent"></div>
-                <div class="absolute top-3/4 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ink-200/50 to-transparent"></div>
-                <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ink-200 to-transparent"></div>
-                <div class="absolute top-0 bottom-0 left-0 w-px bg-gradient-to-b from-transparent via-ink-200 to-transparent"></div>
-                <div class="absolute top-0 bottom-0 right-0 w-px bg-gradient-to-b from-transparent via-ink-200 to-transparent"></div>
-                <div class="absolute top-0 bottom-0 left-1/4 w-px bg-gradient-to-b from-transparent via-ink-200/30 to-transparent"></div>
-                <div class="absolute top-0 bottom-0 right-1/4 w-px bg-gradient-to-b from-transparent via-ink-200/30 to-transparent"></div>
-              </div>
-              <!-- Accent mark -->
-              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 border-2 border-amber-600/30 rounded-full" aria-hidden="true"></div>
-              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 border-2 border-amber-600/50 rounded-full" aria-hidden="true"></div>
-              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-amber-600 rounded-full" aria-hidden="true"></div>
+            <div class="bg-ink-100 rounded-lg p-8 h-full min-h-[400px]">
+              <h3 class="font-display font-medium text-ink-950 text-lg mb-6">What you get</h3>
+              <dl class="space-y-5 text-ink-700">
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-ink-50 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-ink-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  </div>
+                  <div>
+                    <dt class="font-semibold text-ink-950">A live website</dt>
+                    <dd class="text-sm mt-0.5">Deployed to your Cloudflare account. You own the domain, the code, and the hosting.</dd>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-ink-50 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-ink-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                  </div>
+                  <div>
+                    <dt class="font-semibold text-ink-950">Working AI agents</dt>
+                    <dd class="text-sm mt-0.5">Research, writing, data entry, scheduling — running on your data, triggered on your schedule.</dd>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-ink-50 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-ink-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                  </div>
+                  <div>
+                    <dt class="font-semibold text-ink-950">Qualified lead list</dt>
+                    <dd class="text-sm mt-0.5">Local businesses without websites, each with a custom preview and a message you approve before sending.</dd>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-ink-50 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-ink-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                  </div>
+                  <div>
+                    <dt class="font-semibold text-ink-950">Ongoing support</dt>
+                    <dd class="text-sm mt-0.5">We check in, add capabilities, fix issues. No retainers — you decide when you need us.</dd>
+                  </div>
+                </div>
+              </dl>
             </div>
           </div>
         </div>
@@ -82,7 +105,7 @@ import Layout from '../layouts/Layout.astro';
           <div class="flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-12">
             <div class="lg:w-2/5 flex-shrink-0">
               <h3 class="text-display-xs lg:text-display-sm font-medium text-ink-950 tracking-tight">AI Agents &amp; Automation</h3>
-              <p class="mt-4 text-lg text-ink-500 leading-relaxed">We build AI that does your repetitive work: research, writing, data entry, scheduling. You describe the task; the agent handles it.</p>
+              <p class="mt-4 text-lg text-ink-600 leading-relaxed">We build AI that does your repetitive work: research, writing, data entry, scheduling. You describe the task; the agent handles it.</p>
             </div>
             <div class="lg:w-3/5">
               <ul class="space-y-4 border-t border-ink-200 pt-6">
@@ -132,7 +155,7 @@ import Layout from '../layouts/Layout.astro';
             </div>
             <div class="lg:w-2/5 order-1 lg:order-2 flex-shrink-0">
               <h3 class="text-display-xs lg:text-display-sm font-medium text-ink-950 tracking-tight">Custom Websites</h3>
-              <p class="mt-4 text-lg text-ink-500 leading-relaxed">A fast, modern site that shows up in search. We handle design, copy, images, and hosting. You approve the result.</p>
+              <p class="mt-4 text-lg text-ink-600 leading-relaxed">A fast, modern site that shows up in search. We handle design, copy, images, and hosting. You approve the result.</p>
             </div>
           </div>
         </article>
@@ -142,7 +165,7 @@ import Layout from '../layouts/Layout.astro';
           <div class="flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-12">
             <div class="lg:w-2/5 flex-shrink-0">
               <h3 class="text-display-xs lg:text-display-sm font-medium text-ink-950 tracking-tight">Lead Generation</h3>
-              <p class="mt-4 text-lg text-ink-500 leading-relaxed">We find businesses that need a website, build them a tailored sample, and help you reach out. You decide who to talk to.</p>
+              <p class="mt-4 text-lg text-ink-600 leading-relaxed">We find businesses that need a website, build them a tailored sample, and help you reach out. You decide who to talk to.</p>
             </div>
             <div class="lg:w-3/5">
               <ul class="space-y-4 border-t border-ink-200 pt-6">
@@ -190,7 +213,7 @@ import Layout from '../layouts/Layout.astro';
                 <div class="w-20 h-20 rounded-full bg-ink-950 flex items-center justify-center text-ink-50 font-display font-medium text-2xl">01</div>
               </div>
               <h3 class="text-lg font-semibold text-ink-950 mb-2 text-center lg:text-left">Discover</h3>
-              <p class="text-ink-500 text-sm leading-relaxed text-center lg:text-left">We learn your business, your customers, and what work you want off your plate.</p>
+              <p class="text-ink-600 text-sm leading-relaxed text-center lg:text-left">We learn your business, your customers, and what work you want off your plate.</p>
             </div>
           </article>
 
@@ -201,7 +224,7 @@ import Layout from '../layouts/Layout.astro';
                 <div class="w-20 h-20 rounded-full bg-ink-950 flex items-center justify-center text-ink-50 font-display font-medium text-2xl">02</div>
               </div>
               <h3 class="text-lg font-semibold text-ink-950 mb-2 text-center lg:text-left">Build</h3>
-              <p class="text-ink-500 text-sm leading-relaxed text-center lg:text-left">We create a working version — site, agent, or lead list — on your real data.</p>
+              <p class="text-ink-600 text-sm leading-relaxed text-center lg:text-left">We create a working version — site, agent, or lead list — on your real data.</p>
             </div>
           </article>
 
@@ -212,7 +235,7 @@ import Layout from '../layouts/Layout.astro';
                 <div class="w-20 h-20 rounded-full bg-ink-950 flex items-center justify-center text-ink-50 font-display font-medium text-2xl">03</div>
               </div>
               <h3 class="text-lg font-semibold text-ink-950 mb-2 text-center lg:text-left">Launch</h3>
-              <p class="text-ink-500 text-sm leading-relaxed text-center lg:text-left">We put it live. You get access, we handle the technical side.</p>
+              <p class="text-ink-600 text-sm leading-relaxed text-center lg:text-left">We put it live. You get access, we handle the technical side.</p>
             </div>
           </article>
 
@@ -223,7 +246,7 @@ import Layout from '../layouts/Layout.astro';
                 <div class="w-20 h-20 rounded-full bg-ink-950 flex items-center justify-center text-ink-50 font-display font-medium text-2xl">04</div>
               </div>
               <h3 class="text-lg font-semibold text-ink-950 mb-2 text-center lg:text-left">Improve</h3>
-              <p class="text-ink-500 text-sm leading-relaxed text-center lg:text-left">We check in regularly, add capabilities, and fix issues. You stay focused on customers.</p>
+              <p class="text-ink-600 text-sm leading-relaxed text-center lg:text-left">We check in regularly, add capabilities, and fix issues. You stay focused on customers.</p>
             </div>
           </article>
         </div>
@@ -242,27 +265,27 @@ import Layout from '../layouts/Layout.astro';
       <dl class="max-w-3xl mx-auto space-y-10">
         <div class="animate-fade-up border-b border-ink-200 pb-8" style="animation-delay: 100ms;">
           <dt class="text-lg font-semibold text-ink-950 mb-3">What does "AI agents" actually mean for my business?</dt>
-          <dd class="text-ink-500 leading-relaxed">An agent is software that takes a goal — like "summarize these 20 PDFs" or "draft a blog post from these notes" — and does the steps itself. You don't prompt it repeatedly. It uses tools (search, code, file access) to finish the job and hands you the result.</dd>
+          <dd class="text-ink-600 leading-relaxed">An agent is software that takes a goal — like "summarize these 20 PDFs" or "draft a blog post from these notes" — and does the steps itself. You don't prompt it repeatedly. It uses tools (search, code, file access) to finish the job and hands you the result.</dd>
         </div>
 
         <div class="animate-fade-up border-b border-ink-200 pb-8" style="animation-delay: 200ms;">
           <dt class="text-lg font-semibold text-ink-950 mb-3">Do I need technical knowledge to work with you?</dt>
-          <dd class="text-ink-500 leading-relaxed">No. We handle the technical side — setup, hosting, maintenance. You get a simple way to use the system (a link, a form, a shared folder). If you ever want to see the code, it's yours, but you never have to touch it.</dd>
+          <dd class="text-ink-600 leading-relaxed">No. We handle the technical side — setup, hosting, maintenance. You get a simple way to use the system (a link, a form, a shared folder). If you ever want to see the code, it's yours, but you never have to touch it.</dd>
         </div>
 
         <div class="animate-fade-up border-b border-ink-200 pb-8" style="animation-delay: 300ms;">
           <dt class="text-lg font-semibold text-ink-950 mb-3">What if the AI makes a mistake?</dt>
-          <dd class="text-ink-500 leading-relaxed">Agents include checks: they verify sources, run tests, and flag uncertainty. You always review before anything goes live. For ongoing work, we add human checkpoints. Mistakes happen — we design for them.</dd>
+          <dd class="text-ink-600 leading-relaxed">Agents include checks: they verify sources, run tests, and flag uncertainty. You always review before anything goes live. For ongoing work, we add human checkpoints. Mistakes happen — we design for them.</dd>
         </div>
 
         <div class="animate-fade-up border-b border-ink-200 pb-8" style="animation-delay: 400ms;">
           <dt class="text-lg font-semibold text-ink-950 mb-3">How do you handle my business data?</dt>
-          <dd class="text-ink-500 leading-relaxed">Your data stays in your accounts. We deploy to your Cloudflare, Google, or Microsoft workspace. We don't train models on your data. For sensitive work, we use private models that never leave your infrastructure.</dd>
+          <dd class="text-ink-600 leading-relaxed">Your data stays in your accounts. We deploy to your Cloudflare, Google, or Microsoft workspace. We don't train models on your data. For sensitive work, we use private models that never leave your infrastructure.</dd>
         </div>
 
         <div class="animate-fade-up" style="animation-delay: 500ms;">
           <dt class="text-lg font-semibold text-ink-950 mb-3">How do we start and what does it cost?</dt>
-          <dd class="text-ink-500 leading-relaxed">We start with a short conversation about your business. After that, you get a fixed-price proposal with a clear scope — no hourly billing. Websites, AI agents, and lead generation each have different starting points; we'll give you exact numbers after discovery.</dd>
+          <dd class="text-ink-600 leading-relaxed">We start with a short conversation about your business. After that, you get a fixed-price proposal with a clear scope — no hourly billing. Websites, AI agents, and lead generation each have different starting points; we'll give you exact numbers after discovery.</dd>
         </div>
       </dl>
     </div>
@@ -274,15 +297,15 @@ import Layout from '../layouts/Layout.astro';
       <h2 id="cta-heading" class="font-display font-medium text-ink-50 tracking-tight text-display-xs lg:text-display-sm mb-6 animate-fade-up">
         Ready to see what we can build for you?
       </h2>
-      <p class="text-lg lg:text-xl text-ink-300 mb-10 animate-fade-up animation-delay-100">
+      <p class="text-lg lg:text-xl text-ink-200 mb-10 animate-fade-up animation-delay-100">
         Tell us about your business. We'll reply with a concrete plan — no obligation.
       </p>
       <div class="animate-slide-up animation-delay-200 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="/contact" class="btn-primary w-full sm:w-auto text-lg px-10 py-4 bg-amber-600 hover:bg-amber-500 shadow-cta hover:shadow-cta-hover">
+        <a href="/contact" class="btn-primary w-full sm:w-auto text-lg px-10 py-4">
           Start a Conversation
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
         </a>
-        <a href="/services" class="btn-secondary w-full sm:w-auto text-lg px-10 py-4 border-ink-700 text-ink-100 hover:bg-ink-800 hover:border-ink-600">
+        <a href="/services" class="w-full sm:w-auto text-lg px-10 py-4 inline-flex items-center justify-center gap-2 font-semibold rounded-lg bg-ink-800 text-ink-50 border border-ink-700 transition-all duration-250 ease-expo-out hover:bg-ink-700 hover:border-ink-600 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 active:scale-[0.98]">
           View Services
         </a>
       </div>
