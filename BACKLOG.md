@@ -3,9 +3,14 @@
 ## Open Items
 
 - [x] Add Open Graph and Twitter Card meta tags to all pages (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -i "og:\|twitter:"`)
-- [ ] Create custom branded 404 page matching site design (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/nonexistent-page | grep -c "SHO"`)
-- [ ] Update robots.txt with sitemap reference and standard directives (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/robots.txt | grep -i sitemap`)
+- [x] Create custom branded 404 page matching site design (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/nonexistent-page | grep -c "SHO"`)
+- [x] Update robots.txt with sitemap reference and standard directives (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/robots.txt | grep -i sitemap`)
+- [x] Fix broken form action link on contact page (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'action="#"'` returns 0)
+- [ ] Ensure all decorative SVG icons have aria-hidden="true" (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'svg.*aria-hidden="true"'` > 10)
+- [ ] Add preconnect for fonts.gstatic.com on all pages (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'preconnect.*fonts.gstatic.com'`)
+- [ ] Verify sitemap.xml lastmod dates are current (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c '2026-12-09'`)
 
 ## Lessons
 
 - 2026-12-09: Added Open Graph and Twitter Card meta tags to all pages via Layout.astro. Each page now passes its own title and description. Created og-default.svg in public/ for default social sharing image. Verified all 4 pages (/, /services, /contact, /news) return 200 with proper OG tags.
+- 2026-12-09: Fixed broken form action="#" on contact page. Removed action attribute (defaults to current page). Verified all 4 pages return 200 with stylesheet after Cloudflare deploy. Commit db904be.
