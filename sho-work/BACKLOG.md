@@ -2,8 +2,6 @@
 
 ## Open Items
 
-3. **Add favicon.svg** — `/favicon.svg` returns 404. Add an SVG favicon to `public/favicon.svg` for modern browsers.
-
 4. **Add apple-touch-icon.png** — `/apple-touch-icon.png` returns 404. Add Apple touch icon to `public/apple-touch-icon.png`.
 
 5. **Create custom 404 page** — `/404` returns 404 (generic). Create `src/pages/404.astro` with a helpful 404 page.
@@ -24,7 +22,7 @@
 
 2. **Add favicon.ico** — Created `public/favicon.ico` with SHO branding.
 
-3. **Add favicon.svg** — `/favicon.svg` returns 404. Add an SVG favicon to `public/favicon.svg` for modern browsers.
+3. **Add favicon.svg** — Created `public/favicon.svg` and linked in `Layout.astro`.
 
 4. **Add apple-touch-icon.png** — `/apple-touch-icon.png` returns 404. Add Apple touch icon to `public/apple-touch-icon.png`.
 
