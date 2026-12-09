@@ -2,7 +2,7 @@
 
 ## Open Items
 
-5. **Create custom 404 page** — `/404` returns 404 (generic). Create `src/pages/404.astro` with a helpful 404 page.
+5. ~~**Create custom 404 page** — `/404` returns 404 (generic). Create `src/pages/404.astro` with a helpful 404 page.~~ ✓ Done (commit TBD)
 
 6. **Add Open Graph tags to all pages** — No `og:title`, `og:description`, `og:image`, `og:url`, `og:type` on any page. Add to `Layout.astro` with page-specific values.
 
