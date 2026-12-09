@@ -2,8 +2,6 @@
 
 ## Open Items
 
-2. **Add favicon.ico** — `/favicon.ico` returns 404. Add a favicon to `public/favicon.ico`.
-
 3. **Add favicon.svg** — `/favicon.svg` returns 404. Add an SVG favicon to `public/favicon.svg` for modern browsers.
 
 4. **Add apple-touch-icon.png** — `/apple-touch-icon.png` returns 404. Add Apple touch icon to `public/apple-touch-icon.png`.
@@ -24,7 +22,7 @@
 
 1. **Add sitemap.xml** — Created `public/sitemap.xml` with all pages (/, /services, /contact, /news).
 
-2. **Add favicon.ico** — `/favicon.ico` returns 404. Add a favicon to `public/favicon.ico`.
+2. **Add favicon.ico** — Created `public/favicon.ico` with SHO branding.
 
 3. **Add favicon.svg** — `/favicon.svg` returns 404. Add an SVG favicon to `public/favicon.svg` for modern browsers.
 
