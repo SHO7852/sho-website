@@ -1,44 +1,107 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import '../styles/tailwind.css';
 ---
 <Layout
   title="Services | SHO"
   description="Three core services: AI Agents &amp; Automation, Custom Websites, and Lead Generation. Done well."
 >
-  <section class="section bg-white">
+  <!-- Services Section - Varied content blocks, not identical cards -->
+  <section class="section bg-ink-50" aria-labelledby="services-heading">
     <div class="container">
-      <header class="text-center mb-16">
-        <h1 class="section-title">Services</h1>
+      <header class="max-w-3xl mb-16 animate-fade-up">
+        <h2 id="services-heading" class="section-title">What We Build</h2>
         <p class="section-subtitle">Three things. Done well.</p>
       </header>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <article class="card">
-          <h2 class="text-2xl font-semibold text-surface-950 mb-6">AI Agents &amp; Automation</h2>
-          <ul class="space-y-3">
-            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Research agents that read sources and write summaries</li>
-            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Content pipelines: idea to draft to ready-to-post</li>
-            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Data entry and formatting across your tools</li>
-            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Scheduled tasks that run on their own</li>
-          </ul>
+
+      <div class="space-y-8 lg:space-y-12">
+        <!-- Service 1: AI Agents & Automation - Wide block with list -->
+        <article class="content-block animate-fade-up" style="animation-delay: 100ms;">
+          <div class="flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-12">
+            <div class="lg:w-2/5 flex-shrink-0">
+              <h3 class="text-display-xs lg:text-display-sm font-medium text-ink-950 tracking-tight">AI Agents &amp; Automation</h3>
+              <p class="mt-4 text-lg text-ink-600 leading-relaxed">We build AI that does your repetitive work: research, writing, data entry, scheduling. You describe the task; the agent handles it.</p>
+            </div>
+            <div class="lg:w-3/5">
+              <ul class="space-y-4 border-t border-ink-200 pt-6">
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-amber-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Research agents that read sources and write summaries
+                </li>
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-amber-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Content pipelines: idea to draft to ready-to-post
+                </li>
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-amber-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Data entry and formatting across your tools
+                </li>
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-amber-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Scheduled tasks that run on their own
+                </li>
+              </ul>
+            </div>
+          </div>
         </article>
-        <article class="card">
-          <h2 class="text-2xl font-semibold text-surface-950 mb-6">Custom Websites</h2>
-          <ul class="space-y-3">
-            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Built for search rankings from day one</li>
-            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Professional copy and AI-generated images included</li>
-            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Hosting and security handled by us</li>
-            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Easy updates without a developer</li>
-          </ul>
+
+        <!-- Service 2: Custom Websites - Reversed layout -->
+        <article class="content-block animate-fade-up" style="animation-delay: 200ms;">
+          <div class="flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-12">
+            <div class="lg:w-3/5 order-2 lg:order-1">
+              <ul class="space-y-4 border-t border-ink-200 pt-6">
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-sage-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Built for search rankings from day one
+                </li>
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-sage-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Professional copy and AI-generated images included
+                </li>
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-sage-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Hosting and security handled by us
+                </li>
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-sage-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Easy updates without a developer
+                </li>
+              </ul>
+            </div>
+            <div class="lg:w-2/5 order-1 lg:order-2 flex-shrink-0">
+              <h3 class="text-display-xs lg:text-display-sm font-medium text-ink-950 tracking-tight">Custom Websites</h3>
+              <p class="mt-4 text-lg text-ink-600 leading-relaxed">A fast, modern site that shows up in search. We handle design, copy, images, and hosting. You approve the result.</p>
+            </div>
+          </div>
         </article>
-        <article class="card">
-          <h2 class="text-2xl font-semibold text-surface-950 mb-6">Lead Generation</h2>
-          <ul class="space-y-3">
-            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Find local businesses without a website</li>
-            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Generate a custom site preview for each one</li>
-            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Personalized messages you review before sending</li>
-            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Qualified leads delivered to you</li>
-          </ul>
+
+        <!-- Service 3: Lead Generation - Full width with icon row -->
+        <article class="content-block animate-fade-up" style="animation-delay: 300ms;">
+          <div class="flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-12">
+            <div class="lg:w-2/5 flex-shrink-0">
+              <h3 class="text-display-xs lg:text-display-sm font-medium text-ink-950 tracking-tight">Lead Generation</h3>
+              <p class="mt-4 text-lg text-ink-600 leading-relaxed">We find businesses that need a website, build them a tailored sample, and help you reach out. You decide who to talk to.</p>
+            </div>
+            <div class="lg:w-3/5">
+              <ul class="space-y-4 border-t border-ink-200 pt-6">
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-ink-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Find local businesses without a website
+                </li>
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-ink-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Generate a custom site preview for each one
+                </li>
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-ink-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Personalized messages you review before sending
+                </li>
+                <li class="flex items-start gap-3 text-ink-600 leading-relaxed">
+                  <svg class="w-5 h-5 mt-0.5 text-ink-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  Qualified leads delivered to you
+                </li>
+              </ul>
+            </div>
+          </div>
         </article>
       </div>
     </div>

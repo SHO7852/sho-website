@@ -12,7 +12,7 @@
 
 9. ~~**Update robots.txt with sitemap reference** — Current robots.txt exists but doesn't reference sitemap.xml. Add `Sitemap: https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml`.~~ ✓ Done
 
-10. **Fix /services page uses old design** — Live `/services` shows old "card" classes, "surface-950", "brand-600", "green-600", "purple-600" colors. Needs to match current design system.
+10. ~~**Fix /services page uses old design** — Live `/services` shows old "card" classes, "surface-950", "brand-600", "green-600", "purple-600" colors. Needs to match current design system.~~ ✓ Done
 
 ## Done
 
