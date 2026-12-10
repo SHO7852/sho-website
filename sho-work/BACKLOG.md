@@ -2,11 +2,11 @@
 
 ## Open Items
 
-14. ~~**Fix /news page design inconsistency** — The `/news` page uses gray/blue theme (`bg-white`, `text-gray-900`, `border-gray-200`, `text-blue-600`) instead of the site's ink design system (`bg-ink-50`, `text-ink-900`, `border-ink-200`, `text-amber-600`). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'text-gray-'` returns > 0; same command on `/`, `/services`, `/contact` returns 0.~~ ✓ Done
+17. ~~**Add theme-color meta tag to all pages** — Missing `<meta name="theme-color" content="#0f172a">` (ink-950) for mobile browser UI theming. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'theme-color'` returns 0 (same for /services, /contact, /news).~~ ✓ Done
 
-15. ~~**Add aria-labelledby to /news and /contact main sections** — The main `<section>` on `/news` and `/contact` lacks `aria-labelledby` linking to its heading. Other pages (`/services`, FAQ, process, CTA sections) have it. Provable: `curl -s <url> | grep -c 'section.*aria-labelledby'` returns 0 for `/news` and `/contact` but > 0 for `/services`.~~ ✓ Done
+18. **Add autocomplete attributes to contact form inputs** — Form inputs for name, email, company, message lack `autocomplete` attributes for browser autofill. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'autocomplete='` returns 0.
 
-16. ~~**Make sitemap.xml lastmod dates dynamic** — The `sitemap.xml` has static `lastmod` dates (2026-12-09) that don't reflect actual content updates (news articles show 7 Dec 2026). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep lastmod` shows fixed dates; news content has different dates.~~ ✓ Done
+19. **Add datetime attribute to news page time elements** — `<time>` elements on `/news` show human-readable dates but lack machine-readable `datetime` attribute (ISO 8601). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'time.*datetime='` returns 0.
 
 ## Done
 
