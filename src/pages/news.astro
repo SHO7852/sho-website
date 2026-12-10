@@ -29,7 +29,7 @@ function formatDate(dateStr) {
         {news.map((article, index) => (
           <article class="content-block animate-fade-up border border-ink-200 rounded-lg p-6 hover:border-ink-300 transition-colors" style={`animation-delay: ${100 + index * 100}ms`}>
             <div class="flex items-center gap-4 flex-wrap">
-              <time class="text-sm text-ink-500 whitespace-nowrap">{formatDate(article.data.date)}</time>
+              <time class="text-sm text-ink-500 whitespace-nowrap" datetime={article.data.date}>{formatDate(article.data.date)}</time>
               <span class="px-2 py-1 bg-amber-100 text-amber-700 text-xs font-medium rounded">{article.data.tags[0]}</span>
               <span class="px-2 py-1 bg-ink-100 text-ink-700 text-xs font-medium rounded">{article.data.llmProvider || 'N/A'}</span>
             </div>
