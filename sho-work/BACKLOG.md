@@ -6,7 +6,11 @@
 
 17. **Add autocomplete attributes to contact form inputs** — Form inputs for name, email, company, message lack `autocomplete` attributes for browser autofill. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'autocomplete='` returns 0. ✓ Done
 
-18.
+18. **Optimize robots.txt crawl-delay from 10s to 5s** — Current `Crawl-delay: 10` is aggressive; 5s is more standard and allows faster indexing. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/robots.txt | grep -c 'Crawl-delay: 5'` returns 0. ✓ Done
+
+19. **Add JSON-LD Organization structured data to all pages** — No `application/ld+json` script tags present for Organization/WebSite schema. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'application/ld+json'` returns 0 (same for /services, /contact, /news).
+
+20. **Add honeypot field to contact form for spam protection** — Form lacks a hidden honeypot input to catch bots. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'name="honeypot"'` returns 0.
 
 19. ~~**Add datetime attribute to news page time elements** — `<time>` elements on `/news` show human-readable dates but lack machine-readable `datetime` attribute (ISO 8601). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'time.*datetime='` returns 0.~~ ✓ Done
 
