@@ -19,30 +19,30 @@ function formatDate(dateStr) {
   description="Daily automated research, AI summaries, and industry updates from SHO."
   ogImage="/og-news.svg"
 >
-  <section class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <header class="mb-12">
-        <h1 class="text-4xl font-bold text-gray-900">News & Insights</h1>
-        <p class="mt-4 text-xl text-gray-600">Daily automated research, AI summaries, and industry updates.</p>
+  <section class="section bg-ink-50" aria-labelledby="news-heading">
+    <div class="container">
+      <header class="max-w-3xl mb-16 animate-fade-up">
+        <h1 id="news-heading" class="section-title">News &amp; Insights</h1>
+        <p class="section-subtitle">Daily automated research, AI summaries, and industry updates.</p>
       </header>
       <div class="space-y-8">
-        {news.map((article) => (
-          <article class="border border-gray-200 rounded-xl p-6 hover:border-blue-200 transition-colors">
+        {news.map((article, index) => (
+          <article class="content-block animate-fade-up border border-ink-200 rounded-lg p-6 hover:border-ink-300 transition-colors" style={`animation-delay: ${100 + index * 100}ms`}>
             <div class="flex items-center gap-4 flex-wrap">
-              <time class="text-sm text-gray-500 whitespace-nowrap">{formatDate(article.data.date)}</time>
-              <span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded">{article.data.tags[0]}</span>
-              <span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded">{article.data.llmProvider || 'N/A'}</span>
+              <time class="text-sm text-ink-500 whitespace-nowrap">{formatDate(article.data.date)}</time>
+              <span class="px-2 py-1 bg-amber-100 text-amber-700 text-xs font-medium rounded">{article.data.tags[0]}</span>
+              <span class="px-2 py-1 bg-ink-100 text-ink-700 text-xs font-medium rounded">{article.data.llmProvider || 'N/A'}</span>
             </div>
-            <h2 class="mt-3 text-2xl font-semibold text-gray-900">{article.data.title}</h2>
-            <p class="mt-3 text-gray-600">{article.data.summary}</p>
+            <h2 class="mt-3 text-xl lg:text-2xl font-semibold text-ink-950">{article.data.title}</h2>
+            <p class="mt-3 text-ink-600 leading-relaxed">{article.data.summary}</p>
             <div class="mt-4 flex items-center gap-4">
-              <a href={article.data.url} target="_blank" rel="noopener" class="text-blue-600 hover:text-blue-700 font-medium">Read original →</a>
-              <span class="text-sm text-gray-500">via {article.data.source}</span>
+              <a href={article.data.url} target="_blank" rel="noopener" class="text-amber-600 hover:text-amber-700 font-medium">Read original →</a>
+              <span class="text-sm text-ink-500">via {article.data.source}</span>
             </div>
           </article>
         ))}
         {news.length === 0 && (
-          <div class="text-center py-12 text-gray-500">
+          <div class="text-center py-12 text-ink-500">
             <p>No news articles yet. Check back tomorrow!</p>
           </div>
         )}

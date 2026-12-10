@@ -2,23 +2,11 @@
 
 ## Open Items
 
-5. ~~**Create custom 404 page** — `/404` returns 404 (generic). Create `src/pages/404.astro` with a helpful 404 page.~~ ✓ Done (commit 3e24e45)
+14. ~~**Fix /news page design inconsistency** — The `/news` page uses gray/blue theme (`bg-white`, `text-gray-900`, `border-gray-200`, `text-blue-600`) instead of the site's ink design system (`bg-ink-50`, `text-ink-900`, `border-ink-200`, `text-amber-600`). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'text-gray-'` returns > 0; same command on `/`, `/services`, `/contact` returns 0.~~ ✓ Done
 
-6. ~~**Add Open Graph tags to all pages** — No `og:title`, `og:description`, `og:image`, `og:url`, `og:type` on any page. Add to `Layout.astro` with page-specific values.~~ ✓ Done (verified live)
+15. **Add aria-labelledby to /news and /contact main sections** — The main `<section>` on `/news` and `/contact` lacks `aria-labelledby` linking to its heading. Other pages (`/services`, FAQ, process, CTA sections) have it. Provable: `curl -s <url> | grep -c 'section.*aria-labelledby'` returns 0 for `/news` and `/contact` but > 0 for `/services`.
 
-7. ~~**Add Twitter Card tags to all pages** — No `twitter:card`, `twitter:title`, `twitter:description`, `twitter:image` on any page. Add to `Layout.astro`.~~ ✓ Done (verified live)
-
-8. ~~**Fix duplicate meta descriptions** — All pages share "SHO - Business automation, AI agents, and digital solutions". Make each page-specific in Layout.astro.~~ ✓ Done (verified live)
-
-9. ~~**Update robots.txt with sitemap reference** — Current robots.txt exists but doesn't reference sitemap.xml. Add `Sitemap: https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml`.~~ ✓ Done
-
-10. ~~**Fix /services page uses old design** — Live `/services` shows old "card" classes, "surface-950", "brand-600", "green-600", "purple-600" colors. Needs to match current design system.~~ ✓ Done
-
-11. **Create unique og:image for each page** — All pages currently use `/og-default.svg`. Create page-specific OG images for `/`, `/services`, `/contact`, `/news` and update Layout.astro to use them. Provable: `curl -s <url> | grep 'og:image'` shows different URLs per page. ✓ Done
-
-12. ~~**Add crawl-delay to robots.txt** — Current robots.txt lacks a `Crawl-delay` directive. Add `Crawl-delay: 10` for polite crawling. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/robots.txt` shows the directive.~~ ✓ Done
-
-13. ~~**Image alt text audit** — Verify no `<img>` tags across all pages are missing `alt` attributes. Provable: `curl -s <url> | grep -c '<img'` and `grep -c 'alt='` counts match.~~ ✓ Done (verified: 0 images on all pages)
+16. **Make sitemap.xml lastmod dates dynamic** — The `sitemap.xml` has static `lastmod` dates (2026-12-09) that don't reflect actual content updates (news articles show 7 Dec 2026). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep lastmod` shows fixed dates; news content has different dates.
 
 ## Done
 
