@@ -4,7 +4,9 @@
 
 17. ~~**Add theme-color meta tag to all pages** — Missing `<meta name="theme-color" content="#0f172a">` (ink-950) for mobile browser UI theming. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'theme-color'` returns 0 (same for /services, /contact, /news).~~ ✓ Done
 
-18. **Add autocomplete attributes to contact form inputs** — Form inputs for name, email, company, message lack `autocomplete` attributes for browser autofill. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'autocomplete='` returns 0.
+17. **Add autocomplete attributes to contact form inputs** — Form inputs for name, email, company, message lack `autocomplete` attributes for browser autofill. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'autocomplete='` returns 0. ✓ Done
+
+18.
 
 19. **Add datetime attribute to news page time elements** — `<time>` elements on `/news` show human-readable dates but lack machine-readable `datetime` attribute (ISO 8601). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'time.*datetime='` returns 0.
 

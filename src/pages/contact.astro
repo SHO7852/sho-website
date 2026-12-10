@@ -18,19 +18,19 @@ import Layout from '../layouts/Layout.astro';
           <form class="space-y-6" method="POST">
             <div>
               <label for="name" class="label">Name</label>
-              <input type="text" id="name" name="name" required class="input-field" />
+              <input type="text" id="name" name="name" required class="input-field" autocomplete="name" />
             </div>
             <div>
               <label for="email" class="label">Email</label>
-              <input type="email" id="email" name="email" required class="input-field" />
+              <input type="email" id="email" name="email" required class="input-field" autocomplete="email" />
             </div>
             <div>
               <label for="company" class="label">Company</label>
-              <input type="text" id="company" name="company" class="input-field" />
+              <input type="text" id="company" name="company" class="input-field" autocomplete="organization" />
             </div>
             <div>
               <label for="message" class="label">Message</label>
-              <textarea id="message" name="message" rows="5" required class="input-field resize-y"></textarea>
+              <textarea id="message" name="message" rows="5" required class="input-field resize-y" autocomplete="off"></textarea>
             </div>
             <button type="submit" class="w-full btn-primary">Send Message</button>
           </form>
