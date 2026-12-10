@@ -14,7 +14,7 @@
 
 10. ~~**Fix /services page uses old design** — Live `/services` shows old "card" classes, "surface-950", "brand-600", "green-600", "purple-600" colors. Needs to match current design system.~~ ✓ Done
 
-11. **Create unique og:image for each page** — All pages currently use `/og-default.svg`. Create page-specific OG images for `/`, `/services`, `/contact`, `/news` and update Layout.astro to use them. Provable: `curl -s <url> | grep 'og:image'` shows different URLs per page.
+11. **Create unique og:image for each page** — All pages currently use `/og-default.svg`. Create page-specific OG images for `/`, `/services`, `/contact`, `/news` and update Layout.astro to use them. Provable: `curl -s <url> | grep 'og:image'` shows different URLs per page. ✓ Done
 
 12. ~~**Add crawl-delay to robots.txt** — Current robots.txt lacks a `Crawl-delay` directive. Add `Crawl-delay: 10` for polite crawling. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/robots.txt` shows the directive.~~ ✓ Done
 
