@@ -6,7 +6,7 @@
 
 15. ~~**Add aria-labelledby to /news and /contact main sections** — The main `<section>` on `/news` and `/contact` lacks `aria-labelledby` linking to its heading. Other pages (`/services`, FAQ, process, CTA sections) have it. Provable: `curl -s <url> | grep -c 'section.*aria-labelledby'` returns 0 for `/news` and `/contact` but > 0 for `/services`.~~ ✓ Done
 
-16. **Make sitemap.xml lastmod dates dynamic** — The `sitemap.xml` has static `lastmod` dates (2026-12-09) that don't reflect actual content updates (news articles show 7 Dec 2026). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep lastmod` shows fixed dates; news content has different dates.
+16. ~~**Make sitemap.xml lastmod dates dynamic** — The `sitemap.xml` has static `lastmod` dates (2026-12-09) that don't reflect actual content updates (news articles show 7 Dec 2026). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep lastmod` shows fixed dates; news content has different dates.~~ ✓ Done
 
 ## Done
 
