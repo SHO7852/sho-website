@@ -16,7 +16,7 @@
 
 11. **Create unique og:image for each page** — All pages currently use `/og-default.svg`. Create page-specific OG images for `/`, `/services`, `/contact`, `/news` and update Layout.astro to use them. Provable: `curl -s <url> | grep 'og:image'` shows different URLs per page.
 
-12. **Add crawl-delay to robots.txt** — Current robots.txt lacks a `Crawl-delay` directive. Add `Crawl-delay: 10` for polite crawling. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/robots.txt` shows the directive.
+12. ~~**Add crawl-delay to robots.txt** — Current robots.txt lacks a `Crawl-delay` directive. Add `Crawl-delay: 10` for polite crawling. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/robots.txt` shows the directive.~~ ✓ Done
 
 13. **Image alt text audit** — Verify no `<img>` tags across all pages are missing `alt` attributes. Provable: `curl -s <url> | grep -c '<img'` and `grep -c 'alt='` counts match.
 
