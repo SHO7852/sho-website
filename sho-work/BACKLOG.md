@@ -18,7 +18,7 @@
 
 12. ~~**Add crawl-delay to robots.txt** — Current robots.txt lacks a `Crawl-delay` directive. Add `Crawl-delay: 10` for polite crawling. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/robots.txt` shows the directive.~~ ✓ Done
 
-13. **Image alt text audit** — Verify no `<img>` tags across all pages are missing `alt` attributes. Provable: `curl -s <url> | grep -c '<img'` and `grep -c 'alt='` counts match.
+13. ~~**Image alt text audit** — Verify no `<img>` tags across all pages are missing `alt` attributes. Provable: `curl -s <url> | grep -c '<img'` and `grep -c 'alt='` counts match.~~ ✓ Done (verified: 0 images on all pages)
 
 ## Done
 
