@@ -10,7 +10,7 @@
 
 19. **Add JSON-LD Organization structured data to all pages** — No `application/ld+json` script tags present for Organization/WebSite schema. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'application/ld+json'` returns 0 (same for /services, /contact, /news). ✓ Done
 
-20. **Add honeypot field to contact form for spam protection** — Form lacks a hidden honeypot input to catch bots. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'name="honeypot"'` returns 0.
+20. **Add honeypot field to contact form for spam protection** — Form lacks a hidden honeypot input to catch bots. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'name=\"honeypot\"'` returns 0. ✓ Done
 
 19. ~~**Add datetime attribute to news page time elements** — `<time>` elements on `/news` show human-readable dates but lack machine-readable `datetime` attribute (ISO 8601). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'time.*datetime='` returns 0.~~ ✓ Done
 
