@@ -22,6 +22,8 @@
 
 23. ~~**Add `rel="preload" as="image"` for OG images** — Open Graph images referenced but not preloaded. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="image"'` returns 0 (same for /services, /contact, /news, /404).~~ ✓ Done
 
+29. **Update sitemap.xml lastmod dates to actual content dates** — Updated `public/sitemap.xml` with git-based lastmod dates: home 2026-12-10, services 2026-12-11, contact 2026-12-11, news 2026-12-10. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c '2026-12-10'` returns 2, `grep -c '2026-12-11'` returns 2.
+
 ## Open Items
 
 25. ~~**Add `rel="dns-prefetch"` for Google Fonts domains** — Layout uses `rel="preconnect"` for `fonts.googleapis.com` and `fonts.gstatic.com` but lacks `rel="dns-prefetch"` as a fallback for older browsers. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="dns-prefetch".*fonts.googleapis.com'` returns 0 before fix, 1 after.~~ ✓ Done
@@ -31,10 +33,6 @@
 27. ~~**Add Service structured data (JSON-LD) to /services page** — Page only has Organization schema; adding Service schema for each of the three services improves SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c '"@type".*"Service"'` returns 0 before fix, 3 after (one per service).~~ ✓ Done
 
 ## Open Items
-
-28. ~~**Remove duplicate Organization schema from /services page** — services.astro adds its own Organization schema in @graph while Layout.astro also adds one, creating a duplicate. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c '"@type":"Organization"'` returns 2 before fix, 1 after.~~ ✓ Done
-
-29. **Update sitemap.xml lastmod dates to current build date** — sitemap.xml shows hardcoded dates (2026-12-11, 2026-12-07) instead of actual page modification dates. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c '2026-12-11'` returns 3 before fix (home, services, contact), should reflect actual content dates.
 
 30. **Add `rel="preload" as="image"` for OG images on all pages** — OG images are referenced but not preloaded on home, services, contact, news pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="image".*og-home.svg'` returns 1 before fix, 1 after (but check all 4 pages).
 
