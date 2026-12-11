@@ -24,6 +24,6 @@
 
 4. **Add apple-touch-icon.png** — Created `public/apple-touch-icon.png` and linked in `Layout.astro`.
 
-## Done
+5. **Add og:image:width and og:image:height meta tags** — Added `1200`/`630` dimensions to all pages via `Layout.astro` for proper Open Graph image rendering. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'og:image:width'` returns 1 (same for /services, /contact, /news).
 
 ## Lessons
