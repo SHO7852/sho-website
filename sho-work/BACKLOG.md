@@ -2,17 +2,11 @@
 
 ## Open Items
 
-17. ~~**Add theme-color meta tag to all pages** — Missing `<meta name="theme-color" content="#0f172a">` (ink-950) for mobile browser UI theming. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'theme-color'` returns 0 (same for /services, /contact, /news).~~ ✓ Done
+21. ~~**Add `rel="preload"` for Google Fonts CSS** — Google Fonts stylesheet loads without preload hint. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*fonts.googleapis.com'` returns 0 (same for /services, /contact, /news).~~ ✓ Done
 
-17. **Add autocomplete attributes to contact form inputs** — Form inputs for name, email, company, message lack `autocomplete` attributes for browser autofill. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'autocomplete='` returns 0. ✓ Done
+22. **Add `meta name="robots" content="index, follow"` to all pages** — No robots meta tag present; robots.txt handles crawling but page-level directive is recommended. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'name="robots"'` returns 0 (same for /services, /contact, /news).
 
-18. **Optimize robots.txt crawl-delay from 10s to 5s** — Current `Crawl-delay: 10` is aggressive; 5s is more standard and allows faster indexing. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/robots.txt | grep -c 'Crawl-delay: 5'` returns 0. ✓ Done
-
-19. **Add JSON-LD Organization structured data to all pages** — No `application/ld+json` script tags present for Organization/WebSite schema. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'application/ld+json'` returns 0 (same for /services, /contact, /news). ✓ Done
-
-20. **Add honeypot field to contact form for spam protection** — Form lacks a hidden honeypot input to catch bots. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'name=\"honeypot\"'` returns 0. ✓ Done
-
-19. ~~**Add datetime attribute to news page time elements** — `<time>` elements on `/news` show human-readable dates but lack machine-readable `datetime` attribute (ISO 8601). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'time.*datetime='` returns 0.~~ ✓ Done
+23. **Add `rel="preload" as="image"` for OG images** — Open Graph images referenced but not preloaded. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="image"'` returns 0 (same for /services, /contact, /news, /404).
 
 ## Done
 
