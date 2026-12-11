@@ -28,6 +28,6 @@
 
 26. **Add `rel="preload" as="image"` for favicon.svg** — Favicon is linked but not preloaded. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="image".*favicon.svg'` returns 0 before fix, 1 after.
 
-27. **Add Service structured data (JSON-LD) to /services page** — Page only has Organization schema; adding Service schema for each of the three services improves SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c '"@type".*"Service"'` returns 0 before fix, 3 after (one per service).
+27. ~~**Add Service structured data (JSON-LD) to /services page** — Page only has Organization schema; adding Service schema for each of the three services improves SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c '"@type".*"Service"'` returns 0 before fix, 3 after (one per service).~~ ✓ Done
 
 ## Lessons

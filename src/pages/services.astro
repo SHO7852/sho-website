@@ -1,11 +1,50 @@
 ---
 import Layout from '../layouts/Layout.astro';
+const site = Astro.site?.toString() || 'https://sho-business-website.sahihaioye7852.workers.dev';
+const servicesJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      name: 'SHO',
+      url: site,
+      logo: `${site}/favicon.svg`,
+      sameAs: ['https://github.com/SHO7852'],
+      description: 'Business automation, AI agents, and digital solutions.'
+    },
+    {
+      '@type': 'Service',
+      name: 'AI Agents & Automation',
+      description: 'We build AI that does your repetitive work: research, writing, data entry, scheduling. You describe the task; the agent handles it.',
+      provider: { '@type': 'Organization', name: 'SHO', url: site },
+      areaServed: 'Worldwide',
+      serviceType: 'AI Automation'
+    },
+    {
+      '@type': 'Service',
+      name: 'Custom Websites',
+      description: 'A fast, modern site that shows up in search. We handle design, copy, images, and hosting. You approve the result.',
+      provider: { '@type': 'Organization', name: 'SHO', url: site },
+      areaServed: 'Worldwide',
+      serviceType: 'Web Development'
+    },
+    {
+      '@type': 'Service',
+      name: 'Lead Generation',
+      description: 'We find businesses that need a website, build them a tailored sample, and help you reach out. You decide who to talk to.',
+      provider: { '@type': 'Organization', name: 'SHO', url: site },
+      areaServed: 'Worldwide',
+      serviceType: 'Lead Generation'
+    }
+  ]
+};
 ---
 <Layout
   title="Services | SHO"
   description="Three core services: AI Agents &amp; Automation, Custom Websites, and Lead Generation. Done well."
   ogImage="/og-services.svg"
 >
+  <script type="application/ld+json" set:html={JSON.stringify(servicesJsonLd)} />
   <!-- Services Section - Varied content blocks, not identical cards -->
   <section class="section bg-ink-50" aria-labelledby="services-heading">
     <div class="container">
