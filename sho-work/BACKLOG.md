@@ -6,7 +6,7 @@
 
 22. ~~**Add `meta name="robots" content="index, follow"` to all pages** — No robots meta tag present; robots.txt handles crawling but page-level directive is recommended. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'name="robots"'` returns 0 (same for /services, /contact, /news).~~ ✓ Done
 
-23. **Add `rel="preload" as="image"` for OG images** — Open Graph images referenced but not preloaded. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="image"'` returns 0 (same for /services, /contact, /news, /404).
+23. ~~**Add `rel="preload" as="image"` for OG images** — Open Graph images referenced but not preloaded. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="image"'` returns 0 (same for /services, /contact, /news, /404).~~ ✓ Done
 
 ## Done
 
