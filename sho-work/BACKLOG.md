@@ -4,7 +4,7 @@
 
 21. ~~**Add `rel="preload"` for Google Fonts CSS** — Google Fonts stylesheet loads without preload hint. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*fonts.googleapis.com'` returns 0 (same for /services, /contact, /news).~~ ✓ Done
 
-22. **Add `meta name="robots" content="index, follow"` to all pages** — No robots meta tag present; robots.txt handles crawling but page-level directive is recommended. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'name="robots"'` returns 0 (same for /services, /contact, /news).
+22. ~~**Add `meta name="robots" content="index, follow"` to all pages** — No robots meta tag present; robots.txt handles crawling but page-level directive is recommended. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'name="robots"'` returns 0 (same for /services, /contact, /news).~~ ✓ Done
 
 23. **Add `rel="preload" as="image"` for OG images** — Open Graph images referenced but not preloaded. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="image"'` returns 0 (same for /services, /contact, /news, /404).
 
