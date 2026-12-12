@@ -42,7 +42,7 @@
 
 34. ~~**Expand News page title for SEO** — Title is "News &amp; Insights | SHO" (23 chars), should be 50-60 chars. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\/title>//' | wc -c` returns ~23 before fix, 50+ after.~~ ✓ Done
 
-35. **Expand Services page meta description** — Description is 98 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 98 before fix, 150+ after.
+35. ~~**Expand Services page meta description** — Description is 98 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 98 before fix, 150+ after.~~ ✓ Done
 
 36. **Expand Contact page meta description** — Description is 109 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 109 before fix, 150+ after.
 
