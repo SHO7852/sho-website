@@ -44,6 +44,6 @@
 
 35. ~~**Expand Services page meta description** — Description is 98 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 98 before fix, 150+ after.~~ ✓ Done
 
-36. **Expand Contact page meta description** — Description is 109 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 109 before fix, 150+ after.
+36. **Expand Contact page meta description** — Description is 109 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 109 before fix, 150+ after. ✓ Done
 
 ## Lessons
