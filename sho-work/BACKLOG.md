@@ -22,6 +22,12 @@
 
 29. **Update sitemap.xml lastmod dates to actual content dates** — Updated `public/sitemap.xml` with git-based lastmod dates: home 2026-12-10, services 2026-12-11, contact 2026-12-11, news 2026-12-10. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c '2026-12-10'` returns 2, `grep -c '2026-12-11'` returns 2.
 
+38. **Add WebSite structured data (JSON-LD) to home page** — Added `WebSite` schema with `SearchAction` potentialAction to `/` page. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c '@type.*WebSite'` returns 1. ✓ Done (commit 71137c7)
+
+39. **Add BlogPosting structured data (JSON-LD) to news articles** — Added `BlogPosting` schema for each article on `/news` page with headline, description, image, datePublished, author, publisher. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c '@type.*BlogPosting'` returns 2 (one per article). ✓ Done (commit 71137c7)
+
+40. **Add ContactPage structured data (JSON-LD) to contact page** — Added `ContactPage` schema with `ContactPoint` for customer service to `/contact` page. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c '@type.*ContactPage'` returns 1. ✓ Done (commit 71137c7)
+
 ## Open Items
 
 25. ~~**Add `rel="dns-prefetch"` for Google Fonts domains** — Layout uses `rel="preconnect"` for `fonts.googleapis.com` and `fonts.gstatic.com` but lacks `rel="dns-prefetch"` as a fallback for older browsers. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="dns-prefetch".*fonts.googleapis.com'` returns 0 before fix, 1 after.~~ ✓ Done
