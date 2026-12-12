@@ -36,4 +36,10 @@
 
 30. **Add `rel="preload" as="image"` for OG images on all pages** — OG images are referenced but not preloaded on home, services, contact, news pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="image".*og-home.svg'` returns 1 before fix, 1 after (but check all 4 pages).
 
+31. ~~**Expand Services page title for SEO** — Title is "Services | SHO" (15 chars), should be 50-60 chars. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\/title>//' | wc -c` returns 15 before fix, 50+ after.~~ ✓ Done
+
+32. **Expand Contact page title for SEO** — Title is "Contact | SHO" (14 chars), should be 50-60 chars. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\/title>//' | wc -c` returns 14 before fix, 50+ after.
+
+33. **Expand News page meta description** — Description is 71 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 71 before fix, 150+ after.
+
 ## Lessons
