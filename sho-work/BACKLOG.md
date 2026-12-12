@@ -46,4 +46,6 @@
 
 36. **Expand Contact page meta description** — Description is 109 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 109 before fix, 150+ after. ✓ Done
 
+37. **Shorten Services page meta description** — Description was 190 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 190 before fix, 153 after. ✓ Done (commit 1b1c41d)
+
 ## Lessons
