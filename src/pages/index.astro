@@ -1,11 +1,27 @@
 ---
 import Layout from '../layouts/Layout.astro';
+const site = Astro.site?.toString() || 'https://sho-business-website.sahihaioye7852.workers.dev';
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'SHO',
+  url: site,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${site}/search?q={search_term_string}`
+    },
+    'query-input': 'required name=search_term_string'
+  }
+};
 ---
 <Layout
   title="SHO | Business Websites, AI Automation &amp; Lead Generation"
   description="We build websites and AI automation that bring in customers. Fast sites that rank, AI agents for repetitive work, and lead generation systems."
   ogImage="/og-home.svg"
 >
+  <script type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
   <!-- Hero Section - Asymmetric Editorial -->
   <section class="relative overflow-hidden bg-ink-50 pt-14 pb-20 lg:pt-24 lg:pb-32">
     <div class="container relative z-10">

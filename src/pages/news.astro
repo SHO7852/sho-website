@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import '../styles/tailwind.css';
 
+const site = Astro.site?.toString() || 'https://sho-business-website.sahihaioye7852.workers.dev';
+
 const news = await getCollection('news', ({ data }) => {
   return import.meta.env.PROD ? true : true;
 });
@@ -12,6 +14,35 @@ news.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getT
 function formatDate(dateStr) {
   const date = new Date(dateStr);
   return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function createBlogPostingJsonLd(article) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: article.data.title,
+    description: article.data.summary,
+    image: new URL(article.data.ogImage || '/og-news.svg', site).toString(),
+    datePublished: article.data.date,
+    dateModified: article.data.date,
+    author: {
+      '@type': 'Organization',
+      name: 'SHO',
+      url: site
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'SHO',
+      logo: {
+        '@type': 'ImageObject',
+        url: new URL('/favicon.svg', site).toString()
+      }
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': new URL(article.data.url, site).toString()
+    }
+  };
 }
 ---
 <Layout
@@ -28,6 +59,7 @@ function formatDate(dateStr) {
       <div class="space-y-8">
         {news.map((article, index) => (
           <article class="content-block animate-fade-up border border-ink-200 rounded-lg p-6 hover:border-ink-300 transition-colors" style={`animation-delay: ${100 + index * 100}ms`}>
+            <script type="application/ld+json" set:html={JSON.stringify(createBlogPostingJsonLd(article))} />
             <div class="flex items-center gap-4 flex-wrap">
               <time class="text-sm text-ink-500 whitespace-nowrap" datetime={article.data.date}>{formatDate(article.data.date)}</time>
               <span class="px-2 py-1 bg-amber-100 text-amber-700 text-xs font-medium rounded">{article.data.tags[0]}</span>

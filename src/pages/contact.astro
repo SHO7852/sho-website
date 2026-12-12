@@ -1,11 +1,31 @@
 ---
 import Layout from '../layouts/Layout.astro';
+const site = Astro.site?.toString() || 'https://sho-business-website.sahihaioye7852.workers.dev';
+const contactPageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Contact SHO',
+  description: 'Get in touch with SHO to automate your business with custom websites, AI workflows, and lead gen.',
+  url: `${site}/contact`,
+  mainEntity: {
+    '@type': 'Organization',
+    name: 'SHO',
+    url: site,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      availableLanguage: 'English',
+      areaServed: 'WorldWide'
+    }
+  }
+};
 ---
 <Layout
   title="Contact SHO — Business Automation & Custom Website Services"
   description="Get in touch with SHO to automate your business with custom websites, AI workflows, and lead gen. We'll reply with a concrete plan — no obligation."
   ogImage="/og-contact.svg"
 >
+  <script type="application/ld+json" set:html={JSON.stringify(contactPageJsonLd)} />
   <section class="section bg-ink-50" aria-labelledby="contact-heading">
     <div class="container">
       <header class="text-center mb-16">
