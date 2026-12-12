@@ -2,8 +2,6 @@
 
 ## Open Items
 
-24. **Fix 404 page robots meta tag** — 404 page has `meta name="robots" content="index, follow"` but should be `noindex, follow` to prevent search engines from indexing error pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -c 'name="robots".*noindex'` returns 0 before fix, 1 after.
-
 ## Done
 
 1. **Add sitemap.xml** — Created `public/sitemap.xml` with all pages (/, /services, /contact, /news).
@@ -34,12 +32,18 @@
 
 ## Open Items
 
-30. **Add `rel="preload" as="image"` for OG images on all pages** — OG images are referenced but not preloaded on home, services, contact, news pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="image".*og-home.svg'` returns 1 before fix, 1 after (but check all 4 pages).
+30. ~~**Add `rel="preload" as="image"` for OG images on all pages** — OG images are referenced but not preloaded on home, services, contact, news pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="image".*og-home.svg'` returns 1 before fix, 1 after (but check all 4 pages).~~ ✓ Done
 
 31. ~~**Expand Services page title for SEO** — Title is "Services | SHO" (15 chars), should be 50-60 chars. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\/title>//' | wc -c` returns 15 before fix, 50+ after.~~ ✓ Done
 
 32. ~~**Expand Contact page title for SEO** — Title is "Contact | SHO" (14 chars), should be 50-60 chars. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\/title>//' | wc -c` returns 14 before fix, 50+ after.~~ ✓ Done
 
 33. ~~**Expand News page meta description** — Description is 71 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 71 before fix, 150+ after.~~ ✓ Done
+
+34. ~~**Expand News page title for SEO** — Title is "News &amp; Insights | SHO" (23 chars), should be 50-60 chars. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\/title>//' | wc -c` returns ~23 before fix, 50+ after.~~ ✓ Done
+
+35. **Expand Services page meta description** — Description is 98 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 98 before fix, 150+ after.
+
+36. **Expand Contact page meta description** — Description is 109 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 109 before fix, 150+ after.
 
 ## Lessons
