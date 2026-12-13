@@ -1,11 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
+const site = Astro.site?.toString() || 'https://sho-business-website.sahihaioye7852.workers.dev';
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'SHO',
+  url: site,
+};
 ---
 <Layout
   title="Page Not Found | SHO Business Websites, AI Automation &amp; Lead Generation"
   description="Page not found: the requested page doesn't exist on SHO's business automation &amp; AI solutions website. Explore our services, news, or contact us to start a project."
   robots="noindex, follow"
 >
+  <script type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
   <section class="section min-h-[60vh] flex items-center justify-center">
     <div class="container text-center max-w-md">
       <div class="animate-fade-up">
