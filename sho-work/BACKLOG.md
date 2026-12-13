@@ -84,6 +84,6 @@
 
 49. **Shorten contact page title to 50-60 chars** — Title is 66 chars, should be 50-60 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\/title>//' | wc -c` returns 66 before fix, 50-60 after. ✓ Done (commit 4104024)
 
-50. **Shorten 404 page title to 50-60 chars** — Title is 76 chars, should be 50-60 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\/title>//' | wc -c` returns 76 before fix, 50-60 after.
+50. **Shorten 404 page title to 50-60 chars** — Title is 76 chars, should be 50-60 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\\/title>//' | wc -c` returns 76 before fix, 50-60 after. ✓ Done
 
 ## Lessons
