@@ -70,4 +70,6 @@
 
 43. **Add BreadcrumbList structured data (JSON-LD) to services page** — Added `BreadcrumbList` schema with Home → Services to `/services` page. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c 'BreadcrumbList'` returns 0 before fix, 1 after. ✓ Done
 
+44. **Shorten home page meta description to 150-160 chars** — Description is 187 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 187 before fix, 150-160 after. ✓ Done
+
 ## Lessons
