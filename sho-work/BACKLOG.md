@@ -74,7 +74,7 @@
 
 45. **Shorten services page title to 50-60 chars** — Title is 69 chars, should be 50-60 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\/title>//' | wc -c` returns 69 before fix, 50-60 after. ✓ Done
 
-46. **Shorten news page title to 50-60 chars** — Title is 82 chars, should be 50-60 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\/title>//' | wc -c` returns 82 before fix, 50-60 after.
+46. **Shorten news page title to 50-60 chars** — Title was 82 chars, shortened to 57 chars for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\/title>//' | wc -c` returns 57 after fix. ✓ Done (commit f3ec11e)
 
 47. **Shorten 404 page meta description to 150-160 chars** — Description is 167 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 167 before fix, 150-160 after.
 
