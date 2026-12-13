@@ -58,7 +58,7 @@
 
 38. **Expand 404 page title for SEO** — Title is "Page Not Found | SHO" (21 chars), should be 50-60 chars. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\/title>//' | wc -c` returns 21 before fix, 50+ after. ✓ Done
 
-39. **Expand 404 page meta description for SEO** — Description is "The page you're looking for doesn't exist or has been moved." (61 chars), should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 61 before fix, 150+ after.
+39. **Expand 404 page meta description for SEO** — Description is "The page you're looking for doesn't exist or has been moved." (61 chars), should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 61 before fix, 150+ after. ✓ Done
 
 40. **Add WebSite structured data (JSON-LD) to 404 page** — Added `WebSite` schema to `/404` page. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -c '@type.*WebSite'` returns 0 before fix, 1 after. ✓ Done
 
