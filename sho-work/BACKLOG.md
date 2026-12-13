@@ -68,6 +68,6 @@
 
 42. ~~**Expand contact page meta description to 155-160 chars** — Description is 150 chars (lower bound), should be 155-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 150 before fix, 155+ after.~~ ✓ Done
 
-43. **Add BreadcrumbList structured data (JSON-LD) to services page** — Page lacks breadcrumb schema for richer search results. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c 'BreadcrumbList'` returns 0 before fix, 1 after.
+43. **Add BreadcrumbList structured data (JSON-LD) to services page** — Added `BreadcrumbList` schema with Home → Services to `/services` page. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c 'BreadcrumbList'` returns 0 before fix, 1 after. ✓ Done
 
 ## Lessons
