@@ -86,4 +86,10 @@
 
 50. **Shorten 404 page title to 50-60 chars** — Title is 76 chars, should be 50-60 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\\/title>//' | wc -c` returns 76 before fix, 50-60 after. ✓ Done
 
+51. **Add BreadcrumbList structured data (JSON-LD) to home page** — Home page lacks BreadcrumbList schema. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'BreadcrumbList'` returns 0 before fix, 1 after. ✓ Done
+
+52. **Add BreadcrumbList structured data (JSON-LD) to contact page** — Contact page lacks BreadcrumbList schema. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'BreadcrumbList'` returns 0 before fix, 1 after.
+
+53. **Add BreadcrumbList structured data (JSON-LD) to news page** — News page lacks BreadcrumbList schema. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'BreadcrumbList'` returns 0 before fix, 1 after.
+
 ## Lessons
