@@ -104,6 +104,6 @@
 
 57. **Remove SearchAction from WebSite structured data on home page** — The `SearchAction` `target.urlTemplate` points to `/search` which returns 404. Structured data should not reference non-existent pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'SearchAction'` returns 1 before fix, 0 after. `curl -s -o /dev/null -w "%{http_code}" https://sho-business-website.sahihaioye7852.workers.dev/search` returns 404. ✓ Done
 
-58. **Shorten news page title to 50-60 chars** — Title is 66 chars, should be 50-60 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\/title>//' | wc -c` returns 66 before fix, 50-60 after.
+58. **Shorten news page title to 50-60 chars** — Title is 66 chars, should be 50-60 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\/title>//' | wc -c` returns 66 before fix, 50-60 after. ✓ Done
 
 59. **Shorten contact page meta description to 150-160 chars** — Description is 161 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 161 before fix, 150-160 after.
