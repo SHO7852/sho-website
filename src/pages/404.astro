@@ -1,11 +1,33 @@
 ---
 import Layout from '../layouts/Layout.astro';
 const site = Astro.site?.toString() || 'https://sho-business-website.sahihaioye7852.workers.dev';
+const siteNoSlash = site.replace(/\/$/, '');
 const websiteJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'SHO',
-  url: site,
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: siteNoSlash
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Page Not Found',
+          item: `${siteNoSlash}/404`
+        }
+      ]
+    },
+    {
+      '@type': 'WebSite',
+      name: 'SHO',
+      url: site,
+    }
+  ]
 };
 ---
 <Layout
