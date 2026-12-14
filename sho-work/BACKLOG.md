@@ -113,7 +113,7 @@
 
 61. **Expand contact page meta description to 150-160 chars** — Description is 149 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 149 before fix, 150-160 after. ✓ Done
 
-62. **Add BreadcrumbList structured data (JSON-LD) to 404 page** — 404 page lacks BreadcrumbList schema; home, services, contact, and news pages have it. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -c 'BreadcrumbList'` returns 0 before fix, 1 after.
+62. **Add BreadcrumbList structured data (JSON-LD) to 404 page** — Added `BreadcrumbList` schema with Home → Page Not Found to `/404` page. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -c 'BreadcrumbList'` returns 0 before fix, 1 after. ✓ Done (commit 25b079d)
 
 63. **Add CollectionPage structured data (JSON-LD) to news page** — News listing page has BlogPosting for each article but lacks a CollectionPage/Blog schema for the page itself. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c '@type.*CollectionPage'` returns 0 before fix, 1 after.
 
