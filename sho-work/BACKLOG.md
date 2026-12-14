@@ -84,7 +84,7 @@
 
 55. **Validate all internal links return 200** — Check all internal links on /, /services, /contact, /news, /404 return 200. Provable: `curl -s -o /dev/null -w "%{http_code}" https://sho-business-website.sahihaioye7852.workers.dev/services` returns 200 for each internal href.
 
-56. **Add alt text to decorative SVGs in footer GitHub link** — Footer GitHub SVG has `aria-hidden="true"` but no alt text on parent link for screen readers. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'aria-label="SHO on GitHub"'` returns 0 before fix, 1 after.
+56. **Add alt text to decorative SVGs in footer GitHub link** — Footer GitHub SVG has `aria-hidden="true"` but no alt text on parent link for screen readers. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'aria-label="SHO on GitHub"'` returns 0 before fix, 1 after. ✓ Done
 
 48. **Shorten services page title to 50-60 chars** — Title is 62 chars, should be 50-60 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\/title>//' | wc -c` returns 62 before fix, 50-60 after. ✓ Done (commit e3c4de9)
 
