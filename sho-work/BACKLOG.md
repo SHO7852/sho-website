@@ -107,3 +107,5 @@
 58. **Shorten news page title to 50-60 chars** — Title is 66 chars, should be 50-60 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\/title>//' | wc -c` returns 66 before fix, 50-60 after. ✓ Done
 
 59. **Shorten contact page meta description to 150-160 chars** — Description is 161 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 161 before fix, 150-160 after.
+
+60. **Add aria-hidden="true" to mobile menu button SVG** — The hamburger menu SVG in the header lacks aria-hidden, causing screen readers to announce the decorative icon despite the button having aria-label. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'aria-label="Open navigation menu".*aria-hidden="true"'` returns 0 before fix, 1 after (check all 5 pages).
