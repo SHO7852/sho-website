@@ -109,3 +109,12 @@
 59. **Shorten contact page meta description to 150-160 chars** — Description is 161 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 161 before fix, 150-160 after. ✓ Done
 
 60. **Add aria-hidden="true" to mobile menu button SVG** — The hamburger menu SVG in the header lacks aria-hidden, causing screen readers to announce the decorative icon despite the button having aria-label. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'aria-label="Open navigation menu".*aria-hidden="true"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done (commit 84ad507)
+## Open Items
+
+61. **Expand contact page meta description to 150-160 chars** — Description is 149 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 149 before fix, 150-160 after. ✓ Done
+
+62. **Add BreadcrumbList structured data (JSON-LD) to 404 page** — 404 page lacks BreadcrumbList schema; home, services, contact, and news pages have it. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -c 'BreadcrumbList'` returns 0 before fix, 1 after.
+
+63. **Add CollectionPage structured data (JSON-LD) to news page** — News listing page has BlogPosting for each article but lacks a CollectionPage/Blog schema for the page itself. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c '@type.*CollectionPage'` returns 0 before fix, 1 after.
+
+## Lessons
