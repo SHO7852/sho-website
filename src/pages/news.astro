@@ -4,6 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import '../styles/tailwind.css';
 
 const site = Astro.site?.toString() || 'https://sho-business-website.sahihaioye7852.workers.dev';
+const siteNoSlash = site.replace(/\/$/, '');
 
 const news = await getCollection('news', ({ data }) => {
   return import.meta.env.PROD ? true : true;
@@ -55,13 +56,13 @@ const newsPageJsonLd = {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: site
+          item: siteNoSlash
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'News &amp; Insights',
-          item: `${site}/news`
+          item: `${siteNoSlash}/news`
         }
       ]
     }
