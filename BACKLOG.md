@@ -8,7 +8,7 @@
 - [x] Fix broken form action link on contact page (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'action="#"'` returns 0)
 - [x] Ensure all decorative SVG icons have aria-hidden="true" (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'svg.*aria-hidden="true"'` > 10)
 - [x] Add preconnect for fonts.gstatic.com on all pages (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'preconnect.*fonts.gstatic.com'`)
-- [ ] Verify sitemap.xml lastmod dates are current (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c '2026-12-14'` returns 3 and `grep -c '2026-12-07'` returns 1)
+- [x] Verify sitemap.xml lastmod dates are current (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c '2026-12-14'` returns 3 and `grep -c '2026-12-07'` returns 1)
 
 ## Lessons
 
