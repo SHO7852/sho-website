@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 const site = Astro.site?.toString() || 'https://sho-business-website.sahihaioye7852.workers.dev';
 const siteNoSlash = site.replace(/\/$/, '');
+const prefetchUrls = ['/'];
 const contactPageJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -46,6 +47,7 @@ const contactPageJsonLd = {
   title="Contact SHO — Business Automation & Custom Websites"
   description="Get in touch with SHO to automate your business with custom websites, AI workflows, and lead gen. We'll reply with a plan — no obligation. Start today."
   ogImage="/og-contact.svg"
+  prefetch={prefetchUrls}
 >
   <script type="application/ld+json" set:html={JSON.stringify(contactPageJsonLd)} />
   <section class="section bg-ink-50" aria-labelledby="contact-heading">
