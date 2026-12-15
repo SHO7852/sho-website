@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 const site = Astro.site?.toString() || 'https://sho-business-website.sahihaioye7852.workers.dev';
 const siteNoSlash = site.replace(/\/$/, '');
+const prefetchUrls = ['/'];
 const servicesJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -53,6 +54,7 @@ const servicesJsonLd = {
   title="AI Automation, Custom Websites &amp; Lead Gen | SHO"
   description="SHO builds AI agents for repetitive work, custom websites that rank, and lead generation that finds businesses needing sites. Three services, done well."
   ogImage="/og-services.svg"
+  prefetch={prefetchUrls}
 >
   <script type="application/ld+json" set:html={JSON.stringify(servicesJsonLd)} />
   <!-- Services Section - Varied content blocks, not identical cards -->
