@@ -117,4 +117,6 @@
 
 63. ~~**Add CollectionPage structured data (JSON-LD) to news page** — News listing page has BlogPosting for each article but lacks a CollectionPage/Blog schema for the page itself. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c '@type.*CollectionPage'` returns 0 before fix, 1 after.~~ ✓ Done
 
+64. **Add `rel="preload" as="image"` for apple-touch-icon.png** — Apple touch icon was linked but not preloaded. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*apple-touch-icon.png'` returns 0 before fix, 1 after. ✓ Done (commit 28eb5e9)
+
 ## Lessons
