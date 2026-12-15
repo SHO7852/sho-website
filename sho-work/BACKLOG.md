@@ -127,4 +127,12 @@
 
 67. **Verify all internal links on 404 page return 200** — Regression check for the four internal links on /404 (/, /services, /news, /contact). Provable: `curl -s -o /dev/null -w "%{http_code}" https://sho-business-website.sahihaioye7852.workers.dev/services` returns 200 for each internal href on /404. ✓ Done
 
+## Open Items
+
+68. **Add `rel="prefetch"` for /services, /contact, /news on home page** — Home page lacks prefetch hints for likely next navigations. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="prefetch"'` returns 0 before fix, 3 after (one per target page). ✓ Done
+
+69. **Add `rel="prefetch"` for / (home) on services page** — Services page lacks prefetch hint for home page, a common return navigation. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c 'rel="prefetch".*href="/\"'` returns 0 before fix, 1 after.
+
+70. **Add `rel="prefetch"` for / (home) on contact page** — Contact page lacks prefetch hint for home page. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'rel="prefetch".*href="/\"'` returns 0 before fix, 1 after.
+
 ## Lessons

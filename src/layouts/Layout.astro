@@ -6,6 +6,7 @@ interface Props {
   ogImage?: string;
   ogType?: string;
   robots?: string;
+  prefetch?: string[];
 }
 const {
   title = 'SHO | Business Automation & AI Solutions',
@@ -13,6 +14,7 @@ const {
   ogImage = '/og-default.svg',
   ogType = 'website',
   robots = 'index, follow',
+  prefetch = [],
 } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
 ---
@@ -32,6 +34,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonicalURL} />
+    {prefetch.map(url => (
+      <link rel="prefetch" href={url} />
+    ))}
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
