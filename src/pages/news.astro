@@ -5,6 +5,7 @@ import '../styles/tailwind.css';
 
 const site = Astro.site?.toString() || 'https://sho-business-website.sahihaioye7852.workers.dev';
 const siteNoSlash = site.replace(/\/$/, '');
+const prefetchUrls = ['/services', '/contact', '/'];
 
 const news = await getCollection('news', ({ data }) => {
   return import.meta.env.PROD ? true : true;
@@ -103,6 +104,7 @@ const newsPageJsonLd = {
   title="News &amp; Insights | AI Automation &amp; Websites | SHO"
   description="SHO's daily automated research delivers AI-powered summaries, industry insights, and actionable updates on business automation, AI agents, digital solutions."
   ogImage="/og-news.svg"
+  prefetch={prefetchUrls}
 >
   <script type="application/ld+json" set:html={JSON.stringify(newsPageJsonLd)} />
   <section class="section bg-ink-50" aria-labelledby="news-heading">
