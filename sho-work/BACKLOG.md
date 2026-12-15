@@ -143,4 +143,6 @@
 
 73. ~~**Add `rel="prefetch"` for /services and /news on contact page** — Contact page only prefetches home, but users might navigate to services or news after contact. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'rel="prefetch"'` returns 1 before fix, 3 after.~~ ✓ Done
 
+74. **Shorten home page meta description to 155 chars** — Description was 160 chars (at upper bound), shortened to 157 chars for better SERP truncation safety. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 157. ✓ Done (commit 6769429)
+
 ## Lessons
