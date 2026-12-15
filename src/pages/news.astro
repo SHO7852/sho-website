@@ -65,6 +65,36 @@ const newsPageJsonLd = {
           item: `${siteNoSlash}/news`
         }
       ]
+    },
+    {
+      '@type': 'CollectionPage',
+      '@id': `${siteNoSlash}/news#collection`,
+      name: 'News & Insights',
+      description: 'SHO\'s daily automated research delivers AI-powered summaries, industry insights, and actionable updates on business automation, AI agents, digital solutions.',
+      url: `${siteNoSlash}/news`,
+      publisher: {
+        '@type': 'Organization',
+        name: 'SHO',
+        url: site,
+        logo: {
+          '@type': 'ImageObject',
+          url: new URL('/favicon.svg', site).toString()
+        }
+      },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: news.map((article, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'BlogPosting',
+            '@id': `${new URL(article.data.url, site).toString()}#blogposting`,
+            headline: article.data.title,
+            url: new URL(article.data.url, site).toString(),
+            datePublished: article.data.date
+          }
+        }))
+      }
     }
   ]
 };
