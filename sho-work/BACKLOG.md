@@ -121,7 +121,7 @@
 
 ## Open Items
 
-65. **Add `rel="preload" as="image"` for favicon.ico on all pages** — The favicon.ico exists in public/ but is not preloaded. Only favicon.svg and apple-touch-icon.png are preloaded. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*favicon.ico'` returns 0 before fix, 1 after (on all 5 pages: /, /services, /contact, /news, /404).
+65. **Add `rel="preload" as="image"` for favicon.ico on all pages** — The favicon.ico exists in public/ but is not preloaded. Only favicon.svg and apple-touch-icon.png are preloaded. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*favicon.ico'` returns 0 before fix, 1 after (on all 5 pages: /, /services, /contact, /news, /404). ✓ Done (commit 8a3ea84)
 
 66. **Add `rel="noreferrer"` to external "Read original" links on news page** — Currently only `rel="noopener"`. Adding `noreferrer` prevents the referrer header from being sent to external sites. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'rel="noopener noreferrer"'` returns 0 before fix, 2 after (one per article).
 
