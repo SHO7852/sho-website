@@ -125,6 +125,6 @@
 
 66. **Add `rel="noreferrer"` to external "Read original" links on news page** — Currently only `rel="noopener"`. Adding `noreferrer` prevents the referrer header from being sent to external sites. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'rel="noopener noreferrer"'` returns 0 before fix, 2 after (one per article). ✓ Done
 
-67. **Verify all internal links on 404 page return 200** — Regression check for the four internal links on /404 (/, /services, /news, /contact). Provable: `curl -s -o /dev/null -w "%{http_code}" https://sho-business-website.sahihaioye7852.workers.dev/services` returns 200 for each internal href on /404.
+67. **Verify all internal links on 404 page return 200** — Regression check for the four internal links on /404 (/, /services, /news, /contact). Provable: `curl -s -o /dev/null -w "%{http_code}" https://sho-business-website.sahihaioye7852.workers.dev/services` returns 200 for each internal href on /404. ✓ Done
 
 ## Lessons
