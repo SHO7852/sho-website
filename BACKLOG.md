@@ -9,6 +9,9 @@
 - [x] Ensure all decorative SVG icons have aria-hidden="true" (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'svg.*aria-hidden="true"'` > 10)
 - [x] Add preconnect for fonts.gstatic.com on all pages (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'preconnect.*fonts.gstatic.com'`)
 - [x] Verify sitemap.xml lastmod dates are current (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c '2026-12-14'` returns 3 and `grep -c '2026-12-07'` returns 1)
+- [ ] Contact form has no action handler — form POSTs to current page, fails on static hosting (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'method="POST"'` returns 1 and `grep -c 'action='` returns 0)
+- [ ] favicon.ico only contains 16x16 icon — should include 32x32 and 48x48 for compatibility (verify with `file ~/sho-website/public/favicon.ico` shows only 16x16)
+- [ ] Missing web app manifest (manifest.json) for PWA/installability (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c manifest` returns 0)
 
 ## Lessons
 
