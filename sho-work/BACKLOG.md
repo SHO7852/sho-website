@@ -139,7 +139,7 @@
 
 71. **Add `rel="prefetch"` for /services, /contact, /news on news page** — News page lacks prefetch hints for likely next navigations. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'rel="prefetch"'` returns 0 before fix, 3 after (one per target page). ✓ Done
 
-72. **Add `rel="prefetch"` for / (home) on 404 page** — 404 page lacks prefetch hint for home page, a common recovery navigation. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -c 'rel="prefetch"'` returns 0 before fix, 1 after.
+72. **Add `rel="prefetch"` for / (home) on 404 page** — 404 page lacks prefetch hint for home page, a common recovery navigation. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -c 'rel="prefetch"'` returns 0 before fix, 1 after. ✓ Done
 
 73. **Add `rel="prefetch"` for /services and /news on contact page** — Contact page only prefetches home, but users might navigate to services or news after contact. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'rel="prefetch"'` returns 1 before fix, 3 after.
 
