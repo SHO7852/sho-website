@@ -145,4 +145,12 @@
 
 74. **Shorten home page meta description to 155 chars** — Description was 160 chars (at upper bound), shortened to 157 chars for better SERP truncation safety. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 157. ✓ Done (commit 6769429)
 
+## Open Items
+
+75. **Add RSS/Atom feed for news page** — No feed.xml exists. Adding an RSS 2.0 feed enables content syndication. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.xml | grep -c '<rss'` returns 0 before fix, 1 after. ✓ Done
+
+76. **Add web app manifest (manifest.json)** — No manifest.json exists. Adding a manifest enables PWA features like home screen install. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/manifest.json | grep -c '"name"'` returns 0 before fix, 1 after.
+
+77. **Add service worker (sw.js) for offline caching** — No service worker exists. Adding a basic service worker with cache-first strategy for static assets improves repeat-visit performance. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sw.js | grep -c 'self.clients'` returns 0 before fix, 1 after.
+
 ## Lessons
