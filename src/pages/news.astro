@@ -5,7 +5,7 @@ import '../styles/tailwind.css';
 
 const site = Astro.site?.toString() || 'https://sho-business-website.sahihaioye7852.workers.dev';
 const siteNoSlash = site.replace(/\/$/, '');
-const prefetchUrls = ['/services', '/contact', '/'];
+const prefetchUrls = ['/services', '/contact', '/', '/feed.xml'];
 
 const news = await getCollection('news', ({ data }) => {
   return import.meta.env.PROD ? true : true;

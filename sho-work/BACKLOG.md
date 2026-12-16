@@ -159,6 +159,6 @@
 
 79. **Add `rel="prefetch"` for /services, /contact, /news on 404 page** — 404 page only prefetches home; users often navigate to services, contact, or news after a 404. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -c 'rel="prefetch"'` returns 1 before fix, 4 after. ✓ Done
 
-80. **Add `rel="prefetch"` for /feed.xml on news page** — News page has RSS alternate link but doesn't prefetch the feed. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'rel="prefetch".*feed.xml'` returns 0 before fix, 1 after.
+80. **Add `rel="prefetch"` for /feed.xml on news page** — News page has RSS alternate link but doesn't prefetch the feed. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'rel="prefetch".*feed.xml'` returns 0 before fix, 1 after. ✓ Done
 
 ## Lessons
