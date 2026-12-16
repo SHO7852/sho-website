@@ -1,24 +1,43 @@
-import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 
 export async function GET(context) {
   const news = await getCollection('news');
   news.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
 
-  return rss({
-    title: 'SHO News & Insights',
-    description: 'Daily automated research, AI-powered summaries, and industry updates on business automation, AI agents, and digital solutions.',
-    site: context.site,
-    items: news.map((article) => ({
-      title: article.data.title,
-      description: article.data.summary,
-      link: article.data.url,
-      pubDate: new Date(article.data.date),
-      guid: article.data.url,
-      categories: article.data.tags || [],
-    })),
-    customData: `<language>en-IN</language>
-<lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-<atom:link href="${context.site}feed.xml" rel="self" type="application/rss+xml" />`,
+  const site = context.site || 'https://sho-business-website.sahihaioye7852.workers.dev';
+  const lastBuildDate = new Date().toUTCString();
+
+  const itemsXml = news.map((article) => {
+    const pubDate = new Date(article.data.date).toUTCString();
+    const categories = (article.data.tags || []).map(tag => `<category>${tag}</category>`).join('');
+    return `
+    <item>
+      <title><![CDATA[${article.data.title}]]></title>
+      <description><![CDATA[${article.data.summary}]]></description>
+      <link>${article.data.url}</link>
+      <guid isPermaLink="true">${article.data.url}</guid>
+      <pubDate>${pubDate}</pubDate>
+      ${categories}
+    </item>`;
+  }).join('');
+
+  const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SHO News &amp; Insights</title>
+    <description>Daily automated research, AI-powered summaries, and industry updates on business automation, AI agents, and digital solutions.</description>
+    <link>${site}</link>
+    <atom:link href="${site}feed.xml" rel="self" type="application/rss+xml" />
+    <language>en-IN</language>
+    <lastBuildDate>${lastBuildDate}</lastBuildDate>
+    ${itemsXml}
+  </channel>
+</rss>`;
+
+  return new Response(rssXml, {
+    headers: {
+      'Content-Type': 'application/xml; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600',
+    },
   });
 }
