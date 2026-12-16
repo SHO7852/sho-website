@@ -173,7 +173,7 @@
 
 84. ~~**Fix sitemap.xml lastmod dates for home/services/contact to use actual content dates** — The generate-sitemap.js script uses today's date for home, services, contact pages instead of actual content modification dates. This misleads search engines about content freshness. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c '2026-12-16'` returns 3 before fix (today's date for 3 pages), 0 after (should use fixed dates like 2026-12-10, 2026-12-11).~~ ✓ Done
 
-85. **Add `<image>` element to RSS feed for branding** — The feed.xml lacks an `<image>` element with the site's logo/favicon for feed readers. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.xml | grep -c '<image>'` returns 0 before fix, 1 after.
+85. **Add `<image>` element to RSS feed for branding** — The feed.xml lacks an `<image>` element with the site's logo/favicon for feed readers. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.xml | grep -c '<image>'` returns 0 before fix, 1 after. ✓ Done
 
 86. **Add `categories` field to manifest.json for app store discoverability** — The manifest.json lacks app categories which help with PWA discoverability. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/manifest.json | grep -c 'categories'` returns 0 before fix, 1 after.
 
