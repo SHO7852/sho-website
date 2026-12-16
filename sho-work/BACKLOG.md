@@ -165,7 +165,7 @@
 
 81. **Add `rel="prefetch"` for /feed.xml on home page** — Home page has RSS alternate link but doesn't prefetch the feed. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="prefetch".*feed.xml'` returns 0 before fix, 1 after. ✓ Done (commit 94a292a)
 
-82. **Add `hreflang="en"` and `hreflang="x-default"` alternate links on all pages** — Single-language sites should declare hreflang for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="alternate".*hreflang'` returns 0 before fix, 2 after (check all 5 pages).
+82. **Add `hreflang="en"` and `hreflang="x-default"` alternate links on all pages** — Single-language sites should declare hreflang for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="alternate".*hreflang'` returns 0 before fix, 2 after (check all 5 pages). ✓ Done
 
 83. **Add `meta name="format-detection" content="telephone=no"` on all pages** — Prevents mobile browsers from auto-linking phone numbers. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'format-detection'` returns 0 before fix, 1 after (check all 5 pages).
 
