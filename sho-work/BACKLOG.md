@@ -151,6 +151,6 @@
 
 76. **Add web app manifest (manifest.json)** — No manifest.json exists. Adding a manifest enables PWA features like home screen install. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/manifest.json | grep -c '"name"'` returns 0 before fix, 1 after. ✓ Done
 
-77. **Add service worker (sw.js) for offline caching** — No service worker exists. Adding a basic service worker with cache-first strategy for static assets improves repeat-visit performance. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sw.js | grep -c 'self.clients'` returns 0 before fix, 1 after.
+77. **Add service worker (sw.js) for offline caching** — No service worker exists. Adding a basic service worker with cache-first strategy for static assets improves repeat-visit performance. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sw.js | grep -c 'self.clients'` returns 0 before fix, 1 after. ✓ Done
 
 ## Lessons
