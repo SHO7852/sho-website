@@ -13,6 +13,14 @@ const siteUrl = 'https://sho-business-website.sahihaioye7852.workers.dev';
 const distDir = path.join(__dirname, '../dist');
 const contentDir = path.join(__dirname, '../src/content/news');
 
+// Actual content modification dates (from git history)
+// These should be updated only when page content actually changes
+const pageLastmod = {
+  '/': '2026-12-10',
+  '/services': '2026-12-11',
+  '/contact': '2026-12-11',
+};
+
 // Read all news markdown files and extract dates
 function getNewsDates() {
   const files = fs.readdirSync(contentDir).filter(f => f.endsWith('.md'));
@@ -29,41 +37,39 @@ function getNewsDates() {
   return dates;
 }
 
-// Get the latest date from news, or today as fallback
-function getLatestDate(newsDates) {
+// Get the latest date from news, or fallback
+function getLatestNewsDate(newsDates) {
   if (newsDates.length === 0) {
-    return new Date().toISOString().split('T')[0];
+    return pageLastmod['/']; // Fallback to home page date
   }
   return newsDates.sort().reverse()[0]; // Latest date
 }
 
 // Generate sitemap XML
-function generateSitemap(latestDate) {
-  const today = new Date().toISOString().split('T')[0];
-
+function generateSitemap(latestNewsDate) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>${siteUrl}/</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${pageLastmod['/']}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>${siteUrl}/services</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${pageLastmod['/services']}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>${siteUrl}/contact</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${pageLastmod['/contact']}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>${siteUrl}/news</loc>
-    <lastmod>${latestDate}</lastmod>
+    <lastmod>${latestNewsDate}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -72,7 +78,7 @@ function generateSitemap(latestDate) {
 
 // Main
 const newsDates = getNewsDates();
-const latestNewsDate = getLatestDate(newsDates);
+const latestNewsDate = getLatestNewsDate(newsDates);
 const sitemap = generateSitemap(latestNewsDate);
 
 const outputPath = path.join(distDir, 'sitemap.xml');
@@ -80,3 +86,4 @@ fs.writeFileSync(outputPath, sitemap);
 
 console.log(`Generated sitemap.xml with latest news date: ${latestNewsDate}`);
 console.log(`News dates found: ${newsDates.join(', ') || 'none'}`);
+console.log(`Page lastmod dates: ${JSON.stringify(pageLastmod)}`);
