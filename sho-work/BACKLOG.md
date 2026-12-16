@@ -175,6 +175,6 @@
 
 85. **Add `<image>` element to RSS feed for branding** — The feed.xml lacks an `<image>` element with the site's logo/favicon for feed readers. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.xml | grep -c '<image>'` returns 0 before fix, 1 after. ✓ Done
 
-86. **Add `categories` field to manifest.json for app store discoverability** — The manifest.json lacks app categories which help with PWA discoverability. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/manifest.json | grep -c 'categories'` returns 0 before fix, 1 after.
+86. **Add `categories` field to manifest.json for app store discoverability** — The manifest.json lacks app categories which help with PWA discoverability. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/manifest.json | grep -c 'categories'` returns 0 before fix, 1 after. ✓ Done
 
 ## Lessons
