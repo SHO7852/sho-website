@@ -187,7 +187,7 @@
 
 90. **Add `rel="prefetch"` for /feed.xml on services page** — Services page has RSS alternate link but doesn't prefetch the feed. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c 'rel="prefetch".*feed.xml'` returns 0 before fix, 1 after. ✓ Done
 
-91. **Add `rel="prefetch"` for /feed.xml on contact page** — Contact page has RSS alternate link but doesn't prefetch the feed. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'rel="prefetch".*feed.xml'` returns 0 before fix, 1 after.
+91. **Add `rel="prefetch"` for /feed.xml on contact page** — Contact page has RSS alternate link but doesn't prefetch the feed. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'rel="prefetch".*feed.xml'` returns 0 before fix, 1 after. ✓ Done
 
 92. **Add `rel="prefetch"` for /feed.xml on 404 page** — 404 page has RSS alternate link but doesn't prefetch the feed. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -c 'rel="prefetch".*feed.xml'` returns 0 before fix, 1 after.
 
