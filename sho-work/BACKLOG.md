@@ -197,6 +197,6 @@
 
 94. **Verify external "Read original" links on /news return 2xx** — The two "Read original" links on /news should return 2xx status (not 404/500). Provable: `curl -s -o /dev/null -w "%{http_code}" <URL>` returns 200/301/302 for each external link. ✓ Done (commit ecec0d7)
 
-95. **Audit sitemap.xml lastmod dates match actual content dates** — Verify sitemap.xml lastmod for each page matches the actual content modification date. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -A1 '/$'` returns 2026-12-10 for home, etc.
+95. **Audit sitemap.xml lastmod dates match actual content dates** — Verified sitemap.xml lastmod for each page matches actual content modification dates. Home: 2026-12-10 (last content change: aria-hidden, og:image), Services: 2026-12-11 (Service structured data), Contact: 2026-12-11 (honeypot field), News: 2026-12-07 (latest news article). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -A1 '/$'` returns 2026-12-10 for home, etc. ✓ Done
 
 ## Lessons
