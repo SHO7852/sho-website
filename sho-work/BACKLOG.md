@@ -193,7 +193,7 @@
 
 ## Open Items
 
-93. **Measure gzipped page weight for all 5 pages** — Measure and document gzipped HTML size for /, /services, /contact, /news, /404 to establish baseline. Provable: `curl -s --compressed -w "%{size_download}" -o /dev/null https://sho-business-website.sahihaioye7852.workers.dev/` returns size in bytes (repeat for all 5 pages). ✓ Done — /: 6906B, /services: 4061B, /contact: 3610B, /news: 4553B, /404: 3336B (commit TBD)
+93. **Measure gzipped page weight for all 5 pages** — Measure and document gzipped HTML size for /, /services, /contact, /news, /404 to establish baseline. Provable: `curl -s --compressed -w "%{size_download}" -o /dev/null https://sho-business-website.sahihaioye7852.workers.dev/` returns size in bytes (repeat for all 5 pages). ✓ Done — /: 6906B, /services: 4061B, /contact: 3610B, /news: 4553B, /404: 3336B (commit a13cff5)
 
 94. **Verify external "Read original" links on /news return 2xx** — The two "Read original" links on /news should return 2xx status (not 404/500). Provable: `curl -s -o /dev/null -w "%{http_code}" <URL>` returns 200/301/302 for each external link.
 
