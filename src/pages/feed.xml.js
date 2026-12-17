@@ -28,7 +28,7 @@ export async function GET(context) {
     <title>SHO News &amp; Insights</title>
     <description>Daily automated research, AI-powered summaries, and industry updates on business automation, AI agents, and digital solutions.</description>
     <link>${siteNoSlash}</link>
-    <atom:link href="${siteNoSlash}feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="${siteNoSlash}/feed.xml" rel="self" type="application/rss+xml" />
     <language>en-IN</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <image>
