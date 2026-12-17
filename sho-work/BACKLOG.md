@@ -203,6 +203,6 @@
 
 97. **Verify all 5 OG image files return 200 with Content-Type image/svg+xml** — Each OG image should serve correctly with proper MIME type. Provable: `curl -s -o /dev/null -w "%{http_code}" URL` returns 200 and `curl -s -I URL | grep -c 'image/svg+xml'` returns 1 for each of the 5 OG images (og-home.svg, og-services.svg, og-contact.svg, og-news.svg, og-default.svg).
 
-98. **Add Disallow: /api/ to robots.txt** — The /api/contact endpoint should not be crawled. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/robots.txt | grep -c 'Disallow: /api/'` returns 0 before fix, 1 after.
+98. **Add Disallow: /api/ to robots.txt** — The /api/contact endpoint should not be crawled. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/robots.txt | grep -c 'Disallow: /api/'` returns 0 before fix, 1 after. ✓ Done
 
 ## Lessons
