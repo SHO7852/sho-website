@@ -177,4 +177,10 @@
 
 86. **Add `categories` field to manifest.json for app store discoverability** — The manifest.json lacks app categories which help with PWA discoverability. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/manifest.json | grep -c 'categories'` returns 0 before fix, 1 after. ✓ Done
 
+87. **Fix double slash in RSS feed image URL** — feed.xml used `${site}/apple-touch-icon.png` where `site` ends with `/`, creating `//apple-touch-icon.png` in the feed. Fixed by using `siteNoSlash`. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.xml | grep -c '//apple-touch-icon.png'` returns 1 before fix, 0 after. ✓ Done
+
+88. **Use siteNoSlash consistently in Service structured data on services page** — Three Service schema entries used `site` (with trailing slash) for provider URL instead of `siteNoSlash`. Fixed all three to use `siteNoSlash`. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c 'provider.*url.*workers.dev/'` returns 3 before fix (with trailing slash), 0 after (clean URLs). ✓ Done
+
+89. **Use siteNoSlash consistently in WebSite structured data on 404 page** — WebSite schema used `site` (with trailing slash) instead of `siteNoSlash`. Fixed to use `siteNoSlash`. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -c '\"url\":\".*workers.dev/\"'` returns 1 before fix, 0 after. ✓ Done
+
 ## Lessons
