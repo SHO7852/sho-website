@@ -5,6 +5,7 @@ export async function GET(context) {
   news.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
 
   const site = context.site || 'https://sho-business-website.sahihaioye7852.workers.dev';
+  const siteNoSlash = site.endsWith('/') ? site.slice(0, -1) : site;
   const lastBuildDate = new Date().toUTCString();
 
   const itemsXml = news.map((article) => {
@@ -26,14 +27,14 @@ export async function GET(context) {
   <channel>
     <title>SHO News &amp; Insights</title>
     <description>Daily automated research, AI-powered summaries, and industry updates on business automation, AI agents, and digital solutions.</description>
-    <link>${site}</link>
-    <atom:link href="${site}feed.xml" rel="self" type="application/rss+xml" />
+    <link>${siteNoSlash}</link>
+    <atom:link href="${siteNoSlash}feed.xml" rel="self" type="application/rss+xml" />
     <language>en-IN</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <image>
-      <url>${site}/apple-touch-icon.png</url>
+      <url>${siteNoSlash}/apple-touch-icon.png</url>
       <title>SHO News &amp; Insights</title>
-      <link>${site}</link>
+      <link>${siteNoSlash}</link>
       <width>180</width>
       <height>180</height>
     </image>
