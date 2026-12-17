@@ -181,6 +181,14 @@
 
 88. **Use siteNoSlash consistently in Service structured data on services page** — Three Service schema entries used `site` (with trailing slash) for provider URL instead of `siteNoSlash`. Fixed all three to use `siteNoSlash`. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c 'provider.*url.*workers.dev/'` returns 3 before fix (with trailing slash), 0 after (clean URLs). ✓ Done
 
-89. **Use siteNoSlash consistently in WebSite structured data on 404 page** — WebSite schema used `site` (with trailing slash) instead of `siteNoSlash`. Fixed to use `siteNoSlash`. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -c '\"url\":\".*workers.dev/\"'` returns 1 before fix, 0 after. ✓ Done
+89. **Use siteNoSlash consistently in WebSite structured data on 404 page** — WebSite schema used `site` (with trailing slash) instead of `siteNoSlash`. Fixed to use `siteNoSlash`. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -c '\\\"url\\\":\\\".*workers.dev/\\\"'` returns 1 before fix, 0 after. ✓ Done
+
+## Open Items
+
+90. **Add `rel="prefetch"` for /feed.xml on services page** — Services page has RSS alternate link but doesn't prefetch the feed. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c 'rel="prefetch".*feed.xml'` returns 0 before fix, 1 after. ✓ Done
+
+91. **Add `rel="prefetch"` for /feed.xml on contact page** — Contact page has RSS alternate link but doesn't prefetch the feed. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'rel="prefetch".*feed.xml'` returns 0 before fix, 1 after.
+
+92. **Add `rel="prefetch"` for /feed.xml on 404 page** — 404 page has RSS alternate link but doesn't prefetch the feed. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -c 'rel="prefetch".*feed.xml'` returns 0 before fix, 1 after.
 
 ## Lessons

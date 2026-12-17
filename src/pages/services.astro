@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 const site = Astro.site?.toString() || 'https://sho-business-website.sahihaioye7852.workers.dev';
 const siteNoSlash = site.replace(/\/$/, '');
-const prefetchUrls = ['/', '/contact', '/news'];
+const prefetchUrls = ['/', '/contact', '/news', '/feed.xml'];
 const servicesJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
