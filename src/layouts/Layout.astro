@@ -42,6 +42,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
       <link rel="prefetch" href={url} />
     ))}
     <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="SHO" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

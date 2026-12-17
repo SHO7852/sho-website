@@ -205,4 +205,10 @@
 
 98. **Add Disallow: /api/ to robots.txt** — The /api/contact endpoint should not be crawled. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/robots.txt | grep -c 'Disallow: /api/'` returns 0 before fix, 1 after. ✓ Done
 
+99. **Add og:site_name to all pages** — Open Graph site name is missing on all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'og:site_name'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
+
+100. **Add article: meta tags to news page articles** — News page BlogPosting structured data has author/publisher but Open Graph article tags (article:author, article:publisher, article:published_time, article:modified_time, article:section, article:tag) are missing. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'property="article:'` returns 0 before fix, 6+ after (per article).
+
+101. **Add WebSite structured data to services page** — Services page has Organization and Service schemas but lacks WebSite schema. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c '@type.*WebSite'` returns 0 before fix, 1 after.
+
 ## Lessons
