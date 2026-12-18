@@ -221,6 +221,12 @@
 
 104. **Add `twitter:site` and `twitter:creator` to all pages** — Twitter card site and creator tags missing on all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'name="twitter:site"'` returns 0 before fix, 1 after (check all 5 pages). Same for `twitter:creator`.
 
+105. **Add FAQPage structured data (JSON-LD) to home page** — Home page has a FAQ section with 5 questions but lacks FAQPage schema. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'FAQPage'` returns 0 before fix, 1 after.
+
+106. **Add `og:image:alt` and `twitter:image:alt` for accessibility on all pages** — Open Graph and Twitter Card images lack alt text for screen readers. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'og:image:alt'` returns 0 before fix, 1 after (check all 5 pages). Same for `twitter:image:alt`.
+
+107. **Add `msapplication-TileColor` and `msapplication-TileImage` for Windows tile support** — Windows 8/10 Start menu tile meta tags missing on all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'msapplication-TileColor'` returns 0 before fix, 1 after (check all 5 pages).
+
 105. **Add `og:locale:alternate` for `en-GB` on all pages** — Open Graph locale alternate for British English variant missing on all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'property="og:locale:alternate" content="en_GB"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
 106. **Add `og:locale:alternate` for `en-CA` on all pages** — Open Graph locale alternate for Canadian English variant missing on all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'property="og:locale:alternate" content="en_CA"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done

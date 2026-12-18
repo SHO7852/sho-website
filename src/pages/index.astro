@@ -22,6 +22,52 @@ const websiteJsonLd = {
     }
   ]
 };
+const faqPageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What does "AI agents" actually mean for my business?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'An agent is software that takes a goal — like "summarize these 20 PDFs" or "draft a blog post from these notes" — and does the steps itself. You don\'t prompt it repeatedly. It uses tools (search, code, file access) to finish the job and hands you the result.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Do I need technical knowledge to work with you?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. We handle the technical side — setup, hosting, maintenance. You get a simple way to use the system (a link, a form, a shared folder). If you ever want to see the code, it\'s yours, but you never have to touch it.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'What if the AI makes a mistake?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Agents include checks: they verify sources, run tests, and flag uncertainty. You always review before anything goes live. For ongoing work, we add human checkpoints. Mistakes happen — we design for them.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'How do you handle my business data?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Your data stays in your accounts. We deploy to your Cloudflare, Google, or Microsoft workspace. We don\'t train models on your data. For sensitive work, we use private models that never leave your infrastructure.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'How do we start and what does it cost?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'We start with a short conversation about your business. After that, you get a fixed-price proposal with a clear scope — no hourly billing. Websites, AI agents, and lead generation each have different starting points; we\'ll give you exact numbers after discovery.'
+      }
+    }
+  ]
+};
 const prefetchUrls = ['/services', '/contact', '/news', '/feed.xml'];
 ---
 <Layout
@@ -319,6 +365,7 @@ const prefetchUrls = ['/services', '/contact', '/news', '/feed.xml'];
       </dl>
     </div>
   </section>
+  <script type="application/ld+json" set:html={JSON.stringify(faqPageJsonLd)} />
 
   <!-- Final CTA Section - Minimal, dark background -->
   <section class="section bg-ink-950 relative overflow-hidden" aria-labelledby="cta-heading">
