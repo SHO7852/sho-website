@@ -222,3 +222,5 @@
 104. **Add `twitter:site` and `twitter:creator` to all pages** — Twitter card site and creator tags missing on all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'name="twitter:site"'` returns 0 before fix, 1 after (check all 5 pages). Same for `twitter:creator`.
 
 ## Lessons
+
+- **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
