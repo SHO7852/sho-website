@@ -209,6 +209,6 @@
 
 100. **Add article: meta tags to news page articles** — News page BlogPosting structured data has author/publisher but Open Graph article tags (article:author, article:publisher, article:published_time, article:modified_time, article:section, article:tag) are missing. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'property="article:'` returns 0 before fix, 14 after (7 per article × 2 articles). ✓ Done (commit 2a79192)
 
-101. **Add WebSite structured data to services page** — Services page has Organization and Service schemas but lacks WebSite schema. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c '@type.*WebSite'` returns 0 before fix, 1 after.
+101. **Add WebSite structured data to services page** — Services page has Organization and Service schemas but lacks WebSite schema. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c '@type.*WebSite'` returns 0 before fix, 1 after. ✓ Done
 
 ## Lessons
