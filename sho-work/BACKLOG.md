@@ -223,7 +223,7 @@
 
 105. **Add FAQPage structured data (JSON-LD) to home page** — Home page has a FAQ section with 5 questions but lacks FAQPage schema. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'FAQPage'` returns 0 before fix, 1 after. ✓ Done (commit e1efa6c)
 
-106. **Add `og:image:alt` and `twitter:image:alt` for accessibility on all pages** — Open Graph and Twitter Card images lack alt text for screen readers. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'og:image:alt'` returns 0 before fix, 1 after (check all 5 pages). Same for `twitter:image:alt`.
+106. **Add `og:image:alt` and `twitter:image:alt` for accessibility on all pages** — Open Graph and Twitter Card images lack alt text for screen readers. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'og:image:alt'` returns 0 before fix, 1 after (check all 5 pages). Same for `twitter:image:alt`. ✓ Done
 
 107. **Add `msapplication-TileColor` and `msapplication-TileImage` for Windows tile support** — Windows 8/10 Start menu tile meta tags missing on all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'msapplication-TileColor'` returns 0 before fix, 1 after (check all 5 pages).
 
