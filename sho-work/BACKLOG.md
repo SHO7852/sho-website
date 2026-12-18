@@ -211,7 +211,7 @@
 
 101. **Add WebSite structured data to services page** — Services page has Organization and Service schemas but lacks WebSite schema. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c '@type.*WebSite'` returns 0 before fix, 1 after. ✓ Done
 
-102. **Add WebSite structured data to contact page** — Contact page has ContactPage and BreadcrumbList schemas but lacks WebSite schema. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c '@type.*WebSite'` returns 0 before fix, 1 after. ✓ Done (commit TBD)
+102. **Add WebSite structured data to contact page** — Contact page has ContactPage and BreadcrumbList schemas but lacks WebSite schema. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c '@type.*WebSite'` returns 0 before fix, 1 after. ✓ Done (commit 9840c0f)
 
 ## Open Items
 
