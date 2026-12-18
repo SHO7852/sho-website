@@ -211,9 +211,11 @@
 
 101. **Add WebSite structured data to services page** — Services page has Organization and Service schemas but lacks WebSite schema. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c '@type.*WebSite'` returns 0 before fix, 1 after. ✓ Done
 
+102. **Add WebSite structured data to contact page** — Contact page has ContactPage and BreadcrumbList schemas but lacks WebSite schema. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c '@type.*WebSite'` returns 0 before fix, 1 after. ✓ Done (commit TBD)
+
 ## Open Items
 
-102. **Add `og:locale` to all pages** — Open Graph locale tag missing on all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'property="og:locale"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
+103. **Add `og:locale` to all pages** — Open Graph locale tag missing on all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'property="og:locale"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
 103. **Add `fb:app_id` to all pages** — Facebook App ID for Open Graph insights missing on all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'property="fb:app_id"'` returns 0 before fix, 1 after (check all 5 pages).
 
