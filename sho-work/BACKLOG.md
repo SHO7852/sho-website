@@ -223,7 +223,7 @@
 
 105. **Add `og:locale:alternate` for `en-GB` on all pages** — Open Graph locale alternate for British English variant missing on all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'property="og:locale:alternate" content="en_GB"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
-106. **Add `og:locale:alternate` for `en-CA` on all pages** — Open Graph locale alternate for Canadian English variant missing on all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'property="og:locale:alternate" content="en_CA"'` returns 0 before fix, 1 after (check all 5 pages).
+106. **Add `og:locale:alternate` for `en-CA` on all pages** — Open Graph locale alternate for Canadian English variant missing on all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'property="og:locale:alternate" content="en_CA"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
 107. **Add `og:determiner` to all pages** — Open Graph determiner tag missing on all 5 pages; setting to empty string prevents "a/an/the" before title in social shares. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'property="og:determiner"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
