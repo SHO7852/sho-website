@@ -225,7 +225,7 @@
 
 106. **Add `og:image:alt` and `twitter:image:alt` for accessibility on all pages** — Open Graph and Twitter Card images lack alt text for screen readers. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'og:image:alt'` returns 0 before fix, 1 after (check all 5 pages). Same for `twitter:image:alt`. ✓ Done
 
-107. **Add `msapplication-TileColor` and `msapplication-TileImage` for Windows tile support** — Windows 8/10 Start menu tile meta tags missing on all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'msapplication-TileColor'` returns 0 before fix, 1 after (check all 5 pages).
+107. **Add `msapplication-TileColor` and `msapplication-TileImage` for Windows tile support** — Windows 8/10 Start menu tile meta tags missing on all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'msapplication-TileColor'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
 105. **Add `og:locale:alternate` for `en-GB` on all pages** — Open Graph locale alternate for British English variant missing on all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'property="og:locale:alternate" content="en_GB"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
@@ -233,6 +233,13 @@
 
 107. **Add `og:determiner` to all pages** — Open Graph determiner tag missing on all 5 pages; setting to empty string prevents "a/an/the" before title in social shares. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'property="og:determiner"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
-## Lessons
+## Open Items
 
+108. **Add WebSite structured data (JSON-LD) to news page** — News page has BreadcrumbList, CollectionPage, and BlogPosting schemas but lacks WebSite schema. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c '@type.*WebSite'` returns 0 before fix, 1 after. ✓ Done (commit dee4ea5)
+
+109. **Add `og:image:type` meta tag to all pages** — Open Graph image type tag missing on all 5 pages; specifies MIME type (e.g., "image/svg+xml") for OG images. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'property="og:image:type"'` returns 0 before fix, 1 after (check all 5 pages).
+
+110. **Add `og:updated_time` meta tag to news page** — Open Graph updated time tag missing on news page; should reflect latest article modification date. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'property="og:updated_time"'` returns 0 before fix, 1 after.
+
+## Lessons
 - **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
