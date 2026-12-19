@@ -28,6 +28,18 @@ const websiteJsonLd = {
       name: 'SHO',
       url: siteNoSlash,
       image: ogImageUrl
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${siteNoSlash}/404#webpage`,
+      name: 'Page Not Found | SHO Business Websites & AI Automation',
+      description: 'Page not found: the requested page doesn\'t exist on SHO\'s business automation & AI website. Explore our services, news, or contact us to start a project.',
+      url: `${siteNoSlash}/404`,
+      publisher: {
+        '@type': 'Organization',
+        name: 'SHO',
+        url: siteNoSlash
+      }
     }
   ]
 };
