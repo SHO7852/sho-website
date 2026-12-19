@@ -26,6 +26,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
     <meta name="robots" content={robots} />
     <meta name="theme-color" content="#0f172a" />
     <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-TileColor" content="#0f172a" />
+    <meta name="msapplication-TileImage" content="/apple-touch-icon.png" />
     <title>{title}</title>
     <!-- sitemap refresh 2026-12-14 -->
     <link rel="preload" as="image" href="/favicon.svg" />
@@ -55,6 +57,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={title} />
+    <meta property="og:image:type" content="image/svg+xml" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
