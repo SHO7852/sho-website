@@ -251,7 +251,7 @@
 
 113. **Add WebPage structured data (JSON-LD) to all 5 pages** — None of the 5 pages have a WebPage schema describing the page itself. Adding WebPage with name, description, url, and publisher improves SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c '@type.*WebPage'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done (commit 14a4646)
 
-114. **Add `rel="preload" as="script"` for `/sw.js` on all 5 pages** — Service worker is registered inline but the SW file itself isn't preloaded. Preloading speeds up SW registration and offline capability. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="script".*sw.js'` returns 0 before fix, 1 after (check all 5 pages).
+114. **Add `rel="preload" as="script"` for `/sw.js` on all 5 pages** — Service worker is registered inline but the SW file itself isn't preloaded. Preloading speeds up SW registration and offline capability. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="script".*sw.js'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done (commit 60e5958)
 
 ## Lessons
 - **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
