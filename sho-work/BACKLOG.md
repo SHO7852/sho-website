@@ -257,7 +257,7 @@
 
 108. **Add `meta name="color-scheme" content="light dark"` to all pages** — Signals browser support for both light and dark color schemes, improving initial render and preventing flash. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'name="color-scheme"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
-109. **Add `meta name="application-name" content="SHO"` to all pages** — Defines the application name for PWA/OS integration (task switcher, home screen). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'name="application-name"'` returns 0 before fix, 1 after (check all 5 pages).
+109. **Add `meta name="application-name" content="SHO"` to all pages** — Defines the application name for PWA/OS integration (task switcher, home screen). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'name="application-name"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
 110. **Add `rel="preload" as="style"` for main CSS file on all pages** — The local CSS file (`/_astro/*.css`) is loaded via stylesheet link but not preloaded. Preloading eliminates a round-trip. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="style".*_astro.*\.css'` returns 0 before fix, 1 after (check all 5 pages).
 
