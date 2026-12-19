@@ -239,7 +239,7 @@
 
 109. **Add `og:image:type` meta tag to all pages** — Open Graph image type tag missing on all 5 pages; specifies MIME type (e.g., "image/svg+xml") for OG images. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'property="og:image:type"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
-110. **Add `og:updated_time` meta tag to news page** — Open Graph updated time tag missing on news page; should reflect latest article modification date. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'property="og:updated_time"'` returns 0 before fix, 1 after.
+110. **Add `og:updated_time` meta tag to news page** — Open Graph updated time tag missing on news page; should reflect latest article modification date. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'property="og:updated_time"'` returns 0 before fix, 1 after. ✓ Done (commit 3f78341)
 
 ## Lessons
 - **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
