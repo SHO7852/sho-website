@@ -241,5 +241,9 @@
 
 110. **Add `og:updated_time` meta tag to news page** — Open Graph updated time tag missing on news page; should reflect latest article modification date. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'property="og:updated_time"'` returns 0 before fix, 1 after. ✓ Done (commit 3f78341)
 
+## Open Items
+
+111. **Shorten home page title to 50-60 chars** — Title was 61 chars (with `&amp;`), shortened to 55 chars for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\\/title>//' | wc -c` returns 61 before fix, 55 after. ✓ Done
+
 ## Lessons
 - **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
