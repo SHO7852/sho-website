@@ -1,13 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 const site = (Astro.site?.toString() || 'https://sho-business-website.sahihaioye7852.workers.dev').replace(/\/$/, '');
+const ogImageUrl = new URL('/og-home.svg', Astro.site).toString();
 const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'WebSite',
       name: 'SHO',
-      url: site
+      url: site,
+      image: ogImageUrl
     },
     {
       '@type': 'BreadcrumbList',

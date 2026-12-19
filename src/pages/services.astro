@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 const site = Astro.site?.toString() || 'https://sho-business-website.sahihaioye7852.workers.dev';
 const siteNoSlash = site.replace(/\/$/, '');
+const ogImageUrl = new URL('/og-services.svg', Astro.site).toString();
 const prefetchUrls = ['/', '/contact', '/news', '/feed.xml'];
 const servicesJsonLd = {
   '@context': 'https://schema.org',
@@ -9,7 +10,8 @@ const servicesJsonLd = {
     {
       '@type': 'WebSite',
       name: 'SHO',
-      url: siteNoSlash
+      url: siteNoSlash,
+      image: ogImageUrl
     },
     {
       '@type': 'BreadcrumbList',

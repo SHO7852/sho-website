@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 const site = Astro.site?.toString() || 'https://sho-business-website.sahihaioye7852.workers.dev';
 const siteNoSlash = site.replace(/\/$/, '');
+const ogImageUrl = new URL('/og-default.svg', Astro.site).toString();
 const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -26,6 +27,7 @@ const websiteJsonLd = {
       '@type': 'WebSite',
       name: 'SHO',
       url: siteNoSlash,
+      image: ogImageUrl
     }
   ]
 };

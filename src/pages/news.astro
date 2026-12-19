@@ -5,6 +5,7 @@ import '../styles/tailwind.css';
 
 const site = Astro.site?.toString() || 'https://sho-business-website.sahihaioye7852.workers.dev';
 const siteNoSlash = site.replace(/\/$/, '');
+const ogImageUrl = new URL('/og-news.svg', Astro.site).toString();
 const prefetchUrls = ['/services', '/contact', '/', '/feed.xml'];
 
 const news = await getCollection('news', ({ data }) => {
@@ -55,7 +56,8 @@ const newsPageJsonLd = {
     {
       '@type': 'WebSite',
       name: 'SHO',
-      url: site
+      url: site,
+      image: ogImageUrl
     },
     {
       '@type': 'BreadcrumbList',

@@ -245,5 +245,13 @@
 
 111. **Shorten home page title to 50-60 chars** — Title was 61 chars (with `&amp;`), shortened to 55 chars for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\\/title>//' | wc -c` returns 61 before fix, 55 after. ✓ Done
 
+## Open Items
+
+112. **Add `image` property to WebSite structured data on all 5 pages** — WebSite schema on home, services, contact, news, and 404 pages has name and url but lacks the `image` property. Adding the page's OG image improves SEO and social sharing. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c '"@type":"WebSite".*"image"'` returns 0 before fix, 1 after (check all 5 pages with their respective OG images: og-home.svg, og-services.svg, og-contact.svg, og-news.svg, og-default.svg).
+
+113. **Add WebPage structured data (JSON-LD) to all 5 pages** — None of the 5 pages have a WebPage schema describing the page itself. Adding WebPage with name, description, url, and publisher improves SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c '@type.*WebPage'` returns 0 before fix, 1 after (check all 5 pages).
+
+114. **Add `rel="preload" as="script"` for `/sw.js` on all 5 pages** — Service worker is registered inline but the SW file itself isn't preloaded. Preloading speeds up SW registration and offline capability. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="script".*sw.js'` returns 0 before fix, 1 after (check all 5 pages).
+
 ## Lessons
 - **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
