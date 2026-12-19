@@ -259,7 +259,7 @@
 
 109. **Add `meta name="application-name" content="SHO"` to all pages** — Defines the application name for PWA/OS integration (task switcher, home screen). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'name="application-name"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
-110. **Add `rel="preload" as="style"` for main CSS file on all pages** — The local CSS file (`/_astro/*.css`) is loaded via stylesheet link but not preloaded. Preloading eliminates a round-trip. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="style".*_astro.*\.css'` returns 0 before fix, 1 after (check all 5 pages).
+110. **Add `rel="preload" as="style"` for main CSS file on all pages** — The local CSS file (`/_astro/*.css`) is loaded via stylesheet link but not preloaded. Preloading eliminates a round-trip. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="style".*_astro.*\.css'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done (commit 95c7901)
 
 ## Lessons
 - **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
