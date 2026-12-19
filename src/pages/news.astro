@@ -13,6 +13,8 @@ const news = await getCollection('news', ({ data }) => {
 
 news.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
 
+const latestArticleDate = news.length > 0 ? news[0].data.date : undefined;
+
 function formatDate(dateStr) {
   const date = new Date(dateStr);
   return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -110,6 +112,7 @@ const newsPageJsonLd = {
   description="SHO's daily automated research delivers AI-powered summaries, industry insights, and actionable updates on business automation, AI agents, digital solutions."
   ogImage="/og-news.svg"
   prefetch={prefetchUrls}
+  ogUpdatedTime={latestArticleDate}
 >
   <script type="application/ld+json" set:html={JSON.stringify(newsPageJsonLd)} />
   <section class="section bg-ink-50" aria-labelledby="news-heading">
