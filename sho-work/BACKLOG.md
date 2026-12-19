@@ -247,7 +247,7 @@
 
 ## Open Items
 
-112. **Add `image` property to WebSite structured data on all 5 pages** — WebSite schema on home, services, contact, news, and 404 pages has name and url but lacks the `image` property. Adding the page's OG image improves SEO and social sharing. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c '"@type":"WebSite".*"image"'` returns 0 before fix, 1 after (check all 5 pages with their respective OG images: og-home.svg, og-services.svg, og-contact.svg, og-news.svg, og-default.svg).
+112. **Add `image` property to WebSite structured data on all 5 pages** — WebSite schema on home, services, contact, news, and 404 pages has name and url but lacks the `image` property. Adding the page's OG image improves SEO and social sharing. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c '"@type":"WebSite".*"image"'` returns 0 before fix, 1 after (check all 5 pages with their respective OG images: og-home.svg, og-services.svg, og-contact.svg, og-news.svg, og-default.svg). ✓ Done (commit 73a6c1f)
 
 113. **Add WebPage structured data (JSON-LD) to all 5 pages** — None of the 5 pages have a WebPage schema describing the page itself. Adding WebPage with name, description, url, and publisher improves SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c '@type.*WebPage'` returns 0 before fix, 1 after (check all 5 pages).
 
