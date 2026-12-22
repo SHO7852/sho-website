@@ -285,6 +285,12 @@
 
 124. **Add `fetchpriority="high"` to local CSS preload on all 5 pages** — The local CSS file (`/_astro/*.css`) is preloaded but lacks `fetchpriority="high"` to signal critical rendering priority. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="style".*_astro.*\.css.*fetchpriority="high"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
+127. **Add `og:updated_time` to home page** — Open Graph updated time tag missing on home page; should reflect latest content modification date (2026-12-10 per sitemap). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'property="og:updated_time"'` returns 0 before fix, 1 after. ✓ Done
+
+128. **Add `og:updated_time` to services page** — Open Graph updated time tag missing on services page; should reflect latest content modification date (2026-12-11 per sitemap). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c 'property="og:updated_time"'` returns 0 before fix, 1 after.
+
+129. **Add `og:updated_time` to contact page** — Open Graph updated time tag missing on contact page; should reflect latest content modification date (2026-12-11 per sitemap). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'property="og:updated_time"'` returns 0 before fix, 1 after.
+
 125. **Add iOS web app meta tags on all 5 pages** — Missing `mobile-web-app-capable`, `apple-mobile-web-app-title`, and `apple-mobile-web-app-status-bar-style` meta tags for iOS PWA support. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'name="mobile-web-app-capable"'` returns 0 before fix, 1 after (check all 5 pages for all three tags). ✓ Done
 
 126. **Add `link rel="mask-icon"` for Safari pinned tabs on all 5 pages** — Safari pinned tab icon missing; adding a mask-icon with brand color improves tab bar appearance. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="mask-icon"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done (commit ae69c4e)
