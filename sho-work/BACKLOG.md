@@ -257,7 +257,7 @@
 
 115. **Add `link rel="sitemap"` in HTML head on all 5 pages** — Points crawlers directly to sitemap.xml from the HTML head. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="sitemap"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
-116. **Add `meta name="google" content="nositelinkssearchbox"` on all 5 pages** — Disables Google sitelinks search box in SERPs. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'nositelinkssearchbox'` returns 0 before fix, 1 after (check all 5 pages).
+116. **Add `meta name="google" content="nositelinkssearchbox"` on all 5 pages** — Disables Google sitelinks search box in SERPs. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'nositelinkssearchbox'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
 117. **Add `meta name="google" content="notranslate"` on all 5 pages** — Prevents Google auto-translate prompt on pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'notranslate'` returns 0 before fix, 1 after (check all 5 pages).
 
