@@ -285,7 +285,7 @@
 
 124. **Add `fetchpriority="high"` to local CSS preload on all 5 pages** — The local CSS file (`/_astro/*.css`) is preloaded but lacks `fetchpriority="high"` to signal critical rendering priority. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="style".*_astro.*\.css.*fetchpriority="high"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
-125. **Add iOS web app meta tags on all 5 pages** — Missing `mobile-web-app-capable`, `apple-mobile-web-app-title`, and `apple-mobile-web-app-status-bar-style` meta tags for iOS PWA support. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'name="mobile-web-app-capable"'` returns 0 before fix, 1 after (check all 5 pages for all three tags).
+125. **Add iOS web app meta tags on all 5 pages** — Missing `mobile-web-app-capable`, `apple-mobile-web-app-title`, and `apple-mobile-web-app-status-bar-style` meta tags for iOS PWA support. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'name="mobile-web-app-capable"'` returns 0 before fix, 1 after (check all 5 pages for all three tags). ✓ Done
 
 126. **Add `link rel="mask-icon"` for Safari pinned tabs on all 5 pages** — Safari pinned tab icon missing; adding a mask-icon with brand color improves tab bar appearance. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="mask-icon"'` returns 0 before fix, 1 after (check all 5 pages).
 
