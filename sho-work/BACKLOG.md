@@ -279,7 +279,7 @@
 
 122. **Add `media="print" onload="this.media='all'"` to Google Fonts stylesheet on all 5 pages** — Loads the font stylesheet asynchronously to avoid blocking render. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'media="print".*onload.*fonts.googleapis.com'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
-123. **Add `fetchpriority="high"` to OG image preloads on all 5 pages** — Signals high priority for critical OG image preloads to improve LCP. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="image".*fetchpriority="high"'` returns 0 before fix, 1 after (check all 5 pages).
+123. **Add `fetchpriority="high"` to OG image preloads on all 5 pages** — Signals high priority for critical OG image preloads to improve LCP. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="image".*fetchpriority="high"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
 ## Lessons
 - **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
