@@ -267,5 +267,13 @@
 
 110. **Add `rel="preload" as="style"` for main CSS file on all pages** — The local CSS file (`/_astro/*.css`) is loaded via stylesheet link but not preloaded. Preloading eliminates a round-trip. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="style".*_astro.*\.css'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done (commit 95c7901)
 
+## Open Items
+
+118. **Add `rel="me"` to GitHub profile link on all 5 pages** — Enables IndieWeb/rel-me verification for Mastodon and decentralized identity. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="me"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
+
+119. **Add `meta name="referrer" content="strict-origin-when-cross-origin"` on all 5 pages** — Controls referrer header sent to external links for privacy. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'name="referrer"'` returns 0 before fix, 1 after (check all 5 pages).
+
+120. **Add `meta name="generator" content="Astro"` on all 5 pages** — Identifies the static site generator for analytics/crawlers. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'name="generator"'` returns 0 before fix, 1 after (check all 5 pages).
+
 ## Lessons
 - **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
