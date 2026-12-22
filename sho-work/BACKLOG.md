@@ -277,7 +277,7 @@
 
 121. **Add `crossorigin="anonymous"` to Google Fonts preload on all 5 pages** — The preload for the Google Fonts stylesheet lacks `crossorigin="anonymous"`, which may cause the browser to not use the preloaded resource for the cross-origin stylesheet. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*fonts.googleapis.com.*crossorigin="anonymous"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
-122. **Add `media="print" onload="this.media='all'"` to Google Fonts stylesheet on all 5 pages** — Loads the font stylesheet asynchronously to avoid blocking render. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'media="print".*onload.*fonts.googleapis.com'` returns 0 before fix, 1 after (check all 5 pages).
+122. **Add `media="print" onload="this.media='all'"` to Google Fonts stylesheet on all 5 pages** — Loads the font stylesheet asynchronously to avoid blocking render. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'media="print".*onload.*fonts.googleapis.com'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
 123. **Add `fetchpriority="high"` to OG image preloads on all 5 pages** — Signals high priority for critical OG image preloads to improve LCP. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="image".*fetchpriority="high"'` returns 0 before fix, 1 after (check all 5 pages).
 
