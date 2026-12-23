@@ -299,7 +299,7 @@
 
 130. **Add `og:ttl` meta tag to all 5 pages** — Open Graph cache time-to-live missing on all pages; adding `og:ttl` (e.g., 86400 seconds = 24 hours) tells social platforms how long to cache OG data. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'property="og:ttl"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
-131. **Add `og:updated_time` to 404 page** — Open Graph updated time tag missing on 404 page; should reflect latest content modification date (2026-12-10 per sitemap). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -c 'property="og:updated_time"'` returns 0 before fix, 1 after.
+131. **Add `og:updated_time` to 404 page** — Open Graph updated time tag missing on 404 page; should reflect latest content modification date (2026-12-10 per sitemap). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -c 'property="og:updated_time"'` returns 0 before fix, 1 after. ✓ Done
 
 132. **Add `dateModified` to CollectionPage structured data on news page** — CollectionPage schema lacks `dateModified` property; should reflect latest article modification date (2026-12-07 per sitemap). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'dateModified.*CollectionPage'` returns 0 before fix, 1 after.
 
