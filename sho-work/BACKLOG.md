@@ -301,7 +301,7 @@
 
 131. **Add `og:updated_time` to 404 page** — Open Graph updated time tag missing on 404 page; should reflect latest content modification date (2026-12-10 per sitemap). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -c 'property="og:updated_time"'` returns 0 before fix, 1 after. ✓ Done
 
-132. **Add `dateModified` to CollectionPage structured data on news page** — CollectionPage schema lacks `dateModified` property; should reflect latest article modification date (2026-12-07 per sitemap). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'dateModified.*CollectionPage'` returns 0 before fix, 1 after.
+132. **Add `dateModified` to CollectionPage structured data on news page** — CollectionPage schema lacks `dateModified` property; should reflect latest article modification date (2026-12-07 per sitemap). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'dateModified.*CollectionPage'` returns 0 before fix, 1 after. ✓ Done
 
 ## Lessons
 - **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
