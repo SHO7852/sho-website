@@ -307,7 +307,7 @@
 
 133. **Add `og:image:secure_url` to all 5 pages** — Open Graph explicit HTTPS image URL tag missing on all pages; `og:image:secure_url` provides an explicit HTTPS URL for the OG image, recommended for secure delivery. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'property="og:image:secure_url"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
-134. **Add `fetchpriority="high"` to Google Fonts CSS preload on all 5 pages** — The Google Fonts stylesheet preload lacks `fetchpriority="high"` to signal critical rendering priority for fonts. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*fonts.googleapis.com.*fetchpriority="high"'` returns 0 before fix, 1 after (check all 5 pages).
+134. **Add `fetchpriority="high"` to Google Fonts CSS preload on all 5 pages** — The Google Fonts stylesheet preload lacks `fetchpriority="high"` to signal critical rendering priority for fonts. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*fonts.googleapis.com.*fetchpriority="high"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
 135. **Add `viewport-fit=cover` to viewport meta tag on all 5 pages** — Viewport meta tag lacks `viewport-fit=cover` for proper rendering on devices with notches/cutouts. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'viewport-fit=cover'` returns 0 before fix, 1 after (check all 5 pages).
 
