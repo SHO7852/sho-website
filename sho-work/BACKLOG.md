@@ -287,7 +287,7 @@
 
 127. **Add `og:updated_time` to home page** — Open Graph updated time tag missing on home page; should reflect latest content modification date (2026-12-10 per sitemap). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'property="og:updated_time"'` returns 0 before fix, 1 after. ✓ Done
 
-128. **Add `og:updated_time` to services page** — Open Graph updated time tag missing on services page; should reflect latest content modification date (2026-12-11 per sitemap). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c 'property="og:updated_time"'` returns 0 before fix, 1 after.
+128. **Add `og:updated_time` to services page** — Open Graph updated time tag missing on services page; should reflect latest content modification date (2026-12-11 per sitemap). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c 'property="og:updated_time"'` returns 0 before fix, 1 after. ✓ Done
 
 129. **Add `og:updated_time` to contact page** — Open Graph updated time tag missing on contact page; should reflect latest content modification date (2026-12-11 per sitemap). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'property="og:updated_time"'` returns 0 before fix, 1 after.
 
