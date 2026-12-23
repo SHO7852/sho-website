@@ -289,7 +289,7 @@
 
 128. **Add `og:updated_time` to services page** — Open Graph updated time tag missing on services page; should reflect latest content modification date (2026-12-11 per sitemap). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c 'property="og:updated_time"'` returns 0 before fix, 1 after. ✓ Done
 
-129. **Add `og:updated_time` to contact page** — Open Graph updated time tag missing on contact page; should reflect latest content modification date (2026-12-11 per sitemap). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'property="og:updated_time"'` returns 0 before fix, 1 after.
+129. **Add `og:updated_time` to contact page** — Open Graph updated time tag missing on contact page; should reflect latest content modification date (2026-12-11 per sitemap). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'property="og:updated_time"'` returns 0 before fix, 1 after. ✓ Done
 
 125. **Add iOS web app meta tags on all 5 pages** — Missing `mobile-web-app-capable`, `apple-mobile-web-app-title`, and `apple-mobile-web-app-status-bar-style` meta tags for iOS PWA support. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'name="mobile-web-app-capable"'` returns 0 before fix, 1 after (check all 5 pages for all three tags). ✓ Done
 
