@@ -309,7 +309,7 @@
 
 136. **Add `link rel="prefetch" href="/manifest.json"` on all 5 pages** — Manifest is linked but not prefetched; prefetching enables faster PWA install on repeat visits. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="prefetch".*manifest.json'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
-137. **Add `link rel="prefetch" href="/sw.js"` on all 5 pages** — Service worker is preloaded but not prefetched; prefetch provides lower-priority hint for repeat visits. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="prefetch".*sw.js'` returns 0 before fix, 1 after (check all 5 pages).
+137. **Add `link rel="prefetch" href="/sw.js"` on all 5 pages** — Service worker is preloaded but not prefetched; prefetch provides lower-priority hint for repeat visits. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="prefetch".*sw.js'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
 138. **Add `<ttl>` element to RSS feed** — The feed.xml lacks a `<ttl>` element specifying cache time in minutes; adding it (e.g., 60 minutes) improves feed reader caching behavior. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.xml | grep -c '<ttl>'` returns 0 before fix, 1 after.
 
