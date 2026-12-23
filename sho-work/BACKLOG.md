@@ -307,6 +307,12 @@
 
 133. **Add `og:image:secure_url` to all 5 pages** — Open Graph explicit HTTPS image URL tag missing on all pages; `og:image:secure_url` provides an explicit HTTPS URL for the OG image, recommended for secure delivery. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'property="og:image:secure_url"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
+136. **Add `link rel="prefetch" href="/manifest.json"` on all 5 pages** — Manifest is linked but not prefetched; prefetching enables faster PWA install on repeat visits. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="prefetch".*manifest.json'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
+
+137. **Add `link rel="prefetch" href="/sw.js"` on all 5 pages** — Service worker is preloaded but not prefetched; prefetch provides lower-priority hint for repeat visits. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="prefetch".*sw.js'` returns 0 before fix, 1 after (check all 5 pages).
+
+138. **Add `<ttl>` element to RSS feed** — The feed.xml lacks a `<ttl>` element specifying cache time in minutes; adding it (e.g., 60 minutes) improves feed reader caching behavior. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.xml | grep -c '<ttl>'` returns 0 before fix, 1 after.
+
 134. **Add `fetchpriority="high"` to Google Fonts CSS preload on all 5 pages** — The Google Fonts stylesheet preload lacks `fetchpriority="high"` to signal critical rendering priority for fonts. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*fonts.googleapis.com.*fetchpriority="high"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
 135. **Add `viewport-fit=cover` to viewport meta tag on all 5 pages** — Viewport meta tag lacks `viewport-fit=cover` for proper rendering on devices with notches/cutouts. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'viewport-fit=cover'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done

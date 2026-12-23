@@ -6,7 +6,7 @@ import '../styles/tailwind.css';
 const site = Astro.site?.toString() || 'https://sho-business-website.sahihaioye7852.workers.dev';
 const siteNoSlash = site.replace(/\/$/, '');
 const ogImageUrl = new URL('/og-news.svg', Astro.site).toString();
-const prefetchUrls = ['/services', '/contact', '/', '/feed.xml'];
+const prefetchUrls = ['/services', '/contact', '/', '/feed.xml', '/manifest.json'];
 
 const news = await getCollection('news', ({ data }) => {
   return import.meta.env.PROD ? true : true;
