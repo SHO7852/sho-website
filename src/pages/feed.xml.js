@@ -31,6 +31,7 @@ export async function GET(context) {
     <atom:link href="${siteNoSlash}/feed.xml" rel="self" type="application/rss+xml" />
     <language>en-IN</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
+    <ttl>60</ttl>
     <image>
       <url>${siteNoSlash}/apple-touch-icon.png</url>
       <title>SHO News &amp; Insights</title>

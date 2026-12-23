@@ -311,7 +311,7 @@
 
 137. **Add `link rel="prefetch" href="/sw.js"` on all 5 pages** — Service worker is preloaded but not prefetched; prefetch provides lower-priority hint for repeat visits. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="prefetch".*sw.js'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
-138. **Add `<ttl>` element to RSS feed** — The feed.xml lacks a `<ttl>` element specifying cache time in minutes; adding it (e.g., 60 minutes) improves feed reader caching behavior. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.xml | grep -c '<ttl>'` returns 0 before fix, 1 after.
+138. **Add `<ttl>` element to RSS feed** — The feed.xml lacks a `<ttl>` element specifying cache time in minutes; adding it (e.g., 60 minutes) improves feed reader caching behavior. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.xml | grep -c '<ttl>'` returns 0 before fix, 1 after. ✓ Done
 
 134. **Add `fetchpriority="high"` to Google Fonts CSS preload on all 5 pages** — The Google Fonts stylesheet preload lacks `fetchpriority="high"` to signal critical rendering priority for fonts. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*fonts.googleapis.com.*fetchpriority="high"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
