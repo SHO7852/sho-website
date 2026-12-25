@@ -18,10 +18,11 @@ const latestArticleDate = news.length > 0 ? news[0].data.date : undefined;
 
 function formatDate(dateStr) {
   const date = new Date(dateStr);
-  return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
 }
 
 const lastUpdatedText = latestArticleDate ? formatDate(latestArticleDate) : undefined;
+const pageDescription = `SHO Updates: chuni hui updates on websites, WhatsApp and AI for small Indian businesses.${lastUpdatedText ? ` Last updated ${lastUpdatedText}.` : ''}`;
 
 function createBlogPostingJsonLd(article) {
   return {
@@ -82,7 +83,7 @@ const newsPageJsonLd = {
       '@type': 'WebPage',
       '@id': `${siteNoSlash}/news#webpage`,
       name: 'SHO Updates | Websites, WhatsApp & AI for small businesses',
-      description: 'SHO Updates: chuni hui updates on websites, WhatsApp and AI for small Indian businesses. Last updated 7 Dec 2026.',
+      description: pageDescription,
       url: `${siteNoSlash}/news`,
       publisher: {
         '@type': 'Organization',
@@ -126,7 +127,7 @@ const newsPageJsonLd = {
 ---
 <Layout
   title="SHO Updates | Websites, WhatsApp &amp; AI for Small Business"
-  description="SHO Updates: chuni hui updates on websites, WhatsApp and AI for small Indian businesses. Last updated 7 Dec 2026."
+  description={pageDescription}
   ogImage="/og-news.svg"
   prefetch={prefetchUrls}
   ogUpdatedTime={latestArticleDate}

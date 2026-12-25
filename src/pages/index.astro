@@ -37,52 +37,6 @@ const websiteJsonLd = {
     }
   ]
 };
-const faqPageJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Price mein kya included hai?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Starter ₹7,999 mein 1-page website, WhatsApp + Call button, Google Maps, mobile-first design aur 2 revisions. Business aur Business + AI ke saare features pricing section mein likhe hain. Domain + website aapke naam par hote hain.'
-      }
-    },
-    {
-      '@type': 'Question',
-      name: 'Domain kiske naam par hota hai?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Aapke naam par. Domain + website aapke naam par rehte hain. Hum setup mein help karte hain.'
-      }
-    },
-    {
-      '@type': 'Question',
-      name: 'Kitne din lagenge?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Starter ka pehla draft aam taur par 3–5 working days mein aur Business / Business + AI 7–10 working days mein. Aapke content aur approval par thoda depend karta hai.'
-      }
-    },
-    {
-      '@type': 'Question',
-      name: 'Google par #1 guarantee hai kya?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Nahi. Koi guarantee nahi deta. Hum basic SEO aur sahi setup karte hain, par ranking Google ke haath mein hai. Jo "#1 guarantee" de, usse savdhaan rahein.'
-      }
-    },
-    {
-      '@type': 'Question',
-      name: 'Payment kaise karta hai?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Aadha payment start par, baaki preview approve hone par. Payment ki details WhatsApp par share ki jaati hain.'
-      }
-    }
-  ]
-};
 const tiers = [
   {
     name: 'Starter',
@@ -155,10 +109,22 @@ const faqs = [
     a: 'Nahi. Koi guarantee nahi deta. Hum basic SEO aur sahi setup karte hain, par ranking Google ke haath mein hai. Jo "#1 guarantee" de, usse savdhaan rahein.'
   },
   {
-    q: 'Payment kaise karta hai?',
+    q: 'Payment kaise hota hai?',
     a: 'Aadha payment start par, baaki preview approve hone par. Payment ki details WhatsApp par share ki jaati hain.'
   }
 ];
+const faqPageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a
+    }
+  }))
+};
 const prefetchUrls = ['/services', '/contact', '/news', '/feed.xml', '/manifest.json', '/sw.js'];
 ---
 <Layout
