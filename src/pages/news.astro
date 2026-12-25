@@ -21,6 +21,8 @@ function formatDate(dateStr) {
   return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+const lastUpdatedText = latestArticleDate ? formatDate(latestArticleDate) : undefined;
+
 function createBlogPostingJsonLd(article) {
   return {
     '@context': 'https://schema.org',
@@ -71,7 +73,7 @@ const newsPageJsonLd = {
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'News &amp; Insights',
+          name: 'SHO Updates',
           item: `${siteNoSlash}/news`
         }
       ]
@@ -79,8 +81,8 @@ const newsPageJsonLd = {
     {
       '@type': 'WebPage',
       '@id': `${siteNoSlash}/news#webpage`,
-      name: 'News & Insights | AI Automation & Websites | SHO',
-      description: 'SHO\'s daily automated research delivers AI-powered summaries, industry insights, and actionable updates on business automation, AI agents, digital solutions.',
+      name: 'SHO Updates | Websites, WhatsApp & AI for small businesses',
+      description: 'SHO Updates: chuni hui updates on websites, WhatsApp and AI for small Indian businesses. Last updated 7 Dec 2026.',
       url: `${siteNoSlash}/news`,
       publisher: {
         '@type': 'Organization',
@@ -91,8 +93,8 @@ const newsPageJsonLd = {
     {
       '@type': 'CollectionPage',
       '@id': `${siteNoSlash}/news#collection`,
-      name: 'News & Insights',
-      description: 'SHO\'s daily automated research delivers AI-powered summaries, industry insights, and actionable updates on business automation, AI agents, digital solutions.',
+      name: 'SHO Updates',
+      description: 'SHO Updates: chuni hui updates on websites, WhatsApp and AI for small Indian businesses.',
       url: `${siteNoSlash}/news`,
       dateModified: latestArticleDate,
       publisher: {
@@ -123,8 +125,8 @@ const newsPageJsonLd = {
 };
 ---
 <Layout
-  title="News &amp; Insights | AI Automation &amp; Websites | SHO"
-  description="SHO's daily automated research delivers AI-powered summaries, industry insights, and actionable updates on business automation, AI agents, digital solutions."
+  title="SHO Updates | Websites, WhatsApp &amp; AI for Small Business"
+  description="SHO Updates: chuni hui updates on websites, WhatsApp and AI for small Indian businesses. Last updated 7 Dec 2026."
   ogImage="/og-news.svg"
   prefetch={prefetchUrls}
   ogUpdatedTime={latestArticleDate}
@@ -133,8 +135,15 @@ const newsPageJsonLd = {
   <section class="section bg-ink-50" aria-labelledby="news-heading">
     <div class="container">
       <header class="max-w-3xl mb-16 animate-fade-up">
-        <h1 id="news-heading" class="section-title">News &amp; Insights</h1>
-        <p class="section-subtitle">Daily automated research, AI summaries, and industry updates.</p>
+        <h1 id="news-heading" class="section-title">SHO Updates</h1>
+        <p class="section-subtitle">
+          AI aur tech ki chuni hui updates. Yeh section daily automated nahi hai — naye updates aane par yahan lagte hain.
+        </p>
+        {lastUpdatedText && (
+          <p class="inline-flex items-center gap-2 rounded-full border border-ink-200 bg-ink-100 px-4 py-2 text-sm font-medium text-ink-800">
+            Last updated: {lastUpdatedText}
+          </p>
+        )}
       </header>
       <div class="space-y-8">
         {news.map((article, index) => (
@@ -163,7 +172,7 @@ const newsPageJsonLd = {
         ))}
         {news.length === 0 && (
           <div class="text-center py-12 text-ink-500">
-            <p>No news articles yet. Check back tomorrow!</p>
+            <p>Abhi koi update nahi hai.</p>
           </div>
         )}
       </div>

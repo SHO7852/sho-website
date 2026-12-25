@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { whatsappHref, telHref, mailtoHref } from '../lib/site';
 const site = (Astro.site?.toString() || 'https://sho-business-website.sahihaioye7852.workers.dev').replace(/\/$/, '');
 const ogImageUrl = new URL('/og-home.svg', Astro.site).toString();
 const websiteJsonLd = {
@@ -25,8 +26,8 @@ const websiteJsonLd = {
     {
       '@type': 'WebPage',
       '@id': `${site}#webpage`,
-      name: 'SHO | Business Websites, AI Automation & Lead Gen',
-      description: 'We build fast websites and AI automation that bring customers. Sites that rank, AI agents for repetitive work, lead gen — all deployed to your Cloudflare.',
+      name: 'Chhote business ki website, WhatsApp par enquiry | SHO',
+      description: 'Kirana, salon, clinic, coaching ke liye mobile-first website jo WhatsApp par enquiry laaye. Free preview, ₹7,999 se. Domain + website aapke naam par.',
       url: site,
       publisher: {
         '@type': 'Organization',
@@ -42,135 +43,216 @@ const faqPageJsonLd = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'What does "AI agents" actually mean for my business?',
+      name: 'Price mein kya included hai?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'An agent is software that takes a goal — like "summarize these 20 PDFs" or "draft a blog post from these notes" — and does the steps itself. You don\'t prompt it repeatedly. It uses tools (search, code, file access) to finish the job and hands you the result.'
+        text: 'Starter ₹7,999 mein 1-page website, WhatsApp + Call button, Google Maps, mobile-first design aur 2 revisions. Business aur Business + AI ke saare features pricing section mein likhe hain. Domain + website aapke naam par hote hain.'
       }
     },
     {
       '@type': 'Question',
-      name: 'Do I need technical knowledge to work with you?',
+      name: 'Domain kiske naam par hota hai?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No. We handle the technical side — setup, hosting, maintenance. You get a simple way to use the system (a link, a form, a shared folder). If you ever want to see the code, it\'s yours, but you never have to touch it.'
+        text: 'Aapke naam par. Domain + website aapke naam par rehte hain. Hum setup mein help karte hain.'
       }
     },
     {
       '@type': 'Question',
-      name: 'What if the AI makes a mistake?',
+      name: 'Kitne din lagenge?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Agents include checks: they verify sources, run tests, and flag uncertainty. You always review before anything goes live. For ongoing work, we add human checkpoints. Mistakes happen — we design for them.'
+        text: 'Starter ka pehla draft aam taur par 3–5 working days mein aur Business / Business + AI 7–10 working days mein. Aapke content aur approval par thoda depend karta hai.'
       }
     },
     {
       '@type': 'Question',
-      name: 'How do you handle my business data?',
+      name: 'Google par #1 guarantee hai kya?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Your data stays in your accounts. We deploy to your Cloudflare, Google, or Microsoft workspace. We don\'t train models on your data. For sensitive work, we use private models that never leave your infrastructure.'
+        text: 'Nahi. Koi guarantee nahi deta. Hum basic SEO aur sahi setup karte hain, par ranking Google ke haath mein hai. Jo "#1 guarantee" de, usse savdhaan rahein.'
       }
     },
     {
       '@type': 'Question',
-      name: 'How do we start and what does it cost?',
+      name: 'Payment kaise karta hai?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'We start with a short conversation about your business. After that, you get a fixed-price proposal with a clear scope — no hourly billing. Websites, AI agents, and lead generation each have different starting points; we\'ll give you exact numbers after discovery.'
+        text: 'Aadha payment start par, baaki preview approve hone par. Payment ki details WhatsApp par share ki jaati hain.'
       }
     }
   ]
 };
+const tiers = [
+  {
+    name: 'Starter',
+    price: '₹7,999',
+    period: 'one-time',
+    recommended: false,
+    features: [
+      '1-page website',
+      'WhatsApp + Call button',
+      'Google Maps',
+      'Mobile-first design',
+      '2 revisions'
+    ]
+  },
+  {
+    name: 'Business',
+    price: '₹14,999',
+    period: 'one-time',
+    recommended: true,
+    features: [
+      'Up to 5 pages',
+      'Services + pricing section',
+      'Enquiry form to WhatsApp',
+      'Basic SEO',
+      '3 revisions'
+    ]
+  },
+  {
+    name: 'Business + AI',
+    price: '₹24,999',
+    period: 'one-time',
+    recommended: false,
+    features: [
+      'Sab kuch Business mein se',
+      'AI reply draft setup for WhatsApp enquiries',
+      'Follow-up list',
+      '1 hour training',
+      'Meta/AI usage fees extra (pehle se bataye jaate hain)'
+    ]
+  },
+  {
+    name: 'Care Plan',
+    price: '₹999',
+    period: 'per month',
+    recommended: false,
+    features: [
+      'Small updates',
+      'Backup check',
+      'WhatsApp support',
+      'Cancel anytime',
+      'No lock-in'
+    ]
+  }
+];
+const faqs = [
+  {
+    q: 'Price mein kya included hai?',
+    a: 'Starter ₹7,999 mein 1-page website, WhatsApp + Call button, Google Maps, mobile-first design aur 2 revisions. Business aur Business + AI ke saare features pricing section mein likhe hain. Domain + website aapke naam par hote hain.'
+  },
+  {
+    q: 'Domain kiske naam par hota hai?',
+    a: 'Aapke naam par. Domain + website aapke naam par rehte hain. Hum setup mein help karte hain.'
+  },
+  {
+    q: 'Kitne din lagenge?',
+    a: 'Starter ka pehla draft aam taur par 3–5 working days mein aur Business / Business + AI 7–10 working days mein. Aapke content aur approval par thoda depend karta hai.'
+  },
+  {
+    q: 'Google par #1 guarantee hai kya?',
+    a: 'Nahi. Koi guarantee nahi deta. Hum basic SEO aur sahi setup karte hain, par ranking Google ke haath mein hai. Jo "#1 guarantee" de, usse savdhaan rahein.'
+  },
+  {
+    q: 'Payment kaise karta hai?',
+    a: 'Aadha payment start par, baaki preview approve hone par. Payment ki details WhatsApp par share ki jaati hain.'
+  }
+];
 const prefetchUrls = ['/services', '/contact', '/news', '/feed.xml', '/manifest.json', '/sw.js'];
 ---
 <Layout
-  title="SHO | Business Websites, AI Automation &amp; Lead Gen"
-  description="We build fast websites and AI automation that bring customers. Sites that rank, AI agents for repetitive work, lead gen — all deployed to your Cloudflare."
+  title="Chhote business ki website, WhatsApp par enquiry | SHO"
+  description="Kirana, salon, clinic, coaching ke liye mobile-first website jo WhatsApp par enquiry laaye. Free preview, ₹7,999 se. Domain + website aapke naam par."
   ogImage="/og-home.svg"
   prefetch={prefetchUrls}
-  ogUpdatedTime="2026-12-10"
+  ogUpdatedTime="2026-12-25"
 >
   <script type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
-  <!-- Hero Section - Asymmetric Editorial -->
+
+  <!-- Hero Section: segment + outcome + time + starting price -->
   <section class="relative overflow-hidden bg-ink-50 pt-14 pb-20 lg:pt-24 lg:pb-32">
     <div class="container relative z-10">
       <div class="max-w-7xl mx-auto">
-        <!-- Hero content: asymmetric two-column layout -->
         <div class="grid lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-          <!-- Left column: large type lockup -->
+          <!-- Left column -->
           <div class="lg:col-span-7 lg:col-start-1 animate-fade-up">
-            <h1 class="font-display font-medium text-ink-950 tracking-tight leading-[1.02] text-display-xs lg:text-display-sm">
-              We build websites and AI automation that bring in customers
-            </h1>
-            <p class="mt-8 text-lg lg:text-xl text-ink-600 max-w-2xl leading-relaxed font-normal">
-              A fast site that ranks. AI that handles repetitive work. A system that finds new leads. No technical knowledge needed.
+            <p class="inline-flex flex-wrap items-center gap-2 rounded-full border border-ink-200 bg-ink-100 px-4 py-2 text-sm font-medium text-ink-700">
+              Kirana · Salon · Clinic · Coaching
             </p>
-            <!-- Primary CTA - inline with content -->
-            <div class="mt-10 lg:mt-12 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <a href="/contact" class="btn-primary w-full sm:w-auto text-lg px-10 py-4">
-                Start Your Project
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            <h1 class="mt-6 font-display font-medium text-ink-950 tracking-tight leading-[1.08] text-3xl sm:text-4xl lg:text-display-xs">
+              Chhote business ke liye website jo WhatsApp par customer laaye.
+            </h1>
+            <p class="mt-6 text-lg lg:text-xl text-ink-700 max-w-2xl leading-relaxed font-normal">
+              Mobile par fast website. Customer button dabaye aur enquiry seedha aapke WhatsApp par aaye.
+              Pehla draft <strong class="font-semibold text-ink-950">3–5 din</strong> mein,
+              starting <strong class="font-semibold text-ink-950">₹7,999</strong>.
+            </p>
+            <!-- Primary CTA: WhatsApp with prefilled message -->
+            <div class="mt-8 lg:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <a href={whatsappHref()} class="btn-primary w-full sm:w-auto text-lg px-8 py-4 min-h-[56px]">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/></svg>
+                WhatsApp par baat karein
               </a>
-              <a href="/services" class="btn-secondary w-full sm:w-auto text-lg px-10 py-4">
-                View Services
+              <a href="#pricing" class="btn-secondary w-full sm:w-auto text-lg px-8 py-4 min-h-[56px]">
+                Pricing dekhein
               </a>
             </div>
-            <!-- Trust indicators - minimal, inline -->
-            <div class="mt-12 flex flex-wrap items-center gap-6 lg:gap-10 text-ink-500 text-sm">
-              <div class="flex items-center gap-2">
-                <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <span>Fast, secure hosting included</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <span>You own everything</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <span>No long-term contracts</span>
-              </div>
-            </div>
+            <!-- Key points -->
+            <ul class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-ink-600 text-sm">
+              <li class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-ink-700" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Free preview: pehle draft dekho, phir payment</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-ink-700" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Domain + website aapke naam par</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-ink-700" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Aam taur par usi din jawab</span>
+              </li>
+            </ul>
           </div>
-          <!-- Right column: What you get - concrete deliverables -->
+          <!-- Right column: What you get -->
           <div class="lg:col-span-5 lg:col-start-8 hidden lg:block animate-fade-up animation-delay-200">
             <div class="bg-ink-100 rounded-lg p-8 h-full min-h-[400px]">
-              <h3 class="font-display font-medium text-ink-950 text-lg mb-6">What you get</h3>
+              <h2 class="font-display font-medium text-ink-950 text-lg mb-6">Aapko kya milega</h2>
               <dl class="space-y-5 text-ink-700">
                 <div class="flex items-start gap-3">
                   <div class="w-10 h-10 rounded-lg bg-ink-50 flex items-center justify-center flex-shrink-0">
-                    <svg class="w-5 h-5 text-ink-950" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    <svg class="w-5 h-5 text-ink-950" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                   </div>
                   <div>
-                    <dt class="font-semibold text-ink-950">A live website</dt>
-                    <dd class="text-sm mt-0.5">Deployed to your Cloudflare account. You own the domain, the code, and the hosting.</dd>
+                    <dt class="font-semibold text-ink-950">Mobile-first website</dt>
+                    <dd class="text-sm mt-0.5">Budget phone aur slow network par bhi fast khulti hai.</dd>
                   </div>
                 </div>
                 <div class="flex items-start gap-3">
                   <div class="w-10 h-10 rounded-lg bg-ink-50 flex items-center justify-center flex-shrink-0">
-                    <svg class="w-5 h-5 text-ink-950" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                    <svg class="w-5 h-5 text-ink-950" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
                   </div>
                   <div>
-                    <dt class="font-semibold text-ink-950">Working AI agents</dt>
-                    <dd class="text-sm mt-0.5">Research, writing, data entry, scheduling — running on your data, triggered on your schedule.</dd>
+                    <dt class="font-semibold text-ink-950">WhatsApp + Call button</dt>
+                    <dd class="text-sm mt-0.5">Customer ek tap mein enquiry bheje — seedha aapke phone par.</dd>
                   </div>
                 </div>
                 <div class="flex items-start gap-3">
                   <div class="w-10 h-10 rounded-lg bg-ink-50 flex items-center justify-center flex-shrink-0">
-                    <svg class="w-5 h-5 text-ink-950" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    <svg class="w-5 h-5 text-ink-950" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                   </div>
                   <div>
-                    <dt class="font-semibold text-ink-950">Qualified lead list</dt>
-                    <dd class="text-sm mt-0.5">Local businesses without websites, each with a custom preview and a message you approve before sending.</dd>
+                    <dt class="font-semibold text-ink-950">Google Maps + basic SEO</dt>
+                    <dd class="text-sm mt-0.5">Log aapki dukaan ka rasta aasani se dhoondh sakein.</dd>
                   </div>
                 </div>
                 <div class="flex items-start gap-3">
                   <div class="w-10 h-10 rounded-lg bg-ink-50 flex items-center justify-center flex-shrink-0">
-                    <svg class="w-5 h-5 text-ink-950" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    <svg class="w-5 h-5 text-ink-950" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                   </div>
                   <div>
-                    <dt class="font-semibold text-ink-950">Ongoing support</dt>
-                    <dd class="text-sm mt-0.5">We check in, add capabilities, fix issues. No retainers — you decide when you need us.</dd>
+                    <dt class="font-semibold text-ink-950">Pehle draft free</dt>
+                    <dd class="text-sm mt-0.5">Business ka naam WhatsApp par bhejo, draft dekho, pasand aaye tab payment.</dd>
                   </div>
                 </div>
               </dl>
@@ -181,7 +263,111 @@ const prefetchUrls = ['/services', '/contact', '/news', '/feed.xml', '/manifest.
     </div>
   </section>
 
-  <!-- Services Section - Varied content blocks, not identical cards -->
+  <!-- Free preview offer -->
+  <section id="free-preview" class="section bg-ink-100 scroll-mt-20" aria-labelledby="preview-heading">
+    <div class="container">
+      <div class="content-block max-w-4xl mx-auto animate-fade-up">
+        <h2 id="preview-heading" class="section-title">Pehle apni website ka draft free dekho</h2>
+        <p class="text-lg lg:text-xl text-ink-700 leading-relaxed">
+          Business ka naam WhatsApp par bhejo, pehle apni website ka draft free dekho. Pasand aaye tab payment.
+        </p>
+        <p class="mt-4 text-ink-600 leading-relaxed">
+          Free preview mein: <strong class="font-semibold text-ink-950">ek draft + 2 chhote revision</strong>.
+          Isse zyada changes package ke included revisions mein aate hain.
+        </p>
+        <div class="mt-8">
+          <a href={whatsappHref('Namaste, mujhe apne business ke liye website ka free draft chahiye')} class="btn-primary w-full sm:w-auto text-lg px-8 py-4 min-h-[56px]">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/></svg>
+            WhatsApp par baat karein
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="section bg-ink-50 scroll-mt-20" aria-labelledby="pricing-heading">
+    <div class="container">
+      <header class="max-w-3xl mb-12 animate-fade-up">
+        <h2 id="pricing-heading" class="section-title">Pricing</h2>
+        <p class="section-subtitle">Ek baar ka price, saaf scope. Starting ₹7,999.</p>
+      </header>
+
+      <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        {tiers.map((tier, index) => (
+          <article
+            class:list={[
+              'relative flex flex-col rounded-lg border bg-ink-50 p-6 shadow-card animate-fade-up',
+              tier.recommended ? 'border-ink-950 ring-1 ring-ink-950' : 'border-ink-200'
+            ]}
+            style={`animation-delay: ${100 + index * 100}ms`}
+          >
+            {tier.recommended && (
+              <span class="absolute -top-3 left-6 rounded bg-ink-950 px-3 py-1 text-xs font-semibold text-ink-50">Recommended</span>
+            )}
+            <h3 class="text-xl font-semibold text-ink-950">{tier.name}</h3>
+            <p class="mt-3 flex flex-wrap items-baseline gap-2">
+              <span class="font-display text-3xl font-medium text-ink-950">{tier.price}</span>
+              <span class="text-sm text-ink-600">{tier.period}</span>
+            </p>
+            <ul class="mt-6 space-y-3 text-ink-700 text-sm leading-relaxed flex-1">
+              {tier.features.map((feature) => (
+                <li class="flex items-start gap-2">
+                  <svg class="w-4 h-4 mt-1 text-ink-700 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+            <a
+              href={whatsappHref(`Namaste, mujhe ${tier.name} plan ke baare mein jaanna hai`)}
+              class="mt-6 btn-primary w-full text-base min-h-[48px]"
+            >
+              WhatsApp par baat karein
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <!-- TODO: Add GST line (included or extra) here once confirmed. Do not state GST until confirmed. -->
+      <div class="mt-8 rounded-lg border border-ink-200 bg-ink-100 p-6 text-ink-700 space-y-2">
+        <p><strong class="font-semibold text-ink-950">Payment:</strong> Aadha payment start par, baaki preview approve hone par.</p>
+        <p><strong class="font-semibold text-ink-950">Ownership:</strong> Domain + website aapke naam par.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust block -->
+  <section class="section bg-ink-100" aria-labelledby="trust-heading">
+    <div class="container">
+      <div class="content-block max-w-4xl mx-auto animate-fade-up">
+        <h2 id="trust-heading" class="section-title">Kaun banata hai?</h2>
+        <div class="grid md:grid-cols-2 gap-8 text-ink-700 leading-relaxed">
+          <div>
+            <p class="text-lg">
+              <strong class="font-semibold text-ink-950">Krishn</strong> — SHO Digital Solutions.
+            </p>
+            <p class="mt-3">
+              Chhote Indian businesses ke liye website aur WhatsApp setup: kirana, salon, clinic aur coaching.
+            </p>
+            <p class="mt-4">
+              Reply time: <strong class="font-semibold text-ink-950">Aam taur par usi din jawab.</strong>
+            </p>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-ink-950">Contact (TODO)</h3>
+            <!-- TODO: Replace WhatsApp, phone and email placeholders with real contact details. -->
+            <ul class="mt-3 space-y-2">
+              <li>WhatsApp: <a href={whatsappHref()} class="link-muted underline">TODO</a></li>
+              <li>Phone: <a href={telHref} class="link-muted underline">TODO</a></li>
+              <li>Email: <a href={mailtoHref} class="link-muted underline">TODO</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
   <section class="section bg-ink-50" aria-labelledby="services-heading">
     <div class="container">
       <header class="max-w-3xl mb-16 animate-fade-up">
@@ -190,7 +376,7 @@ const prefetchUrls = ['/services', '/contact', '/news', '/feed.xml', '/manifest.
       </header>
 
       <div class="space-y-8 lg:space-y-12">
-        <!-- Service 1: AI Agents & Automation - Wide block with list -->
+        <!-- Service 1 -->
         <article class="content-block animate-fade-up" style="animation-delay: 100ms;">
           <div class="flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-12">
             <div class="lg:w-2/5 flex-shrink-0">
@@ -220,7 +406,7 @@ const prefetchUrls = ['/services', '/contact', '/news', '/feed.xml', '/manifest.
           </div>
         </article>
 
-        <!-- Service 2: Custom Websites - Reversed layout -->
+        <!-- Service 2 -->
         <article class="content-block animate-fade-up" style="animation-delay: 200ms;">
           <div class="flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-12">
             <div class="lg:w-3/5 order-2 lg:order-1">
@@ -250,7 +436,7 @@ const prefetchUrls = ['/services', '/contact', '/news', '/feed.xml', '/manifest.
           </div>
         </article>
 
-        <!-- Service 3: Lead Generation - Full width with icon row -->
+        <!-- Service 3 -->
         <article class="content-block animate-fade-up" style="animation-delay: 300ms;">
           <div class="flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-12">
             <div class="lg:w-2/5 flex-shrink-0">
@@ -283,7 +469,7 @@ const prefetchUrls = ['/services', '/contact', '/news', '/feed.xml', '/manifest.
     </div>
   </section>
 
-  <!-- How We Work Section - Horizontal timeline -->
+  <!-- How We Work Section -->
   <section class="section bg-ink-100" aria-labelledby="process-heading">
     <div class="container">
       <header class="max-w-3xl mb-16 lg:mb-20 animate-fade-up">
@@ -292,11 +478,9 @@ const prefetchUrls = ['/services', '/contact', '/news', '/feed.xml', '/manifest.
       </header>
 
       <div class="relative">
-        <!-- Connecting line -->
         <div class="hidden lg:block absolute top-10 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ink-200 to-transparent" aria-hidden="true"></div>
 
         <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-0">
-          <!-- Step 1 -->
           <article class="relative lg:pl-4 lg:pr-4 animate-fade-up" style="animation-delay: 100ms;">
             <div class="relative z-10">
               <div class="flex items-center justify-center lg:justify-start mb-4">
@@ -307,7 +491,6 @@ const prefetchUrls = ['/services', '/contact', '/news', '/feed.xml', '/manifest.
             </div>
           </article>
 
-          <!-- Step 2 -->
           <article class="relative lg:pl-4 lg:pr-4 animate-fade-up" style="animation-delay: 200ms;">
             <div class="relative z-10">
               <div class="flex items-center justify-center lg:justify-start mb-4">
@@ -318,7 +501,6 @@ const prefetchUrls = ['/services', '/contact', '/news', '/feed.xml', '/manifest.
             </div>
           </article>
 
-          <!-- Step 3 -->
           <article class="relative lg:pl-4 lg:pr-4 animate-fade-up" style="animation-delay: 300ms;">
             <div class="relative z-10">
               <div class="flex items-center justify-center lg:justify-start mb-4">
@@ -329,7 +511,6 @@ const prefetchUrls = ['/services', '/contact', '/news', '/feed.xml', '/manifest.
             </div>
           </article>
 
-          <!-- Step 4 -->
           <article class="relative lg:pl-4 lg:pr-4 animate-fade-up" style="animation-delay: 400ms;">
             <div class="relative z-10">
               <div class="flex items-center justify-center lg:justify-start mb-4">
@@ -344,60 +525,42 @@ const prefetchUrls = ['/services', '/contact', '/news', '/feed.xml', '/manifest.
     </div>
   </section>
 
-  <!-- FAQ Section - Inline, not accordion cards -->
+  <!-- FAQ Section (Hinglish) -->
   <section class="section bg-ink-50" aria-labelledby="faq-heading">
     <div class="container">
       <header class="max-w-3xl mb-14 animate-fade-up">
-        <h2 id="faq-heading" class="section-title">Common Questions</h2>
-        <p class="section-subtitle">Straight answers. No sales fluff.</p>
+        <h2 id="faq-heading" class="section-title">Aksar poochhe jaane wale sawal</h2>
+        <p class="section-subtitle">Seedhe jawab. Koi guarantee nahi, koi chhupa charge nahi.</p>
       </header>
 
       <dl class="max-w-3xl mx-auto space-y-10">
-        <div class="animate-fade-up border-b border-ink-200 pb-8" style="animation-delay: 100ms;">
-          <dt class="text-lg font-semibold text-ink-950 mb-3">What does "AI agents" actually mean for my business?</dt>
-          <dd class="text-ink-600 leading-relaxed">An agent is software that takes a goal — like "summarize these 20 PDFs" or "draft a blog post from these notes" — and does the steps itself. You don't prompt it repeatedly. It uses tools (search, code, file access) to finish the job and hands you the result.</dd>
-        </div>
-
-        <div class="animate-fade-up border-b border-ink-200 pb-8" style="animation-delay: 200ms;">
-          <dt class="text-lg font-semibold text-ink-950 mb-3">Do I need technical knowledge to work with you?</dt>
-          <dd class="text-ink-600 leading-relaxed">No. We handle the technical side — setup, hosting, maintenance. You get a simple way to use the system (a link, a form, a shared folder). If you ever want to see the code, it's yours, but you never have to touch it.</dd>
-        </div>
-
-        <div class="animate-fade-up border-b border-ink-200 pb-8" style="animation-delay: 300ms;">
-          <dt class="text-lg font-semibold text-ink-950 mb-3">What if the AI makes a mistake?</dt>
-          <dd class="text-ink-600 leading-relaxed">Agents include checks: they verify sources, run tests, and flag uncertainty. You always review before anything goes live. For ongoing work, we add human checkpoints. Mistakes happen — we design for them.</dd>
-        </div>
-
-        <div class="animate-fade-up border-b border-ink-200 pb-8" style="animation-delay: 400ms;">
-          <dt class="text-lg font-semibold text-ink-950 mb-3">How do you handle my business data?</dt>
-          <dd class="text-ink-600 leading-relaxed">Your data stays in your accounts. We deploy to your Cloudflare, Google, or Microsoft workspace. We don't train models on your data. For sensitive work, we use private models that never leave your infrastructure.</dd>
-        </div>
-
-        <div class="animate-fade-up" style="animation-delay: 500ms;">
-          <dt class="text-lg font-semibold text-ink-950 mb-3">How do we start and what does it cost?</dt>
-          <dd class="text-ink-600 leading-relaxed">We start with a short conversation about your business. After that, you get a fixed-price proposal with a clear scope — no hourly billing. Websites, AI agents, and lead generation each have different starting points; we'll give you exact numbers after discovery.</dd>
-        </div>
+        {faqs.map((faq, index) => (
+          <div class="animate-fade-up border-b border-ink-200 pb-8" style={`animation-delay: ${100 + index * 100}ms`}>
+            <dt class="text-lg font-semibold text-ink-950 mb-3">{faq.q}</dt>
+            <dd class="text-ink-700 leading-relaxed">{faq.a}</dd>
+          </div>
+        ))}
       </dl>
     </div>
   </section>
   <script type="application/ld+json" set:html={JSON.stringify(faqPageJsonLd)} />
 
-  <!-- Final CTA Section - Minimal, dark background -->
+  <!-- Final CTA Section -->
   <section class="section bg-ink-950 relative overflow-hidden" aria-labelledby="cta-heading">
     <div class="container relative z-10 text-center max-w-3xl mx-auto">
-      <h2 id="cta-heading" class="font-display font-medium text-ink-50 tracking-tight text-display-xs lg:text-display-sm mb-6 animate-fade-up">
-        Ready to see what we can build for you?
+      <h2 id="cta-heading" class="font-display font-medium text-ink-50 tracking-tight text-display-xs mb-6 animate-fade-up">
+        Business ka naam WhatsApp par bhejo
       </h2>
       <p class="text-lg lg:text-xl text-ink-200 mb-10 animate-fade-up animation-delay-100">
-        Tell us about your business. We'll reply with a concrete plan — no obligation.
+        Pehle apni website ka draft free dekho. Pasand aaye tab payment.
       </p>
       <div class="animate-slide-up animation-delay-200 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="/contact" class="btn-primary-inverted w-full sm:w-auto text-lg px-10 py-4">
-          Start a Conversation
+        <a href={whatsappHref()} class="btn-primary-inverted w-full sm:w-auto text-lg px-8 py-4 min-h-[56px]">
+          WhatsApp par baat karein
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
         </a>
-        <a href="/services" class="w-full sm:w-auto text-lg px-10 py-4 inline-flex items-center justify-center font-semibold rounded-lg bg-transparent text-ink-100 border border-ink-600 hover:bg-ink-800 hover:border-ink-500 transition-colors duration-250 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950">
-          View Services
+        <a href="#pricing" class="w-full sm:w-auto text-lg px-8 py-4 min-h-[56px] inline-flex items-center justify-center font-semibold rounded-lg bg-transparent text-ink-100 border border-ink-600 hover:bg-ink-800 hover:border-ink-500 transition-colors duration-250 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950">
+          Pricing dekhein
         </a>
       </div>
     </div>
