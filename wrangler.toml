@@ -1,6 +1,11 @@
 name = "sho-business-website"
 main = "./dist/_worker.js/index.js"
 compatibility_date = "2024-12-01"
+# Workers Builds runs `wrangler preview` for pull request branches.
+# The previews block is required for that command, and preview_urls gives
+# each branch a public workers.dev URL.
+preview_urls = true
+previews = { }
 
 [assets]
 directory = "./dist"
