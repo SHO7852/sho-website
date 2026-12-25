@@ -25,8 +25,8 @@ export async function GET(context) {
   const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>SHO News &amp; Insights</title>
-    <description>Daily automated research, AI-powered summaries, and industry updates on business automation, AI agents, and digital solutions.</description>
+    <title>SHO Updates</title>
+    <description>SHO Updates: chuni hui updates on websites, WhatsApp and AI for small Indian businesses.</description>
     <link>${siteNoSlash}</link>
     <atom:link href="${siteNoSlash}/feed.xml" rel="self" type="application/rss+xml" />
     <language>en-IN</language>
@@ -34,7 +34,7 @@ export async function GET(context) {
     <ttl>60</ttl>
     <image>
       <url>${siteNoSlash}/apple-touch-icon.png</url>
-      <title>SHO News &amp; Insights</title>
+      <title>SHO Updates</title>
       <link>${siteNoSlash}</link>
       <width>180</width>
       <height>180</height>
