@@ -95,7 +95,48 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
       url: Astro.site?.toString(),
       logo: new URL('/favicon.svg', Astro.site).toString(),
       sameAs: ['https://github.com/SHO7852'],
-      description: 'Business automation, AI agents, and digital solutions.'
+      description: 'Business automation, AI agents, and digital solutions.',
+      areaServed: 'Worldwide',
+      knowsAbout: ['AI Automation', 'Web Development', 'Lead Generation', 'Business Automation'],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'SHO Services',
+        itemListElement: [
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'AI Agents & Automation',
+              description: 'We build AI that does your repetitive work: research, writing, data entry, scheduling. You describe the task; the agent handles it.',
+              provider: { '@type': 'Organization', name: 'SHO', url: Astro.site?.toString() },
+              areaServed: 'Worldwide',
+              serviceType: 'AI Automation'
+            }
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Custom Websites',
+              description: 'A fast, modern site that shows up in search. We handle design, copy, images, and hosting. You approve the result.',
+              provider: { '@type': 'Organization', name: 'SHO', url: Astro.site?.toString() },
+              areaServed: 'Worldwide',
+              serviceType: 'Web Development'
+            }
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Lead Generation',
+              description: 'We find businesses that need a website, build them a tailored sample, and help you reach out. You decide who to talk to.',
+              provider: { '@type': 'Organization', name: 'SHO', url: Astro.site?.toString() },
+              areaServed: 'Worldwide',
+              serviceType: 'Lead Generation'
+            }
+          }
+        ]
+      }
     })} />
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
     <link rel="dns-prefetch" href="https://fonts.gstatic.com" />

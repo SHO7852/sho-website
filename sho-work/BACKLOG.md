@@ -341,5 +341,13 @@
 
 144. **Re-verify all 5 OG images return 200 with Content-Type image/svg+xml** — Regression check that og-home.svg, og-services.svg, og-contact.svg, og-news.svg, og-default.svg serve correctly. Provable: `curl -s -o /dev/null -w "%{http_code}" URL` returns 200 and `curl -s -I URL | grep -c 'image/svg+xml'` returns 1 for each. ✓ Done
 
+## Open Items
+
+145. **Add `hasOfferCatalog` to Organization structured data on all pages** — Organization schema lists services as plain text; adding `hasOfferCatalog` with three Offer entries (AI Automation, Custom Websites, Lead Generation) improves SEO for service discovery. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'hasOfferCatalog'` returns 0 before fix, 1 after (check all 5 pages).
+
+146. **Add `dateModified` to WebPage structured data on all pages** — WebPage schemas have `datePublished` equivalent but lack `dateModified`; should match `og:updated_time` per page (home: 2026-12-10, services: 2026-12-11, contact: 2026-12-11, news: 2026-12-07, 404: 2026-12-10). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'dateModified.*WebPage'` returns 0 before fix, 1 after (check all 5 pages).
+
+147. **Add `knowsAbout` to Organization structured data on all pages** — Organization schema lacks topical expertise signals; adding `knowsAbout` with ["AI Automation", "Web Development", "Lead Generation", "Business Automation"] improves entity understanding. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'knowsAbout'` returns 0 before fix, 1 after (check all 5 pages).
+
 ## Lessons
 - **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
