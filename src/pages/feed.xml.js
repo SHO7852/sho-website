@@ -29,7 +29,7 @@ export async function GET(context) {
     <description>Daily automated research, AI-powered summaries, and industry updates on business automation, AI agents, and digital solutions.</description>
     <link>${siteNoSlash}</link>
     <atom:link href="${siteNoSlash}/feed.xml" rel="self" type="application/rss+xml" />
-    <language>en-IN</language>
+    <language>en</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <ttl>60</ttl>
     <image>

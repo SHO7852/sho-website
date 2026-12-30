@@ -333,5 +333,13 @@
 
 141. **Extend `meta name="format-detection"` to disable email/address auto-linking** — Currently only `telephone=no`; adding `email=no, address=no` prevents mobile browsers from auto-linking email addresses and physical addresses. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'format-detection.*email=no.*address=no'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
+## Open Items
+
+142. **Change RSS feed language from `en-IN` to `en`** — The feed.xml uses Indian English (`en-IN`) language code; generic `en` is more appropriate for a global audience. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.xml | grep -c '<language>en-IN</language>'` returns 1 before fix, 0 after; `grep -c '<language>en</language>'` returns 0 before fix, 1 after. ✓ Done
+
+143. **Re-verify all internal links return 200 on all 5 pages** — Regression check for all internal hrefs on /, /services, /contact, /news, /404 after recent changes. Provable: `curl -s -o /dev/null -w "%{http_code}" URL` returns 200 for each internal link.
+
+144. **Re-verify all 5 OG images return 200 with Content-Type image/svg+xml** — Regression check that og-home.svg, og-services.svg, og-contact.svg, og-news.svg, og-default.svg serve correctly. Provable: `curl -s -o /dev/null -w "%{http_code}" URL` returns 200 and `curl -s -I URL | grep -c 'image/svg+xml'` returns 1 for each.
+
 ## Lessons
 - **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
