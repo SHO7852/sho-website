@@ -323,7 +323,7 @@
 
 137. **Add `shortcuts` to manifest.json for PWA quick actions** — Adds quick access to /services, /contact, /news from home screen on mobile. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/manifest.json | grep -c 'shortcuts'` returns 0 before fix, 1 after. ✓ Done
 
-138. **Add `rel="dns-prefetch" href="https://github.com"` to all pages** — GitHub link in footer appears on all pages; DNS prefetch speeds up cross-origin navigation. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'dns-prefetch.*github.com'` returns 0 before fix, 1 after (check all 5 pages).
+138. **Add `rel="dns-prefetch" href="https://github.com"` to all pages** — GitHub link in footer appears on all pages; DNS prefetch speeds up cross-origin navigation. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'dns-prefetch.*github.com'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
 ## Lessons
 - **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
