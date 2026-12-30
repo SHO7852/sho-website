@@ -345,7 +345,7 @@
 
 145. ~~**Add `hasOfferCatalog` to Organization structured data on all pages** — Organization schema lists services as plain text; adding `hasOfferCatalog` with three Offer entries (AI Automation, Custom Websites, Lead Generation) improves SEO for service discovery. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'hasOfferCatalog'` returns 0 before fix, 1 after (check all 5 pages).~~ ✓ Done
 
-146. **Add `dateModified` to WebPage structured data on all pages** — WebPage schemas have `datePublished` equivalent but lack `dateModified`; should match `og:updated_time` per page (home: 2026-12-10, services: 2026-12-11, contact: 2026-12-11, news: 2026-12-07, 404: 2026-12-10). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'dateModified.*WebPage'` returns 0 before fix, 1 after (check all 5 pages).
+146. **Add `dateModified` to WebPage structured data on all pages** — WebPage schemas have `datePublished` equivalent but lack `dateModified`; should match `og:updated_time` per page (home: 2026-12-10, services: 2026-12-11, contact: 2026-12-11, news: 2026-12-07, 404: 2026-12-10). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'dateModified.*WebPage'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
 147. **Add `knowsAbout` to Organization structured data on all pages** — Organization schema lacks topical expertise signals; adding `knowsAbout` with ["AI Automation", "Web Development", "Lead Generation", "Business Automation"] improves entity understanding. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'knowsAbout'` returns 0 before fix, 1 after (check all 5 pages).
 
