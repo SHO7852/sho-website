@@ -18,12 +18,14 @@ export async function GET(context) {
       <link>${article.data.url}</link>
       <guid isPermaLink="true">${article.data.url}</guid>
       <pubDate>${pubDate}</pubDate>
+      <author>SHO</author>
+      <dc:creator>SHO</dc:creator>
       ${categories}
     </item>`;
   }).join('');
 
   const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>SHO News &amp; Insights</title>
     <description>Daily automated research, AI-powered summaries, and industry updates on business automation, AI agents, and digital solutions.</description>
