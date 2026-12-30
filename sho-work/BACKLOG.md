@@ -331,7 +331,7 @@
 
 140. **Add `link rel="preload" as="font" type="font/woff2" crossorigin` for Google Fonts** — Preload actual font files (woff2) for Playfair Display weights 400, 500, 600, 700 to improve font loading performance. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="font".*woff2'` returns 0 before fix, 4 after (check all 5 pages). ✓ Done (commit 25e66ad)
 
-141. **Extend `meta name="format-detection"` to disable email/address auto-linking** — Currently only `telephone=no`; adding `email=no, address=no` prevents mobile browsers from auto-linking email addresses and physical addresses. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'format-detection.*email=no.*address=no'` returns 0 before fix, 1 after (check all 5 pages).
+141. **Extend `meta name="format-detection"` to disable email/address auto-linking** — Currently only `telephone=no`; adding `email=no, address=no` prevents mobile browsers from auto-linking email addresses and physical addresses. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'format-detection.*email=no.*address=no'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
 ## Lessons
 - **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
