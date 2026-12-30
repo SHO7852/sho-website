@@ -325,5 +325,13 @@
 
 138. **Add `rel="dns-prefetch" href="https://github.com"` to all pages** — GitHub link in footer appears on all pages; DNS prefetch speeds up cross-origin navigation. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'dns-prefetch.*github.com'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
+## Open Items
+
+139. **Add `meta name="theme-color"` with media queries for light/dark modes** — Current theme-color meta tag has single value; adding media queries for `prefers-color-scheme` improves PWA theming on mobile. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'meta name="theme-color".*media='` returns 0 before fix, 2 after (one for light, one for dark, check all 5 pages). ✓ Done
+
+140. **Add `link rel="preload" as="font" type="font/woff2" crossorigin` for Google Fonts** — Preload actual font files (woff2) for Playfair Display weights 400, 500, 600, 700 to improve font loading performance. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="font".*woff2'` returns 0 before fix, 4 after (check all 5 pages).
+
+141. **Extend `meta name="format-detection"` to disable email/address auto-linking** — Currently only `telephone=no`; adding `email=no, address=no` prevents mobile browsers from auto-linking email addresses and physical addresses. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'format-detection.*email=no.*address=no'` returns 0 before fix, 1 after (check all 5 pages).
+
 ## Lessons
 - **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
