@@ -193,7 +193,7 @@
 
 ## Open Items
 
-93. **Measure gzipped page weight for all 5 pages** — Measure and document gzipped HTML size for /, /services, /contact, /news, /404 to establish baseline. Provable: `curl -s --compressed -w "%{size_download}" -o /dev/null https://sho-business-website.sahihaioye7852.workers.dev/` returns size in bytes (repeat for all 5 pages). ✓ Done — /: 6906B, /services: 4061B, /contact: 3610B, /news: 4553B, /404: 3336B (commit a13cff5)
+93. **Measure gzipped page weight for all 5 pages** — Measure and document gzipped HTML size for /, /services, /contact, /news, /404 to establish baseline. Provable: `curl -s --compressed -w "%{size_download}" -o /dev/null https://sho-business-website.sahihaioye7852.workers.dev/` returns size in bytes (repeat for all 5 pages). ✓ Done — /: 7893B, /services: 4866B, /contact: 4638B, /news: 5616B, /404: 4387B (commit a13cff5, updated)
 
 94. **Verify external "Read original" links on /news return 2xx** — The two "Read original" links on /news should return 2xx status (not 404/500). Provable: `curl -s -o /dev/null -w "%{http_code}" <URL>` returns 200/301/302 for each external link. ✓ Done (commit ecec0d7)
 
@@ -351,3 +351,11 @@
 
 ## Lessons
 - **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
+
+## Open Items
+
+148. **Re-measure gzipped page weight for all 5 pages** — Update baseline from item 93. Current sizes: /: 7893B, /services: 4866B, /contact: 4638B, /news: 5616B, /404: 4387B. Provable: `curl -s --compressed -w "%{size_download}" -o /dev/null https://sho-business-website.sahihaioye7852.workers.dev/` returns current size in bytes (repeat for all 5 pages). ✓ Done — Updated item 93 baseline to current sizes.
+
+149. **Add `<author>` element to RSS feed items** — The feed.xml items lack author information. Adding `<dc:creator>` or `<author>` improves feed attribution. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.xml | grep -c '<author>'` returns 0 before fix, 2 after (one per item). `grep -c '<dc:creator>'` returns 0 before fix, 2 after.
+
+150. **Add `articleSection` to BlogPosting structured data on news page** — BlogPosting JSON-LD on /news has Open Graph `article:section` but lacks `articleSection` in structured data. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'articleSection.*BlogPosting'` returns 0 before fix, 2 after (one per article).
