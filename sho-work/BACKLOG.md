@@ -386,7 +386,7 @@
 
 ## Open Items
 
-160. **Add `potentialAction` ReadAction to BlogPosting structured data on news page** — Each BlogPosting on /news should include a `potentialAction` of type `ReadAction` with `target` pointing to the original article URL for better search engine understanding. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'ReadAction'` returns 0 before fix, 2 after (one per article).
+160. **Add `potentialAction` ReadAction to BlogPosting structured data on news page** — Each BlogPosting on /news should include a `potentialAction` of type `ReadAction` with `target` pointing to the original article URL for better search engine understanding. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'ReadAction'` returns 0 before fix, 2 after (one per article). ✓ Done (commit 19efd2e)
 
 161. **Add `mainEntity` to WebPage structured data on home page pointing to FAQPage** — The home page has a FAQPage schema but the WebPage schema lacks a `mainEntity` reference to it. Adding this strengthens the relationship. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'mainEntity.*FAQPage'` returns 0 before fix, 1 after.
 
