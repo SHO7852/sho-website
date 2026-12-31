@@ -66,6 +66,40 @@ const servicesJsonLd = {
       provider: { '@type': 'Organization', name: 'SHO', url: siteNoSlash },
       areaServed: 'Worldwide',
       serviceType: 'Lead Generation'
+    },
+    {
+      '@type': 'ItemList',
+      name: 'SHO Services',
+      description: 'Three services SHO provides: AI Automation, Custom Websites, and Lead Generation.',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          item: {
+            '@type': 'Service',
+            name: 'AI Agents & Automation',
+            url: `${siteNoSlash}/services#ai-automation`
+          }
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          item: {
+            '@type': 'Service',
+            name: 'Custom Websites',
+            url: `${siteNoSlash}/services#custom-websites`
+          }
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          item: {
+            '@type': 'Service',
+            name: 'Lead Generation',
+            url: `${siteNoSlash}/services#lead-generation`
+          }
+        }
+      ]
     }
   ]
 };
