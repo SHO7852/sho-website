@@ -383,3 +383,11 @@
 158. **Re-verify external "Read original" links on /news return 2xx** — The two article links on /news should return 2xx status. Provable: `curl -s -o /dev/null -w "%{http_code}" <URL>` returns 200/301/302 for each external link. ✓ Done
 
 159. **Re-verify all 5 OG images return 200 with Content-Type image/svg+xml** — Each OG image should serve correctly with proper MIME type. Provable: `curl -s -o /dev/null -w "%{http_code}" URL` returns 200 and `curl -s -I URL | grep -c 'image/svg+xml'` returns 1 for each of the 5 OG images (og-home.svg, og-services.svg, og-contact.svg, og-news.svg, og-default.svg).
+
+## Open Items
+
+160. **Add `potentialAction` ReadAction to BlogPosting structured data on news page** — Each BlogPosting on /news should include a `potentialAction` of type `ReadAction` with `target` pointing to the original article URL for better search engine understanding. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'ReadAction'` returns 0 before fix, 2 after (one per article).
+
+161. **Add `mainEntity` to WebPage structured data on home page pointing to FAQPage** — The home page has a FAQPage schema but the WebPage schema lacks a `mainEntity` reference to it. Adding this strengthens the relationship. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'mainEntity.*FAQPage'` returns 0 before fix, 1 after.
+
+162. **Add `keywords` property to BlogPosting structured data on news page** — BlogPosting schemas on /news have articleSection and articleTag meta tags but lack the `keywords` property in JSON-LD. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'keywords.*BlogPosting'` returns 0 before fix, 2 after (one per article).

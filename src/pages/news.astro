@@ -47,6 +47,10 @@ function createBlogPostingJsonLd(article) {
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': new URL(article.data.url, site).toString()
+    },
+    potentialAction: {
+      '@type': 'ReadAction',
+      target: new URL(article.data.url, site).toString()
     }
   };
 }
