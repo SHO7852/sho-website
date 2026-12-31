@@ -33,13 +33,15 @@ const websiteJsonLd = {
         '@type': 'Organization',
         name: 'SHO',
         url: site
-      }
+      },
+      mainEntity: { '@id': `${site}#faqpage` }
     }
   ]
 };
 const faqPageJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  '@id': `${site}#faqpage`,
   mainEntity: [
     {
       '@type': 'Question',
