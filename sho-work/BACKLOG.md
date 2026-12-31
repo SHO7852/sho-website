@@ -362,7 +362,7 @@
 
 ## Open Items
 
-151. **Add `hoursAvailable` (OpeningHoursSpecification) to ContactPoint in ContactPage structured data** — The ContactPoint on /contact has `contactType` and `areaServed` but lacks `hoursAvailable` with business hours. Adding OpeningHoursSpecification (e.g., Mon-Fri 9:00-18:00 UTC) improves local SEO and rich results. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'hoursAvailable'` returns 0 before fix, 1 after.
+151. **Add `hoursAvailable` (OpeningHoursSpecification) to ContactPoint in ContactPage structured data** — The ContactPoint on /contact has `contactType` and `areaServed` but lacks `hoursAvailable` with business hours. Adding OpeningHoursSpecification (e.g., Mon-Fri 9:00-18:00 UTC) improves local SEO and rich results. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'hoursAvailable'` returns 0 before fix, 1 after. ✓ Done (commit 7f55442)
 
 152. **Add `HowTo` structured data for the 4-step process on home page** — The home page has a "How We Work" section with 4 steps (Discover, Build, Launch, Improve) but no HowTo schema. Adding HowTo with steps improves SEO for process-related queries and may trigger rich results. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c '@type.*HowTo'` returns 0 before fix, 1 after.
 
