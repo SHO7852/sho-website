@@ -372,6 +372,6 @@
 
 154. **Add `<generator>` element to RSS feed** — The feed.xml lacks a `<generator>` element identifying the software that generated the feed (e.g., "Astro"). Adding it follows RSS 2.0 best practices. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.xml | grep -c '<generator>'` returns 0 before fix, 1 after. ✓ Done
 
-155. **Add `<copyright>` element to RSS feed** — The feed.xml lacks a `<copyright>` element with a copyright notice for the feed content. Adding it follows RSS 2.0 best practices. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.xml | grep -c '<copyright>'` returns 0 before fix, 1 after.
+155. **Add `<copyright>` element to RSS feed** — The feed.xml lacks a `<copyright>` element with a copyright notice for the feed content. Adding it follows RSS 2.0 best practices. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.xml | grep -c '<copyright>'` returns 0 before fix, 1 after. ✓ Done
 
 156. **Add `<docs>` element to RSS feed** — The feed.xml lacks a `<docs>` element pointing to the RSS 2.0 specification (http://blogs.law.harvard.edu/tech/rss). Adding it follows RSS 2.0 best practices. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.xml | grep -c '<docs>'` returns 0 before fix, 1 after.

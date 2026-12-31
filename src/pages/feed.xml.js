@@ -35,6 +35,7 @@ export async function GET(context) {
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <ttl>60</ttl>
     <generator>Astro</generator>
+    <copyright>© 2026 SHO. All rights reserved.</copyright>
     <image>
       <url>${siteNoSlash}/apple-touch-icon.png</url>
       <title>SHO News &amp; Insights</title>
