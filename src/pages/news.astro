@@ -31,6 +31,7 @@ function createBlogPostingJsonLd(article) {
     datePublished: article.data.date,
     dateModified: article.data.date,
     articleSection: article.data.tags[0],
+    keywords: article.data.tags,
     author: {
       '@type': 'Organization',
       name: 'SHO',
