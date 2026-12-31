@@ -83,6 +83,45 @@ const faqPageJsonLd = {
     }
   ]
 };
+const howToJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How We Work',
+  description: 'Our four-step process for delivering websites, AI automation, and lead generation to your business.',
+  step: [
+    {
+      '@type': 'HowToStep',
+      position: 1,
+      name: 'Discover',
+      text: 'We learn your business, your customers, and what work you want off your plate.',
+      url: `${site}#discover`
+    },
+    {
+      '@type': 'HowToStep',
+      position: 2,
+      name: 'Build',
+      text: 'We create a working version — site, agent, or lead list — on your real data.',
+      url: `${site}#build`
+    },
+    {
+      '@type': 'HowToStep',
+      position: 3,
+      name: 'Launch',
+      text: 'We put it live. You get access, we handle the technical side.',
+      url: `${site}#launch`
+    },
+    {
+      '@type': 'HowToStep',
+      position: 4,
+      name: 'Improve',
+      text: 'We check in regularly, add capabilities, and fix issues. You stay focused on customers.',
+      url: `${site}#improve`
+    }
+  ],
+  totalTime: 'P2W',
+  supply: [],
+  tool: []
+};
 const prefetchUrls = ['/services', '/contact', '/news', '/feed.xml', '/manifest.json', '/sw.js'];
 ---
 <Layout
@@ -344,6 +383,7 @@ const prefetchUrls = ['/services', '/contact', '/news', '/feed.xml', '/manifest.
       </div>
     </div>
   </section>
+  <script type="application/ld+json" set:html={JSON.stringify(howToJsonLd)} />
 
   <!-- FAQ Section - Inline, not accordion cards -->
   <section class="section bg-ink-50" aria-labelledby="faq-heading">
