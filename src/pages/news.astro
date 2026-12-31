@@ -30,6 +30,7 @@ function createBlogPostingJsonLd(article) {
     image: new URL(article.data.ogImage || '/og-news.svg', site).toString(),
     datePublished: article.data.date,
     dateModified: article.data.date,
+    articleSection: article.data.tags[0],
     author: {
       '@type': 'Organization',
       name: 'SHO',
