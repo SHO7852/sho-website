@@ -382,7 +382,7 @@
 
 158. **Re-verify external "Read original" links on /news return 2xx** — The two article links on /news should return 2xx status. Provable: `curl -s -o /dev/null -w "%{http_code}" <URL>` returns 200/301/302 for each external link. ✓ Done
 
-159. **Re-verify all 5 OG images return 200 with Content-Type image/svg+xml** — Each OG image should serve correctly with proper MIME type. Provable: `curl -s -o /dev/null -w "%{http_code}" URL` returns 200 and `curl -s -I URL | grep -c 'image/svg+xml'` returns 1 for each of the 5 OG images (og-home.svg, og-services.svg, og-contact.svg, og-news.svg, og-default.svg).
+159. **Re-verify all 5 OG images return 200 with Content-Type image/svg+xml** — Each OG image should serve correctly with proper MIME type. Provable: `curl -s -o /dev/null -w "%{http_code}" URL` returns 200 and `curl -s -I URL | grep -c 'image/svg+xml'` returns 1 for each of the 5 OG images (og-home.svg, og-services.svg, og-contact.svg, og-news.svg, og-default.svg). ✓ Done
 
 ## Open Items
 
