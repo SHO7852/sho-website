@@ -347,7 +347,7 @@
 
 146. **Add `dateModified` to WebPage structured data on all pages** — WebPage schemas have `datePublished` equivalent but lack `dateModified`; should match `og:updated_time` per page (home: 2026-12-10, services: 2026-12-11, contact: 2026-12-11, news: 2026-12-07, 404: 2026-12-10). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'dateModified.*WebPage'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
-147. **Add `knowsAbout` to Organization structured data on all pages** — Organization schema lacks topical expertise signals; adding `knowsAbout` with ["AI Automation", "Web Development", "Lead Generation", "Business Automation"] improves entity understanding. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'knowsAbout'` returns 0 before fix, 1 after (check all 5 pages).
+147. **Add `knowsAbout` to Organization structured data on all pages** — Organization schema lacks topical expertise signals; adding `knowsAbout` with ["AI Automation", "Web Development", "Lead Generation", "Business Automation"] improves entity understanding. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'knowsAbout'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
 ## Lessons
 - **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
@@ -356,6 +356,14 @@
 
 148. **Re-measure gzipped page weight for all 5 pages** — Update baseline from item 93. Current sizes: /: 7893B, /services: 4866B, /contact: 4638B, /news: 5616B, /404: 4387B. Provable: `curl -s --compressed -w "%{size_download}" -o /dev/null https://sho-business-website.sahihaioye7852.workers.dev/` returns current size in bytes (repeat for all 5 pages). ✓ Done — Updated item 93 baseline to current sizes.
 
-149. **Add `<author>` element to RSS feed items** — The feed.xml items lack author information. Adding `<dc:creator>` or `<author>` improves feed attribution. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.xml | grep -c '<author>'` returns 0 before fix, 2 after (one per item). `grep -c '<dc:creator>'` returns 0 before fix, 2 after.
+149. **Add `<author>` element to RSS feed items** — The feed.xml items lack author information. Adding `<dc:creator>` or `<author>` improves feed attribution. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.xml | grep -c '<author>'` returns 0 before fix, 2 after (one per item). `grep -c '<dc:creator>'` returns 0 before fix, 2 after. ✓ Done
 
 150. **Add `articleSection` to BlogPosting structured data on news page** — BlogPosting JSON-LD on /news has Open Graph `article:section` but lacks `articleSection` in structured data. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'articleSection.*BlogPosting'` returns 0 before fix, 2 after (one per article). ✓ Done (commit cfd7404)
+
+## Open Items
+
+151. **Add `hoursAvailable` (OpeningHoursSpecification) to ContactPoint in ContactPage structured data** — The ContactPoint on /contact has `contactType` and `areaServed` but lacks `hoursAvailable` with business hours. Adding OpeningHoursSpecification (e.g., Mon-Fri 9:00-18:00 UTC) improves local SEO and rich results. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -c 'hoursAvailable'` returns 0 before fix, 1 after.
+
+152. **Add `HowTo` structured data for the 4-step process on home page** — The home page has a "How We Work" section with 4 steps (Discover, Build, Launch, Improve) but no HowTo schema. Adding HowTo with steps improves SEO for process-related queries and may trigger rich results. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c '@type.*HowTo'` returns 0 before fix, 1 after.
+
+153. **Add `ItemList` structured data for the three services on services page** — The services page lists three services (AI Automation, Custom Websites, Lead Generation) but lacks an ItemList schema grouping them. Adding ItemList with ListItem entries improves service discovery in search. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c '@type.*ItemList'` returns 0 before fix, 1 after.

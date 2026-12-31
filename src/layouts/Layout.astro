@@ -98,6 +98,20 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
       description: 'Business automation, AI agents, and digital solutions.',
       areaServed: 'Worldwide',
       knowsAbout: ['AI Automation', 'Web Development', 'Lead Generation', 'Business Automation'],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer service',
+        availableLanguage: 'English',
+        areaServed: 'Worldwide',
+        hoursAvailable: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+          opens: '09:00',
+          closes: '18:00',
+          validFrom: '2026-01-01',
+          validThrough: '2026-12-31'
+        }
+      },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'SHO Services',

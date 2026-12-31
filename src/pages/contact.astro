@@ -56,7 +56,15 @@ const contactPageJsonLd = {
           '@type': 'ContactPoint',
           contactType: 'customer service',
           availableLanguage: 'English',
-          areaServed: 'WorldWide'
+          areaServed: 'WorldWide',
+          hoursAvailable: {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+            opens: '09:00',
+            closes: '18:00',
+            validFrom: '2026-01-01',
+            validThrough: '2026-12-31'
+          }
         }
       }
     }
