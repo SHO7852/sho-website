@@ -358,4 +358,4 @@
 
 149. **Add `<author>` element to RSS feed items** — The feed.xml items lack author information. Adding `<dc:creator>` or `<author>` improves feed attribution. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.xml | grep -c '<author>'` returns 0 before fix, 2 after (one per item). `grep -c '<dc:creator>'` returns 0 before fix, 2 after.
 
-150. **Add `articleSection` to BlogPosting structured data on news page** — BlogPosting JSON-LD on /news has Open Graph `article:section` but lacks `articleSection` in structured data. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'articleSection.*BlogPosting'` returns 0 before fix, 2 after (one per article).
+150. **Add `articleSection` to BlogPosting structured data on news page** — BlogPosting JSON-LD on /news has Open Graph `article:section` but lacks `articleSection` in structured data. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'articleSection.*BlogPosting'` returns 0 before fix, 2 after (one per article). ✓ Done (commit cfd7404)
