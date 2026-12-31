@@ -36,6 +36,7 @@ export async function GET(context) {
     <ttl>60</ttl>
     <generator>Astro</generator>
     <copyright>© 2026 SHO. All rights reserved.</copyright>
+    <docs>http://blogs.law.harvard.edu/tech/rss</docs>
     <image>
       <url>${siteNoSlash}/apple-touch-icon.png</url>
       <title>SHO News &amp; Insights</title>
