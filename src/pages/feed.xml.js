@@ -34,6 +34,7 @@ export async function GET(context) {
     <language>en</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <ttl>60</ttl>
+    <generator>Astro</generator>
     <image>
       <url>${siteNoSlash}/apple-touch-icon.png</url>
       <title>SHO News &amp; Insights</title>
