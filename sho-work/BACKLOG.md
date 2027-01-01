@@ -403,3 +403,11 @@
 165. **Add `noarchive` directive to robots meta tags on all 5 pages** — Add `<meta name="robots" content="noarchive">` to prevent search engines from showing cached versions. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'noarchive'` returns 1 after fix (check all 5 pages). ✓ Done (commits 83a4029, 696577c)
 
 166. **Add Atom 1.0 feed (feed.atom)** — Create `public/feed.atom` in Atom 1.0 format with the two news articles, add `link rel="alternate" type="application/atom+xml" href="/feed.atom"` to all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.atom | grep -c 'xmlns="http://www.w3.org/2005/Atom"'` returns 1 after fix. `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'application/atom.*feed.atom'` returns 1 after fix (check all 5 pages). ✓ Done
+
+## Open Items
+
+167. **Add feed.atom and feed.json to sitemap.xml** — sitemap.xml currently only lists feed.xml; adding feed.atom and feed.json helps crawlers discover all feed formats. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c 'feed.atom'` returns 0 before fix, 1 after. Same for feed.json. ✓ Done
+
+168. **Add security.txt in /.well-known/** — Standard security contact file (RFC 9116) for vulnerability disclosure. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/.well-known/security.txt | grep -c 'Contact:'` returns 0 before fix, 1 after.
+
+169. **Add humans.txt** — Standard team/author info file. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/humans.txt | grep -c 'SHO'` returns 0 before fix, 1 after.
