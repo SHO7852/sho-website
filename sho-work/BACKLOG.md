@@ -395,3 +395,11 @@
 ## Open Items
 
 163. **Add `meta name="copyright"`, `meta name="publisher"`, and `link rel="profile"` to all pages** — Standard meta/link tags for copyright, publisher, and microformats profile missing on all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'name="copyright"'` returns 0 before fix, 1 after (check all 5 pages). Same for `name="publisher"` and `rel="profile"`. ✓ Done
+
+## Open Items
+
+164. **Add JSON Feed (feed.json)** — Create `public/feed.json` in JSON Feed 1.1 format with the two news articles, add `link rel="alternate" type="application/json" href="/feed.json"` to all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.json | grep -c '"version"'` returns 1 after fix. `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'application/json.*feed.json'` returns 1 after fix (check all 5 pages). ✓ Done
+
+165. **Add `noarchive` directive to robots meta tags on all 5 pages** — Add `<meta name="robots" content="noarchive">` to prevent search engines from showing cached versions. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'noarchive'` returns 1 after fix (check all 5 pages).
+
+166. **Add Atom 1.0 feed (feed.atom)** — Create `public/feed.atom` in Atom 1.0 format with the two news articles, add `link rel="alternate" type="application/atom+xml" href="/feed.atom"` to all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.atom | grep -c 'xmlns="http://www.w3.org/2005/Atom"'` returns 1 after fix. `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'application/atom.*feed.atom'` returns 1 after fix (check all 5 pages).
