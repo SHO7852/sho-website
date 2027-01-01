@@ -424,6 +424,6 @@
 
 173. **Add `inLanguage` meta tag to all 5 pages** — The HTML `lang` attribute is present but `inLanguage` meta tag (for Schema.org / crawler clarity) is missing on all pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'inLanguage'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
-174. **Add `priceRange` to Organization structured data on all pages** — Organization schema lacks price range indicator. Adding `priceRange` (e.g., "$$$") helps set user expectations in rich results. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'priceRange'` returns 0 before fix, 1 after (check all 5 pages).
+174. **Add `priceRange` to Organization structured data on all pages** — Organization schema lacks price range indicator. Adding `priceRange` (e.g., "$$$") helps set user expectations in rich results. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'priceRange'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
 175. **Add `address` (PostalAddress) to Organization structured data on all pages** — Organization schema has no physical/virtual address. Adding `address` with `PostalAddress` (streetAddress, addressLocality, addressRegion, postalCode, addressCountry) improves local SEO and entity completeness. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'PostalAddress'` returns 0 before fix, 1 after (check all 5 pages).
