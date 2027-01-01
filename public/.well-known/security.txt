@@ -1,0 +1,6 @@
+Contact: mailto:security@sho.business
+Expires: 2027-12-31T23:59:59.000Z
+Encryption: https://sho.business/pgp-key.txt
+Acknowledgments: https://sho.business/security-hall-of-fame
+Policy: https://sho.business/security-policy
+Hiring: https://sho.business/careers

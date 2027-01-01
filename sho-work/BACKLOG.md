@@ -408,6 +408,6 @@
 
 167. **Add feed.atom and feed.json to sitemap.xml** — sitemap.xml currently only lists feed.xml; adding feed.atom and feed.json helps crawlers discover all feed formats. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c 'feed.atom'` returns 0 before fix, 1 after. Same for feed.json. ✓ Done
 
-168. **Add security.txt in /.well-known/** — Standard security contact file (RFC 9116) for vulnerability disclosure. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/.well-known/security.txt | grep -c 'Contact:'` returns 0 before fix, 1 after.
+168. **Add security.txt in /.well-known/** — Standard security contact file (RFC 9116) for vulnerability disclosure. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/.well-known/security.txt | grep -c 'Contact:'` returns 0 before fix, 1 after. ✓ Done
 
 169. **Add humans.txt** — Standard team/author info file. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/humans.txt | grep -c 'SHO'` returns 0 before fix, 1 after.
