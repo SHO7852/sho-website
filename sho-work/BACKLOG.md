@@ -391,3 +391,7 @@
 161. **Add `mainEntity` to WebPage structured data on home page pointing to FAQPage** — The home page has a FAQPage schema but the WebPage schema lacks a `mainEntity` reference to it. Adding this strengthens the relationship. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'mainEntity.*FAQPage'` returns 0 before fix, 1 after. ✓ Done (commit 1f10eb1)
 
 162. **Add `keywords` property to BlogPosting structured data on news page** — BlogPosting schemas on /news have articleSection and articleTag meta tags but lack the `keywords` property in JSON-LD. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/news | grep -c 'keywords.*BlogPosting'` returns 0 before fix, 2 after (one per article). ✓ Done
+
+## Open Items
+
+163. **Add `meta name="copyright"`, `meta name="publisher"`, and `link rel="profile"` to all pages** — Standard meta/link tags for copyright, publisher, and microformats profile missing on all 5 pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'name="copyright"'` returns 0 before fix, 1 after (check all 5 pages). Same for `name="publisher"` and `rel="profile"`. ✓ Done
