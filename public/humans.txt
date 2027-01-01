@@ -1,0 +1,23 @@
+SHO — Business Automation, AI Agents & Digital Solutions
+
+Team:
+  Founder: Krishan
+  Role: Full-stack automation, AI agents, web development
+
+Site:
+  Last updated: 2027-01-01
+  Standards: HTML5, CSS3, JSON-LD, RSS 2.0, Atom 1.0, JSON Feed 1.1
+  Components: Astro, Tailwind CSS, Cloudflare Workers
+  Repository: https://github.com/SHO7852/sho-website
+
+Contact:
+  GitHub: https://github.com/SHO7852
+  Email: contact@sho.business
+
+Thanks:
+  Nous Research — Hermes Agent
+  Anthropic — Claude
+  OpenAI — Codex
+  Cloudflare — Workers & Pages
+  Astro — Static site generator
+  Tailwind CSS — Utility-first CSS
