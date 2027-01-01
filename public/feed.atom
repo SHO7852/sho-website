@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://sho-business-website.sahihaioye7852.workers.dev/feed.atom</id>
+  <title>SHO News &amp; Insights</title>
+  <subtitle>Daily automated research, AI-powered summaries, and industry updates on business automation, AI agents, and digital solutions.</subtitle>
+  <updated>2026-12-07T00:00:00Z</updated>
+  <link rel="self" type="application/atom+xml" href="https://sho-business-website.sahihaioye7852.workers.dev/feed.atom" />
+  <link rel="alternate" type="text/html" href="https://sho-business-website.sahihaioye7852.workers.dev/news" />
+  <author>
+    <name>SHO</name>
+    <uri>https://sho-business-website.sahihaioye7852.workers.dev/</uri>
+  </author>
+  <generator uri="https://astro.build">Astro</generator>
+  <rights>© 2026 SHO. All rights reserved.</rights>
+
+  <entry>
+    <id>https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/</id>
+    <title>AI&#8217;s cryptography scare exposed a communication problem that isn&#8217;t going away</title>
+    <summary type="html">&lt;p&gt;A closed-door MIT meeting in November revealed Anthropic had used its AI model Claude to develop a theoretical method for breaking lattice-based cryptography, though it would require a quantum computer far beyond current capabilities. An unexplained social media post by an Anthropic researcher triggered widespread speculation about broken encryption before the company released its paper showing limited practical impact. The NSA and two other agencies then reiterated warnings that businesses should transition immediately to quantum-resistant encryption, stating the recent breakthroughs pose no immediate threat despite the recommended urgency.&lt;/p&gt;</summary>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <published>2026-12-07T00:00:00Z</published>
+    <link rel="alternate" type="text/html" href="https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/" />
+    <author>
+      <name>SHO</name>
+      <uri>https://sho-business-website.sahihaioye7852.workers.dev/</uri>
+    </author>
+    <category term="AI" />
+    <category term="Daily Brief" />
+  </entry>
+
+  <entry>
+    <id>https://davidbessis.substack.com/p/beyond-the-theorem-economy</id>
+    <title>Beyond the Theorem Economy</title>
+    <summary type="html">&lt;p&gt;Mathematician David Bessis argues AI is dismantling the &quot;theorem economy&quot;&#8212;the traditional value chain where human expertise in proof generation commanded premium compensation. As automated reasoning systems increasingly replicate core mathematical workflows, the profession faces structural devaluation analogous to prior knowledge-work disruptions. Organizations should audit which high-value analytical tasks rely on formal reasoning patterns now automatable, then redesign roles around problem formulation, verification, and domain integration where human judgment remains irreplaceable.&lt;/p&gt;</summary>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <published>2026-12-07T00:00:00Z</published>
+    <link rel="alternate" type="text/html" href="https://davidbessis.substack.com/p/beyond-the-theorem-economy" />
+    <author>
+      <name>SHO</name>
+      <uri>https://sho-business-website.sahihaioye7852.workers.dev/</uri>
+    </author>
+    <category term="Tech" />
+    <category term="Daily Brief" />
+  </entry>
+</feed>
