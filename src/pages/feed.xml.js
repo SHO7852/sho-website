@@ -35,7 +35,7 @@ export async function GET(context) {
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <ttl>60</ttl>
     <generator>Astro</generator>
-    <copyright>© 2026 SHO. All rights reserved.</copyright>
+    <copyright>© ${new Date().getFullYear()} SHO. All rights reserved.</copyright>
     <docs>http://blogs.law.harvard.edu/tech/rss</docs>
     <image>
       <url>${siteNoSlash}/apple-touch-icon.png</url>

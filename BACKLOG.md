@@ -2,6 +2,9 @@
 
 ## Open Items
 
+- [x] Fix RSS feed copyright year — feed.xml.js has hardcoded "© 2026 SHO" (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.xml | grep -c "© 2027"` returns 1)
+- [ ] Regenerate Atom feed with current dates — public/feed.atom has hardcoded 2026 dates and copyright (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.atom | grep -c "2027"` returns ≥2)
+- [ ] Regenerate JSON feed with current dates — public/feed.json has hardcoded 2026 dates (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.json | grep -c "2027"` returns ≥2)
 - [x] Add Open Graph and Twitter Card meta tags to all pages (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -i "og:\|twitter:"`)
 - [x] Create custom branded 404 page matching site design (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/nonexistent-page | grep -c "SHO"`)
 - [x] Update robots.txt with sitemap reference and standard directives (verify with `curl -s https://sho-business-website.sahihaioye7852.workers.dev/robots.txt | grep -i sitemap`)
