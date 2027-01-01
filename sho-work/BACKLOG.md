@@ -418,4 +418,12 @@
 
 171. **Re-measure gzipped page weight baseline for all 5 pages** — Current gzipped sizes differ from recorded baseline (item 93/148/157). New measurements: /: 8334B, /services: 5201B, /contact: 4839B, /news: 5932B, /404: 4625B. Provable: `curl -s --compressed -w "%{size_download}" -o /dev/null https://sho-business-website.sahihaioye7852.workers.dev/` returns size in bytes (repeat for all 5 pages). ✓ Done — /: 8334B, /services: 5229B, /contact: 4836B, /news: 5932B, /404: 4625B.
 
-172. **Validate all JSON-LD structured data parses without errors** — Each page contains multiple JSON-LD script blocks; all should be valid JSON. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -o '<script type="application/ld+json">[^<]*</script>' | sed 's/<script type="application/ld+json">//;s/<\/script>//' | python3 -m json.tool` succeeds for all blocks on all 5 pages. ✓ Done
+172. **Validate all JSON-LD structured data parses without errors** — Each page contains multiple JSON-LD script blocks; all should be valid JSON. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -o '<script type="application/ld+json">[^<]*</script>' | sed 's/<script type="application\/ld+json">//;s/<\/script>//' | python3 -m json.tool` succeeds for all blocks on all 5 pages. ✓ Done
+
+## Open Items
+
+173. **Add `inLanguage` meta tag to all 5 pages** — The HTML `lang` attribute is present but `inLanguage` meta tag (for Schema.org / crawler clarity) is missing on all pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'inLanguage'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
+
+174. **Add `priceRange` to Organization structured data on all pages** — Organization schema lacks price range indicator. Adding `priceRange` (e.g., "$$$") helps set user expectations in rich results. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'priceRange'` returns 0 before fix, 1 after (check all 5 pages).
+
+175. **Add `address` (PostalAddress) to Organization structured data on all pages** — Organization schema has no physical/virtual address. Adding `address` with `PostalAddress` (streetAddress, addressLocality, addressRegion, postalCode, addressCountry) improves local SEO and entity completeness. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'PostalAddress'` returns 0 before fix, 1 after (check all 5 pages).
