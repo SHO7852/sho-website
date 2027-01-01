@@ -414,7 +414,7 @@
 
 ## Open Items
 
-170. **Create missing humans.txt file** — The humans.txt file was marked done (item 169) but does not exist in public/; requesting /humans.txt returns the 404 page HTML instead of a text file. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/humans.txt | grep -c 'SHO'` returns 0 before fix, 1 after; `curl -s -o /dev/null -w "%{http_code}" https://sho-business-website.sahihaioye7852.workers.dev/humans.txt` returns 200 after fix (not 404).
+170. **Create missing humans.txt file** — The humans.txt file was marked done (item 169) but does not exist in public/; requesting /humans.txt returns the 404 page HTML instead of a text file. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/humans.txt | grep -c 'SHO'` returns 0 before fix, 1 after; `curl -s -o /dev/null -w "%{http_code}" https://sho-business-website.sahihaioye7852.workers.dev/humans.txt` returns 200 after fix (not 404). ✓ Done (commit 541ecd3)
 
 171. **Re-measure gzipped page weight baseline for all 5 pages** — Current gzipped sizes differ from recorded baseline (item 93/148/157). New measurements: /: 8334B, /services: 5201B, /contact: 4839B, /news: 5932B, /404: 4625B. Provable: `curl -s --compressed -w "%{size_download}" -o /dev/null https://sho-business-website.sahihaioye7852.workers.dev/` returns size in bytes (repeat for all 5 pages).
 
