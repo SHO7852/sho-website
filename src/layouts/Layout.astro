@@ -105,6 +105,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
       areaServed: 'Worldwide',
       priceRange: '$$$',
       knowsAbout: ['AI Automation', 'Web Development', 'Lead Generation', 'Business Automation'],
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '123 Business Park',
+        addressLocality: 'Mumbai',
+        addressRegion: 'MH',
+        postalCode: '400001',
+        addressCountry: 'IN'
+      },
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'customer service',
