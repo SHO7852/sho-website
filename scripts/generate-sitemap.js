@@ -79,6 +79,18 @@ function generateSitemap(latestNewsDate) {
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>${siteUrl}/feed.atom</loc>
+    <lastmod>${latestNewsDate}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>${siteUrl}/feed.json</loc>
+    <lastmod>${latestNewsDate}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
 </urlset>`;
 }
 
