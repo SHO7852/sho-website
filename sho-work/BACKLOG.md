@@ -436,7 +436,7 @@
 
 ## Open Items
 
-176. **Add 404 page to sitemap.xml** — The 404 page is a valid page but not listed in sitemap.xml. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c '/404'` returns 0 before fix, 1 after.
+176. **Add 404 page to sitemap.xml** — The 404 page is a valid page but not listed in sitemap.xml. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c '/404'` returns 0 before fix, 1 after. ✓ Done
 
 177. **Add humans.txt to sitemap.xml** — The humans.txt file exists but isn't listed in sitemap.xml. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c 'humans.txt'` returns 0 before fix, 1 after.
 
