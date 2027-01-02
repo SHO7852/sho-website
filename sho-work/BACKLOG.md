@@ -463,6 +463,6 @@
 
 185. **Add `sitemap.xsl` stylesheet for human-readable sitemap.xml** — Create `public/sitemap.xsl` with a basic XSLT stylesheet and add `<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>` to `public/sitemap.xml`. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xsl | grep -c 'xsl:stylesheet'` returns 1 after fix. `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c 'xml-stylesheet'` returns 1 after fix. ✓ Done (commit 331ff1c)
 
-186. **Verify all `sameAs` URLs in Organization structured data return 200** — The Organization schema includes a `sameAs` array with GitHub URL. Verify each returns 200. Provable: `curl -s -o /dev/null -w "%{http_code}" https://github.com/SHO7852` returns 200.
+186. ~~**Verify all `sameAs` URLs in Organization structured data return 200** — The Organization schema includes a `sameAs` array with GitHub URL. Verify each returns 200. Provable: `curl -s -o /dev/null -w "%{http_code}" https://github.com/SHO7852` returns 200.~~ ✓ Done
 
 187. **Verify all 5 pages have unique `<title>` tags** — Each page should have a distinct title for SEO. Provable: `curl -s URL | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\/title>//'` returns unique values for each of the 5 pages (/, /services, /contact, /news, /404).
