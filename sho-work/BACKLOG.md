@@ -450,3 +450,11 @@
 180. **Add `image:image` elements to sitemap.xml for each page's OG image** — The sitemap.xml can include image annotations linking each page to its OG image, helping image search discoverability. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c 'image:image'` returns 0 before fix, 8 after (one per page). ✓ Done
 
 181. **Add `type="image/svg+xml"` to OG image preload links on all 5 pages** — The preload links for OG images lack an explicit type attribute. Adding `type="image/svg+xml"` ensures browsers correctly identify the resource type. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="image".*og-home.svg.*type="image/svg+xml"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
+
+## Open Items
+
+182. **Add `rel="shortlink"` to all 5 pages** — The HTML `rel="shortlink"` relation provides a short URL for the page (e.g., for URL shorteners and social sharing). Missing on all pages. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="shortlink"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
+
+183. **Add `rel="dns-prefetch" href="https://gmpg.org"` to all 5 pages** — The `link rel="profile" href="https://gmpg.org/xfn/11"` references gmpg.org but lacks a DNS prefetch hint. Adding `rel="dns-prefetch"` speeds up cross-origin DNS resolution. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'dns-prefetch.*gmpg.org'` returns 0 before fix, 1 after (check all 5 pages).
+
+184. **Add `rel="preconnect" href="https://gmpg.org"` to all 5 pages** — The profile link uses gmpg.org but lacks a preconnect hint. Adding `rel="preconnect"` initiates early TCP/TLS handshake for faster cross-origin navigation. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'preconnect.*gmpg.org'` returns 0 before fix, 1 after (check all 5 pages).
