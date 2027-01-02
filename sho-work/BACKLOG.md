@@ -465,4 +465,4 @@
 
 186. ~~**Verify all `sameAs` URLs in Organization structured data return 200** — The Organization schema includes a `sameAs` array with GitHub URL. Verify each returns 200. Provable: `curl -s -o /dev/null -w "%{http_code}" https://github.com/SHO7852` returns 200.~~ ✓ Done
 
-187. **Verify all 5 pages have unique `<title>` tags** — Each page should have a distinct title for SEO. Provable: `curl -s URL | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\/title>//'` returns unique values for each of the 5 pages (/, /services, /contact, /news, /404).
+187. **Verify all 5 pages have unique `<title>` tags** — Each page should have a distinct title for SEO. Provable: `curl -s URL | grep -o '<title>[^<]*</title>' | sed 's/<title>//;s/<\/title>//'` returns unique values for each of the 5 pages (/, /services, /contact, /news, /404). ✓ Done
