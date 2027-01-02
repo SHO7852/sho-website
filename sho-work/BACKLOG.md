@@ -442,3 +442,11 @@
 177. **Add humans.txt to sitemap.xml** — The humans.txt file exists but isn't listed in sitemap.xml. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c 'humans.txt'` returns 0 before fix, 1 after. ✓ Done
 
 178. **Add `date_modified` to JSON Feed (feed.json)** — The JSON Feed 1.1 spec supports a feed-level `date_modified` field; feed.json lacks it. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.json | grep -c 'date_modified'` returns 0 before fix, 1 after. ✓ Done
+
+## Open Items
+
+179. **Add `xhtml:link rel="alternate" hreflang` annotations to sitemap.xml for all 5 pages** — The sitemap.xml lists URLs but lacks hreflang annotations for en and x-default. Adding them improves international SEO signaling in the sitemap. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c 'xhtml:link'` returns 0 before fix, 10 after (2 per page × 5 pages). ✓ Done
+
+180. **Add `image:image` elements to sitemap.xml for each page's OG image** — The sitemap.xml can include image annotations linking each page to its OG image, helping image search discoverability. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c 'image:image'` returns 0 before fix, 5 after (one per page).
+
+181. **Add `type="image/svg+xml"` to OG image preload links on all 5 pages** — The preload links for OG images lack an explicit type attribute. Adding `type="image/svg+xml"` ensures browsers correctly identify the resource type. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'rel="preload".*as="image".*og-home.svg.*type="image/svg+xml"'` returns 0 before fix, 1 after (check all 5 pages).
