@@ -357,6 +357,7 @@
 ## Lessons
 - **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
 - **Cloudflare Workers Build delay** — Commit d42f623 (Add 404 page to sitemap.xml) pushed at 2027-01-02 01:31 UTC but Cloudflare build did not deploy after 30+ minutes; sitemap.xml still showed old content (sitemap refresh 2026-12-14). Reverted in commit 0e3b415. Build may be queued, failing silently, or experiencing delays. Investigate Cloudflare Workers Build status before retrying.
+- **Cloudflare Workers Build delay (repeat)** — Commit e2d85ac (Add 404 page to sitemap.xml) pushed at 2027-01-02 02:30 UTC; after 3+ minutes, live sitemap.xml still lacks /404 entry while all 4 main pages return 200 with stylesheet. Build delay persists. Do not revert — change is valid, build is slow.
 
 ## Open Items
 
