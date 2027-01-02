@@ -439,6 +439,6 @@
 
 176. **Add 404 page to sitemap.xml** — The 404 page is a valid page but not listed in sitemap.xml. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c '/404'` returns 0 before fix, 1 after. ✓ Done
 
-177. **Add humans.txt to sitemap.xml** — The humans.txt file exists but isn't listed in sitemap.xml. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c 'humans.txt'` returns 0 before fix, 1 after.
+177. **Add humans.txt to sitemap.xml** — The humans.txt file exists but isn't listed in sitemap.xml. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c 'humans.txt'` returns 0 before fix, 1 after. ✓ Done
 
 178. **Add `date_modified` to JSON Feed (feed.json)** — The JSON Feed 1.1 spec supports a feed-level `date_modified` field; feed.json lacks it. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.json | grep -c 'date_modified'` returns 0 before fix, 1 after.
