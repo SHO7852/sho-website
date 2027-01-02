@@ -427,3 +427,11 @@
 174. **Add `priceRange` to Organization structured data on all pages** — Organization schema lacks price range indicator. Adding `priceRange` (e.g., "$$$") helps set user expectations in rich results. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'priceRange'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
 175. **Add `address` (PostalAddress) to Organization structured data on all pages** — Organization schema has no physical/virtual address. Adding `address` with `PostalAddress` (streetAddress, addressLocality, addressRegion, postalCode, addressCountry) improves local SEO and entity completeness. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'PostalAddress'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
+
+## Open Items
+
+176. **Add 404 page to sitemap.xml** — The 404 page is a valid page but not listed in sitemap.xml. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c '/404'` returns 0 before fix, 1 after. ✓ Done
+
+177. **Add humans.txt to sitemap.xml** — The humans.txt file exists but isn't listed in sitemap.xml. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c 'humans.txt'` returns 0 before fix, 1 after.
+
+178. **Add `date_modified` to JSON Feed (feed.json)** — The JSON Feed 1.1 spec supports a feed-level `date_modified` field; feed.json lacks it. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.json | grep -c 'date_modified'` returns 0 before fix, 1 after.
