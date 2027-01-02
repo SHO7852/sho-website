@@ -109,6 +109,7 @@
 59. **Shorten contact page meta description to 150-160 chars** — Description is 161 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 161 before fix, 150-160 after. ✓ Done
 
 60. **Add aria-hidden="true" to mobile menu button SVG** — The hamburger menu SVG in the header lacks aria-hidden, causing screen readers to announce the decorative icon despite the button having aria-label. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'aria-label="Open navigation menu".*aria-hidden="true"'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done (commit 84ad507)
+
 ## Open Items
 
 61. **Expand contact page meta description to 150-160 chars** — Description is 149 chars, should be 150-160 for SEO. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/contact | grep -o 'meta name="description" content="[^"]*"' | sed 's/meta name="description" content="//;s/"$//' | wc -c` returns 149 before fix, 150-160 after. ✓ Done
@@ -181,7 +182,7 @@
 
 88. **Use siteNoSlash consistently in Service structured data on services page** — Three Service schema entries used `site` (with trailing slash) for provider URL instead of `siteNoSlash`. Fixed all three to use `siteNoSlash`. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/services | grep -c 'provider.*url.*workers.dev/'` returns 3 before fix (with trailing slash), 0 after (clean URLs). ✓ Done
 
-89. **Use siteNoSlash consistently in WebSite structured data on 404 page** — WebSite schema used `site` (with trailing slash) instead of `siteNoSlash`. Fixed to use `siteNoSlash`. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -c '\\\"url\\\":\\\".*workers.dev/\\\"'` returns 1 before fix, 0 after. ✓ Done
+89. **Use siteNoSlash consistently in WebSite structured data on 404 page** — WebSite schema used `site` (with trailing slash) instead of `siteNoSlash`. Fixed to use `siteNoSlash`. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/404 | grep -c '\\"url\\":\\".*workers.dev/\\"'` returns 1 before fix, 0 after. ✓ Done
 
 ## Open Items
 
@@ -199,7 +200,11 @@
 
 95. **Audit sitemap.xml lastmod dates match actual content dates** — Verified sitemap.xml lastmod for each page matches actual content modification dates. Home: 2026-12-10 (last content change: aria-hidden, og:image), Services: 2026-12-11 (Service structured data), Contact: 2026-12-11 (honeypot field), News: 2026-12-07 (latest news article). Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -A1 '/$'` returns 2026-12-10 for home, etc. ✓ Done
 
-96. **Add feed.xml to sitemap.xml** — The RSS feed is a public URL but not listed in sitemap.xml. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c 'feed.xml'` returns 0 before fix, 1 after. ✓ Done
+176. **Add 404 page to sitemap.xml** — The 404 page is a valid page but not listed in sitemap.xml. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c '/404'` returns 0 before fix, 1 after.
+
+## Lessons
+- **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
+- **Cloudflare Workers Build delay** — Commit d42f623 (Add 404 page to sitemap.xml) pushed at 2027-01-02 01:31 UTC but Cloudflare build did not deploy after 30+ minutes; sitemap.xml still showed old content (sitemap refresh 2026-12-14). Reverted in commit 0e3b415. Build may be queued, failing silently, or experiencing delays. Investigate Cloudflare Workers Build status before retrying.
 
 97. **Verify all 5 OG image files return 200 with Content-Type image/svg+xml** — Each OG image should serve correctly with proper MIME type. Provable: `curl -s -o /dev/null -w "%{http_code}" URL` returns 200 and `curl -s -I URL | grep -c 'image/svg+xml'` returns 1 for each of the 5 OG images (og-home.svg, og-services.svg, og-contact.svg, og-news.svg, og-default.svg). ✓ Done
 
@@ -351,6 +356,7 @@
 
 ## Lessons
 - **Items 103 (fb:app_id) and 104 (twitter:site/creator) require external credentials** — Facebook App ID and Twitter handles are needed to complete these Open Graph/Twitter Card enhancements. Cannot be completed in automated runs without credential provisioning.
+- **Cloudflare Workers Build delay** — Commit d42f623 (Add 404 page to sitemap.xml) pushed at 2027-01-02 01:31 UTC but Cloudflare build did not deploy after 30+ minutes; sitemap.xml still showed old content (sitemap refresh 2026-12-14). Reverted in commit 0e3b415. Build may be queued, failing silently, or experiencing delays. Investigate Cloudflare Workers Build status before retrying.
 
 ## Open Items
 
@@ -427,3 +433,11 @@
 174. **Add `priceRange` to Organization structured data on all pages** — Organization schema lacks price range indicator. Adding `priceRange` (e.g., "$$$") helps set user expectations in rich results. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'priceRange'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
 
 175. **Add `address` (PostalAddress) to Organization structured data on all pages** — Organization schema has no physical/virtual address. Adding `address` with `PostalAddress` (streetAddress, addressLocality, addressRegion, postalCode, addressCountry) improves local SEO and entity completeness. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/ | grep -c 'PostalAddress'` returns 0 before fix, 1 after (check all 5 pages). ✓ Done
+
+## Open Items
+
+176. **Add 404 page to sitemap.xml** — The 404 page is a valid page but not listed in sitemap.xml. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c '/404'` returns 0 before fix, 1 after.
+
+177. **Add humans.txt to sitemap.xml** — The humans.txt file exists but isn't listed in sitemap.xml. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/sitemap.xml | grep -c 'humans.txt'` returns 0 before fix, 1 after.
+
+178. **Add `date_modified` to JSON Feed (feed.json)** — The JSON Feed 1.1 spec supports a feed-level `date_modified` field; feed.json lacks it. Provable: `curl -s https://sho-business-website.sahihaioye7852.workers.dev/feed.json | grep -c 'date_modified'` returns 0 before fix, 1 after.
